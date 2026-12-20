@@ -1,0 +1,546 @@
+\chapter{{\'E}l{\'e}ments de th{\'e}orie cin{\'e}tique}
+\label{chap:elements-theorie-cinetique}
+
+
+L'objet de ce chapitre est de pr{\'e}senter le formalisme et les concepts
+fondamentaux utiles {\`a} la compr{\'e}hension de ce m{\'e}moire. Il s'agit donc d'{\'e}noncer
+les bases de la \emph{physique statistique}, qui est le formalisme utilis{\'e} pour
+d{\'e}crire les syst{\`e}mes m{\'e}caniques {\`a} grand nombre de degr{\'e}s de libert{\'e}, aussi
+qualifi{\'e}s de thermodynamiques. La physique statistique est une branche de la
+physique moderne, initi{\'e}e par \emph{Ludwig Boltzmann} {\`a} la fin du dix-huiti{\`e}me
+si{\`e}cle, dans le but de comprendre comment les propri{\'e}t{\'e}s des corps {\`a} l'{\'e}chelle
+que nous percevons, qualifi{\'e}e de macroscopique, peuvent s'expliquer {\`a} partir de
+celles de leurs constituants microscopiques, que sont les atomes, les mol{\'e}cules,
+les {\'e}lectrons, etc.
+
+Ce probl{\`e}me de passage de l'{\'e}chelle microscopique {\`a} l'{\'e}chelle macroscopique ne
+peut {\^e}tre r{\'e}solu que par des m{\'e}thodes statistiques. En effet, bien que la
+m{\'e}canique nous permette de d{\'e}crire l'{\'e}volution de tout syst{\`e}me, d{\`e}s lors que
+nous connaissons ses {\'e}quations du mouvement et son {\'e}tat {\`a} un instant donn{\'e}, il
+est techniquement impossible de mesurer avec exactitude un tel {\'e}tat dans le cas
+d'un syst{\`e}me thermodynamique\footnote{M{\^e}me s'il {\'e}tait possible de r{\'e}aliser une
+  telle mesure, le nombre d'{\'e}quations {\`a} r{\'e}soudre simultan{\'e}ment (typiquement
+  $10^{23}$) serait alors hors de port{\'e}e de n'importe quel ordinateur, aussi
+  puissant soit-il.}. Les m{\'e}thodes statistiques pr{\'e}sent{\'e}es ici ont donc pour but
+de ``lisser'' les d{\'e}tails de la r{\'e}alit{\'e} et d'en extraire l'essentiel, suffisant
+{\`a} sa description microscopique.
+
+La pr{\'e}sentation de ce formalisme commencera par la d{\'e}finition de l'espace des
+phases, qui est l'espace le plus adapt{\'e} {\`a} l'{\'e}tude des syst{\`e}mes thermodynamiques.
+Puis l'introduction de l'ensemble de Gibbs permettra de montrer que l'{\'e}tat
+macroscopique d'un syst{\`e}me thermodynamique est d{\'e}termin{\'e} par la simple
+connaissance de la densit{\'e} d'{\'e}tats microscopiques dans l'espace des phases,
+celle-ci pouvant {\^e}tre reli{\'e}e sans ambigu{\"\i}t{\'e} {\`a} l'{\'e}tat macroscopique du syst{\`e}me,
+qui lui est mesurable. Enfin, l'{\'e}quation de Boltzmann, r{\'e}gissant l'{\'e}volution
+temporelle de la densit{\'e} d'{\'e}tats dans l'espace des phases, sera introduite.
+
+\section{Espace des phases - {\'E}quations de Hamilton}
+\label{sec:espace-des-phases}
+
+L'\emph{espace des phases} est l'espace le plus adapt{\'e} {\`a} l'{\'e}tude des syst{\`e}mes
+thermodynamiques. Il s'agit d'un espace abstrait qui, pour un gaz de $N$
+particules (indic{\'e}es par $k$), est engendr{\'e} par l'ensemble des coordonn{\'e}es
+$\vx_{k}$ et des impulsions $m_{k}\vv_{k}$ des particules du gaz ; chaque point
+de cet espace repr{\'e}sentant un {\'e}tat du syst{\`e}me consid{\'e}r{\'e}. On appellera le
+sous-espace des positions de l'espace des phases, l'\emph{espace des
+  configurations} et le sous-espace des impulsions, l'\emph{espace des
+  impulsions}. Dans cet espace, l'{\'e}volution du syst{\`e}me est alors r{\'e}gie par les
+\emph{{\'e}quations de Hamilton} :
+\begin{align}
+  m_{k} \, \frac{\partial \vx_{k}}{\partial t} &
+  =  \frac{\partial H}{\partial  \vv_{k}}, \label{eq:eq-hamilton-a} \\
+  m_{k} \, \frac{\partial \vv_{k}}{\partial t} &
+  =  -\frac{\partial H}{\partial  \vx_{k}},  \label{eq:eq-hamilton-b} \\
+  \{\vx_{0k},\vv_{0k}\}& : \text{ {\'E}tat initial},
+\end{align}
+o{\`u} $H$ est la \emph{fonction de Hamilton} (ou \emph{Hamiltonien}) du syst{\`e}me. Il
+s'agit d'un syst{\`e}me d'{\'e}quations diff{\'e}rentielles du premier ordre. Le nombre
+d'{\'e}quations est {\'e}gal {\`a} la dimension de l'espace des phases, soit $6N$ en 3
+dimensions.
+
+Pour illustrer cela, consid{\'e}rons le cas d'une particule de masse $m$ soumise {\`a}
+un champ de force $\V{F}(\vx,t)$ d{\'e}rivant d'un potentiel $\Phi(\vx,t)$
+(tq. $\V{F}(\vx,t) = - \nabla \Phi(\vx,t)$). Ce syst{\`e}me poss{\`e}de $3$ degr{\'e}s de
+libert{\'e} et son espace des phases est de dimension $6$. Dans ce cas le
+Hamiltonien\footnote{Pour les syst{\`e}mes conservatifs, le Hamiltonien est confondu
+  avec l'{\'e}nergie totale (cin{\'e}tique + potentielle). L'{\'e}nergie potentielle est
+  soit d'origine externe, soit due {\`a} l'interaction des particules.} du syst{\`e}me
+est le suivant :
+\begin{equation}
+  \label{eq:hamiltonien-a}
+  H(\vx,\vv,t) = \frac{1}{2}m\,v^{2} + \Phi(\vx,t).
+\end{equation}
+
+L'{\'e}volution du syst{\`e}me est alors donn{\'e}e par la r{\'e}solution des {\'e}quations de
+Hamilton :
+\begin{align}
+  m \, \frac{\partial \vx}{\partial t} &=  \frac{\partial H}{\partial  \vv} =
+  m\vv, \label{eq:eq-hamilton-c}\\
+  m \, \frac{\partial \vv}{\partial t} &=  -\frac{\partial H}{\partial  \vx} = -
+  \nablax \Phi = \V{F}, \label{eq:eq-hamilton-d}\\
+  &(\vx_{0},\vv_{0}) : \text{ {\'E}tat initial}.
+\end{align}
+
+On remarquera que dans le cas pr{\'e}sent, la seconde {\'e}quation de Hamilton
+correspond {\`a} la loi fondamentale de la \emph{dynamique} : $\V F = m\drt
+\vv$. Quant {\`a} la premi{\`e}re, elle compte pour d{\'e}finition de la \emph{cin{\'e}matique}
+: $\drt \vx = \vv$. Il s'agit donc d'un simple probl{\`e}me de dynamique, dont la
+g{\'e}n{\'e}ralisation {\`a} un syst{\`e}me de $N$ particules en interaction de potentiel de
+paires ne pose aucune difficult{\'e}. Cependant, pour les syst{\`e}mes de taille
+macroscopique, $N$ est de l'ordre du nombre d'Avogadro $\cn_{A} \approx
+6,02\,.\,10^{23}$ et il est impossible de construire un ordinateur capable de
+r{\'e}soudre un syst{\`e}me d'{\'e}quations aussi grand. C'est pourquoi nous allons adopter
+le point de vue de la physique statistique et diminuer consid{\'e}rablement le
+nombre de degr{\'e}s de libert{\'e}.
+
+\section[Fonction de distribution dans l'espace des phases]{Fonction de distribution dans l'espace des phases}
+\label{sec:fonction-de-distribution-espace-des-phases}
+
+\subsection{Fonction de distribution {\`a} N particules}
+\label{sec:fonction-de-distribution-n-particules}
+
+{\`A} chaque {\'e}tat macroscopique ($\rho,\,\vu,\,T$) d'un syst{\`e}me thermodynamique
+correspond toute une collection d'{\'e}tats microscopiques $\{
+(\vx_{k},\vv_{k})_{k=1\dots N}\}$ diff{\'e}rents\footnote{On parle d'{\'e}tats
+  microscopiques compatibles.}. On appellera \emph{ensemble de Gibbs} une telle
+collection infinie de syst{\`e}mes microscopiques diff{\'e}rents, mais identiques du
+point de vue macroscopique.
+
+Le nombre de syst{\`e}mes de l'ensemble de Gibbs {\'e}tant extr{\^e}mement grand, les points
+repr{\'e}sentatifs correspondants sont denses dans l'espace des phases. Il est donc
+possible de d{\'e}finir une \emph{densit{\'e} d'{\'e}tats dans l'espace des phases}
+repr{\'e}sent{\'e}e par une \emph{fonction de distribution} que l'on notera $f^{N}$. Cette
+fonction est d{\'e}pendante des coordonn{\'e}es $\Omega =
+(\vx_1,\dots,\vx_N,\vv_1,\dots,\vv_N)$ et du temps $t$. Alors
+par d{\'e}finition, la quantit{\'e} :
+\begin{equation}
+  f^{N}(\Omega,t)\,d\Omega,
+\end{equation}
+repr{\'e}sente la probabilit{\'e} de trouver, {\`a} l'instant $t$, le point repr{\'e}sentatif de
+l'{\'e}tat microscopique du syst{\`e}me, dans le volume {\'e}l{\'e}mentaire $d\Omega =
+d\vx_{1}\dots d\vx_{N}d\vv_{1}\dots d\vv_{N}$ de l'espace des phases centr{\'e} sur
+$\Omega$.
+
+Cette fonction de distribution doit {\^e}tre normalis{\'e}e :
+\begin{equation}
+  \int_{\Gamma} f(\Omega,t)\,d\Omega = 1 ,\; \forall t,
+\end{equation}
+o{\`u} l'int{\'e}grale est faite sur tout l'espace des phases $\Gamma$.
+
+\subsection{Fonction de distribution r{\'e}duite}
+\label{sec:fonction-de-distribution-reduite}
+
+La fonction de distribution d{\'e}finie dans la section pr{\'e}c{\'e}dente est qualifi{\'e}e de
+\emph{fonction de distribution {\`a} $N$ particules} (not{\'e}e ici $f^{N}$). Elle peut,
+dans le cas particulier o{\`u} les particules du syst{\`e}me ne sont pas
+corr{\'e}l{\'e}es\footnote{Dans ce cas, la probabilit{\'e} de trouver une des particules du
+  syst{\`e}me dans un {\'e}tat particulier $(\vx,\vv)$ est ind{\'e}pendant de l'{\'e}tat de
+  toutes les autres particules. C'est notamment le cas des gaz parfaits, pour
+  lesquels le temps d'interaction particule-particule est tr{\`e}s court devant le
+  temps de vol balistique des particules.}, {\^e}tre r{\'e}duite par int{\'e}gration sur
+l'espace des phases de toutes les particules, sauf une, soit :
+\begin{equation}
+  f^{1}(\vx, \vv,t) = \int f^{N}(\Omega,t)\,d\Omega_{1} \dots d\Omega_{N-1},
+\end{equation}
+o{\`u} $d\Omega_{i} = d\vx_{i}d\vv_{i}$. La fonction de distribution qui r{\'e}sulte
+de cette int{\'e}gration est qualifi{\'e}e de \emph{fonction de distribution r{\'e}duite}
+(ou {\`a} une particule). Cette fonction ne d{\'e}pend plus que de 6 coordonn{\'e}es (3 en
+configurations et 3 en vitesses). Dans ce qui suit nous n'utiliserons plus que
+la fonction de distribution r{\'e}duite, en gardant {\`a} l'esprit que nous nous
+restreignons aux gaz de particules non corr{\'e}l{\'e}es.
+
+\subsection{Fonction de distribution et grandeurs macroscopiques}
+\label{sec:fonction-de-distribution-et-grandeurs-macroscopiques}
+
+Consid{\'e}rons une grandeur microscopique $\ca(\vx,\vv,t)$, la grandeur
+macroscopique locale associ{\'e}e sera donn{\'e}e par l'int{\'e}grale sur l'espace des
+vitesses de $\ca$ pond{\'e}r{\'e}e par $f$ :
+\begin{equation}
+  \label{eq:moy-observable}
+  \langle \ca \rangle(\vx,t) = \int \ca\,f\,d\vv.
+\end{equation}
+
+En particulier, si $\ca(\vx,\vv,t) \equiv \Psi_{k}(\vv) = \bigotimes^{k} \vv$,
+la variable macroscopique associ{\'e}e $\cm_k \equiv \langle\ca\rangle$ est appel{\'e}e
+\emph{moment}\footnote{Tout comme la fonction $\Psi_{k}$, le moment $\cm_k$ est
+  un tenseur d'ordre $k$.} d'ordre $k$ de $f$. Ces moments sont tr{\`e}s importants,
+car il sont \emph{essentiellement {\'e}gaux} aux grandeurs macroscopiques que nous
+mesurons, comme la densit{\'e}, la vitesse, la temp{\'e}rature, etc. Ils sont donn{\'e}s
+par :
+\begin{equation}
+  \label{eq:moments}
+  \cm_k(\vx,t) = \int  \Psi_{k}(\vv)\,f(\vx,\vv,t)\, d \vv.
+\end{equation}
+
+En particulier, pour $k=0,1$ nous avons respectivement la densit{\'e} et l'impulsion
+:
+\begin{align}
+  \cm_{0} = \rho(\vx,t) = \int f(\vx,\vv,t)\, d \vv,   \label{eq:moment-rho}\\
+  \cm_{1} = \rho(\vx,t)\, \vu(\vx,t)  =  \int \vv\, f(\vx,\vv,t)\, d
+  \vv.  \label{eq:moment-u}
+\end{align}
+
+Pour les moments d'ordres sup{\'e}rieurs, il est pr{\'e}f{\'e}rable de se placer dans le
+r{\'e}f{\'e}rentiel en mouvement avec le fluide. On prendra $\Psi_{k}(\vxi) =
+\bigotimes^{k}\vxi$, avec $\vxi = (\vv - \vu(\vx,t))$. Alors, pour $k=2$ on
+obtient :
+\begin{equation}
+  \label{eq:moment-tenseur-visc}
+  \cm_{2} = \V P(\vx,t) = \int \vxi\vxi\, f(\vx,\vv,t)\, d \vxi,
+\end{equation}
+o{\`u} $\V P(\vx,t)$ est le tenseur des pressions, que l'on peut d{\'e}composer en $\V
+P = \V \Pi + \I p $, avec $p$, la pression cin{\'e}tique et $ \V \Pi$ le
+tenseur des contraintes visqueuses, qui est de trace nulle.
+
+En l'absence de contraintes visqueuses, $\V P$ se r{\'e}duit {\`a} la pression cin{\'e}tique
+qui est donn{\'e}e par la trace de~\eqref{eq:moment-tenseur-visc}, soit en dimension
+$D$ :
+\begin{equation}
+  \label{eq:moment-nrj}
+  D\,p(\vx,t)  = \int \vxi^{2}\, f(\vx,\vv,t)\, d \vxi
+  = 2\,\rho\,\varepsilon(\vx,t),
+\end{equation}
+o{\`u} $\varepsilon$ est l'{\'e}nergie interne.
+
+Or, le th{\'e}or{\`e}me d'{\'e}quipartition de l'{\'e}nergie nous donne $\displaystyle
+\varepsilon= \frac{D}{2}\frac{k_{B}T}{m}$. Dont on d{\'e}duit que la loi d'{\'e}tat du
+gaz sera celle d'un gaz parfait :
+\begin{equation}
+  \label{eq:p}
+  p = \rho \frac{k_{B}T}{m} = \rho \theta.
+\end{equation}
+
+Finalement, pour $k=3$, nous obtenons le tenseur des flux d'{\'e}nergie interne
+par conduction :
+\begin{equation}
+  \label{eq:Q}
+  \cm_{3} = 2\,\V Q(\vx,t) = \int \vxi\vxi\vxi\, f(\vx,\vv,t)\, d \vxi.
+\end{equation}
+
+Le flux de chaleur par conduction est alors donn{\'e} par $\V q_{\alpha} = \V
+Q_{\alpha\beta\beta}$.
+
+  
+\subsection{Fonction de distribution d'{\'e}quilibre}
+\label{sec:fonction-de-distribution-equilibre}
+
+Un {\'e}tat macroscopique particulier des syst{\`e}mes thermodynamiques est l'\emph{{\'e}tat
+  d'{\'e}quilibre}. Cet {\'e}tat d'{\'e}quilibre peut {\^e}tre atteint \emph{localement} ou
+\emph{globalement}, on parlera alors respectivement de syst{\`e}mes {\`a} l'{\'e}quilibre
+thermodynamique local (ETL) ou global (ETG). L'{\'e}quilibre thermodynamique global
+est caract{\'e}ris{\'e} par l'homog{\'e}n{\'e}it{\'e} et la stationnarit{\'e} du syst{\`e}me dans son
+ensemble, la fonction d'{\'e}quilibre est alors ind{\'e}pendante du temps et de
+l'espace. Signalons qu'{\`a} l'ETG, bien que la fonction de distribution soit
+stationnaire, le point repr{\'e}sentatif de l'{\'e}tat du syst{\`e}me {\'e}volue sous les
+{\'e}quations de Hamilton dans l'espace des phases. En particulier, les particules
+du syst{\`e}me collisionnent et la fonction de distribution d'{\'e}quilibre devra {\^e}tre
+compatible avec les propri{\'e}t{\'e}s de ces collisions.
+
+L'obtention de l'expression de la distribution d'{\'e}quilibre, not{\'e}e $f^{eq}$,
+n{\'e}cessite l'introduction d'un th{\'e}or{\`e}me fondamental en physique statistique, dit
+\emph{th{\'e}or{\`e}me H de Boltzmann}\footnote{Le th{\'e}or{\`e}me H est l'{\'e}quivalent cin{\'e}tique
+  du \emph{second principe de la thermodynamique}.}. Ce th{\'e}or{\`e}me stipule qu'{\`a}
+l'{\'e}quilibre, un syst{\`e}me thermodynamique maximise une fonctionnelle de $f$, not{\'e}e
+$H$, sous la \emph{contrainte des trois premiers moments} de $f$. Ces trois
+moments sont les grandeurs invariantes (conserv{\'e}es) du syst{\`e}me sous l'effet des
+collisions particule-particule ; il s'agit de la densit{\'e}~\eqref{eq:moment-rho},
+de la quantit{\'e} de mouvement~\eqref{eq:moment-u} et de
+l'{\'e}nergie~\eqref{eq:moment-nrj}. Cette fonctionnelle se nomme
+\emph{fonctionnelle d'entropie} et son expression est la suivante :
+\begin{equation}
+  \label{eq:H}
+  H(f) = \int f \ln f d\vv.
+\end{equation}
+
+L'expression de la fonction d'{\'e}quilibre $\feq$ s'obtient alors par la m{\'e}thode
+d'optimisation sous contraintes des multiplicateurs de Lagrange. Cette m{\'e}thode
+consiste {\`a} d{\'e}finir une nouvelle fonctionnelle :
+\begin{equation}
+  \label{eq:H1}
+  \hat{H} := H + \lambda_{\rho} \rho + \V{\lambda}_{\rho \vu} \cdot \rho \vu
+  + \lambda_{\rho\varepsilon} \rho \varepsilon,
+\end{equation}
+augment{\'e}e de ses contraintes.
+Soit, en utilisant l'expression des moments :
+\begin{equation}
+  \label{eq:H2}
+  \hat{H} := \int \left(f \ln f + \lambda_{\rho} f + \V{\lambda}_{\rho \vu} \cdot \vv  f
+    + \lambda_{\rho\varepsilon}  \frac{(\vv - \vu)^{2}}{2} f \right) d\vv,
+\end{equation}
+o{\`u} les $\lambda_{\rho,\rho\vu,\rho\varepsilon}$ sont les multiplicateurs de
+Lagrange associ{\'e}s aux contraintes des trois premiers moments. La fonction
+d'{\'e}quilibre est alors solution de l'{\'e}quation :
+\begin{equation}
+  \left[\frac{\partial \hat{H}}{\partial f}\right]_{f=f^{eq}} = 0.
+\end{equation}
+Soit :
+\begin{equation}
+  \int_{-\infty}^{+\infty} \frac{\partial}{\partial f}\left(f \ln f + \lambda_{\rho} f +
+    \V{\lambda}_{\rho \vu} \cdot \vv f + \lambda_{\rho\varepsilon}
+    \frac{(\vv - \V{u})^{2}}{2} f \right) d\vv= 0, \, \forall v.
+\end{equation}
+Et comme cette expression est vraie pour toute perturbation de $f$ autour de
+l'{\'e}quilibre, nous avons :
+\begin{equation}
+  \ln \feq + 1 + \lambda_{\rho} + \V{\lambda}_{\rho \V{u}} \cdot
+  \vv + \lambda_{\rho\varepsilon} \frac{(\vv - \V{u})^{2}}{2} = 0,
+\end{equation}
+ou encore :
+\begin{equation}
+  \feq = A\,\exp{\left(- \V{\lambda}_{\rho \V{u}} \cdot \vv
+      - \lambda_{\rho\varepsilon}  \frac{(\vv - \V{u})^{2}}{2}\right)},
+\end{equation}
+avec $A = \exp{\left(- 1 - \lambda_{\rho}\right)}$.
+
+Les inconnues $\{ A,\V{\lambda}_{\rho\vu},\lambda_{\rho\varepsilon} \}$,
+s'obtiennent alors gr{\^a}ce aux contraintes d'invariance collisionnelle :
+\begin{align}
+  \rho &= \int f d\vv = \int \feq d\vv, \\
+  \rho \V{u} &= \int \vv f d\vv = \int \vv \feq d\vv,\\
+  D \rho \frac{k_{B} T}{m} &= \int | \vv - \V{u} |^2 \,f d\vv = \int | \vv - \V{u} |^2 \feq d\vv.
+\end{align}
+Soit :
+\begin{align}
+  A &= \rho\left(\frac{m}{2 \pi k_B T} \right)^{D/2},\\
+  \V{\lambda}_{\rho\vu} &= \V 0 ,\\
+  \lambda_{\rho\varepsilon} &= \frac{m}{k_{B}T}.
+\end{align}
+
+La fonction d'{\'e}quilibre obtenue est finalement la \emph{distribution de
+  Maxwell-Boltzmann} :
+\begin{equation}
+  \label{eq:dist-max-bolt}
+  f^{eq} = \rho\left(\frac{m}{2 \pi k_B T} \right)^{D/2}
+  \exp{\left(-\frac{m(\vv - \vu)^{2}}{2 k_B T}\right)}.
+\end{equation}
+
+Cette fonction est une Gaussienne dans l'espace des vitesses microscopiques
+$\vv$, dont la surface sous la courbe est la densit{\'e} $\rho$, le barycentre est
+la vitesse macroscopique $\vu$ et dont la largeur {\`a} mi-hauteur d{\'e}pend de la
+temp{\'e}rature $T$. On remarquera qu'elle ne d{\'e}pend explicitement que des trois
+premiers moments de $f$.
+
+
+\section{{\'E}volution de la fonction de distribution dans
+  l'espace des phases}
+\label{sec:evolution-fonction-distribution}
+
+Nous sommes maintenant en possession d'une fonction de distribution $f$ dans
+l'espace des phases, nous connaissons son expression {\`a} l'{\'e}quilibre
+thermodynamique et nous savons que les grandeurs hydrodynamiques du syst{\`e}me sont
+donn{\'e}es par ses trois premiers moments dans l'espace des vitesses. Cependant,
+nous ne savons pas encore comment cette fonction de distribution doit
+{\'e}voluer. C'est ce que nous allons rechercher maintenant, dans le cas particulier
+o{\`u} le syst{\`e}me est conservatif. Cette classe de syst{\`e}mes englobe tous les gaz de
+particules en interaction de potentiel de paire.
+
+
+Nous allons d'abord rechercher l'{\'e}quation d'{\'e}volution pour la fonction de
+distribution r{\'e}duite (donc pour une particule seule -- sans collision), dite
+\emph{{\'e}quation de Liouville}. Puis, par le biais d'un op{\'e}rateur, nous
+introduirons les collisions entre particules, pour finalement obtenir
+l'\emph{{\'e}quation de Boltzmann}.
+
+\subsection{{\'E}quation de Liouville}
+\label{sec:equation-liouville}
+
+En consid{\'e}rant l'{\'e}volution sous les {\'e}quations de Hamilton d'un ensemble de
+points repr{\'e}sentatifs, contenus dans un volume de l'espace des phases, on montre
+que pour les syst{\`e}mes conservatifs, ce volume est conserv{\'e} au cours du
+temps\footnote{Ce volume peut se d{\'e}former, s'effilocher, etc. Mais son volume
+  restera toujours invariant.}. Une mani{\`e}re de d{\'e}terminer l'{\'e}quation d'{\'e}volution
+de la fonction $f$ dans l'\emph{espace des phases}, consiste donc {\`a} assimiler
+le contenu de cet espace {\`a} un \emph{fluide incompressible}, de densit{\'e} locale
+$f(\vx,\vv,t)$. L'{\'e}quation d'{\'e}volution de ce fluide peut ainsi s'{\'e}crire en
+repr{\'e}sentation lagrangienne sous la forme :
+\begin{equation}
+  \Dt f = 0,
+\end{equation}
+o{\`u} $\Dt$ est l'op{\'e}rateur de d{\'e}riv{\'e}e particulaire. Dans l'espace des phases, la
+repr{\'e}sentation Eulerienne de cet op{\'e}rateur est la suivante :
+\begin{equation}
+  \Dt \equiv \drt + \drt\vx\cdot\nablax + \drt\vv\cdot\nablav.
+\end{equation}
+En utilisant les {\'e}quations de Hamilton
+\eqref{eq:eq-hamilton-a}-\eqref{eq:eq-hamilton-b}, cet op{\'e}rateur peut {\^e}tre
+r{\'e}{\'e}crit sous la forme :
+\begin{equation}
+  \Dt \rightarrow \cl = \drt +
+  \frac{1}{m}\frac{\partial H}{\partial \vv}\cdot\nablax -
+  \frac{1}{m}\frac{\partial H}{\partial \vx}\cdot\nablav,
+\end{equation}
+que l'on appelle op{\'e}rateur de Liouville. On obtient finalement l'{\'e}quation
+d'{\'e}volution suivante pour $f$, appel{\'e}e \emph{{\'e}quation de Liouville {\`a} une
+  particule} :
+\begin{equation}
+  \label{eq:liouville}
+  \cl f \equiv   \drt f + \vv\cdot\nablax f
+  + \V g \cdot \nablav f = 0,
+\end{equation}
+o{\`u} l'on a pos{\'e} $\V g = \V{F}/m$.
+
+\begin{figure}[h!]
+  \centering
+  \input{images/elements-theorie-cinetique/transport.pdf_t}
+  \caption{Transport de la fonction de distribution dans l'espace des phases sur
+    un laps de temps $\delta t$.}
+  \label{fig:transport}
+\end{figure}
+
+Il s'agit d'un \emph{transport pur} de $f$ dans l'espace des phases, {\`a} la
+vitesse $\vv$ dans l'espace des configurations et {\`a} la ``vitesse'' $\V{g}$ dans
+l'espace des vitesses. La figure~\ref{fig:transport} illustre l'action de
+l'op{\'e}rateur $\cl$ sur $f$. Signalons enfin que dans l'{\'e}quation de Liouville {\`a}
+une particule, la force $\V F$ est le \emph{champ moyen} cr{\'e}{\'e} par l'ensemble des
+particules ou/et cr{\'e}{\'e} {\`a} l'ext{\'e}rieur du syst{\`e}me.
+
+\subsection{Op{\'e}rateur de collisions}
+\label{sec:operateur-collision}
+
+L'{\'e}quation de Liouville ne donnant l'{\'e}volution de la fonction de distribution
+que d'une particule seule, elle ne permet pas de rendre compte des collisions
+inter-particules au sein du fluide. Nous allons donc r{\'e}introduire ces collisions
+par le biais d'un op{\'e}rateur agissant sur $f$ dans l'{\'e}quation de Liouville :
+\begin{equation}
+  \cl f =  \left( \frac{\partial f}{\partial t}\right)_{coll}.
+\end{equation}
+Cet op{\'e}rateur traduira essentiellement la modification de la fonction de
+distribution due aux collisions binaires au sein du gaz\footnote{Les collisions
+  binaires sont les plus fr{\'e}quentes, car plus probables que les collisions {\`a}
+  plus de deux particules.}. Plusieurs op{\'e}rateurs ont {\'e}t{\'e} propos{\'e}s, le premier
+par Boltzmann lui-m{\^e}me, mais nous ne parlerons ici que du plus simple et le plus
+couramment utilis{\'e} : l'op{\'e}rateur BGK~\cite{Bhatnagar1954} (pour
+\textbf{B}hatnagar, \textbf{G}ross et \textbf{K}rook, ses auteurs).
+
+Cet op{\'e}rateur est construit {\`a} partir d'un raisonnement assez simple : l'effet
+des collisions est de faire relaxer la fonction de distribution $f$, vers la
+fonction d'{\'e}quilibre locale $\feq$ (voir figure~\ref{fig:collisions}), en un
+temps caract{\'e}ristique $\tau$, inversement proportionnelle {\`a} la fr{\'e}quence des
+collisions particule-particule.
+
+Plus pr{\'e}cis{\'e}ment, on supposera que $f$ relaxe vers $\feq$ selon une loi
+exponentielle de temps $\tau$\footnote{Les collisions constituent un processus
+  al{\'e}atoire, dont on cherche le nombre d'{\'e}v{\'e}nements sur un laps de temps
+  donn{\'e}. Leur r{\'e}partition suit donc une loi de Poisson, d'o{\`u} la d{\'e}croissance
+  exponentielle.} :
+\begin{equation}
+  f(t) = f(t=0) \exp{\left(-\frac{t}{\tau}\right)} + \left[1 -
+    \exp{\left(-\frac{t}{\tau}\right)}\right] \feq.
+\end{equation}
+
+\begin{figure}[h]
+  \centering
+  \input{images/elements-theorie-cinetique/collisions.pdf_t}
+  \caption{Effet des collisions sur la fonction de distribution.}
+  \label{fig:collisions}
+\end{figure}
+
+Or nous n'utiliserons cette expression que sur des temps courts par rapport au
+temps de relaxation, nous pouvons donc la lin{\'e}ariser. Le d{\'e}veloppement limit{\'e} au
+premier ordre en $t=0$ de $\exp{(-t/\tau)}$ {\'e}tant $1 - t/\tau$, pour un petit
+intervalle de temps $\delta t$, nous avons :
+\begin{equation}
+  f(\vx,\vv,t + \delta t) = f(\vx,\vv,t) -
+  \frac{\delta t}{\tau} (f(\vx,\vv,t) - \feq(\vx,\vv)),
+\end{equation}
+d'o{\`u} 
+\begin{equation}
+  \label{eq:BGK}
+  \left( \frac{\partial f}{\partial t}\right)_{coll} = - \frac{1}{\tau}(f - f^{eq}).
+\end{equation}
+
+Munie de cet op{\'e}rateur de collisions, l'{\'e}quation de Liouville devient :
+\begin{equation}
+  \label{eq:L-BGK}
+  \cl f = -\frac{1}{\tau}(f - \feq),
+\end{equation}
+ou encore :
+\begin{equation}
+  \label{eq:Boltzmann-BGK}
+  \drt f + \vv\cdot\nablax f + \V g \cdot\nablav f = -\frac{1}{\tau}(f - \feq).
+\end{equation}
+C'est l'\emph{{\'e}quation de Boltzmann-BGK}.
+
+On remarquera que le terme $f^{neq} = f - \feq$, correspond {\`a} la partie hors
+{\'e}quilibre de $f$. On remarquera aussi que l'effet des collisions dispara{\^\i}t
+lorsque le syst{\`e}me est {\`a} l'{\'e}quilibre ($f^{neq} = f - \feq = 0$).
+
+\section{Gaz dilu{\'e}s -- Limite de validit{\'e} de l'{\'e}quation de Boltzmann}
+\label{sec:gaz-dillu{\'e}s}
+
+Les approximations faites lors de la d{\'e}rivation de l'{\'e}quation de Boltzmann,
+notamment l'absence de corr{\'e}lations entre les particules et la d{\'e}finition des
+grandeurs macroscopiques comme moments de la fonction de distribution, nous
+am{\`e}nent {\`a} d{\'e}finir les limites de validit{\'e} de ces approximations.
+
+Commen{\c c}ons par d{\'e}finir le crit{\`e}re de non-corr{\'e}lations entre les particules du
+gaz. L'{\'e}quation de Boltzmann d{\'e}riv{\'e}e dans ce chapitre repr{\'e}sente l'{\'e}volution
+d'un \emph{gaz dilu{\'e}} de $N$ mol{\'e}cules identiques de masse $m$ confin{\'e}es {\`a}
+l'int{\'e}rieur d'une bo{\^\i}te de volume $V$. Le gaz est suppos{\'e} parfait, \ie que
+l'{\'e}nergie d'interaction entre les mol{\'e}cules est n{\'e}gligeable devant leur {\'e}nergie
+cin{\'e}tique, ou de fa{\c c}on similaire, que le temps d'interaction entre les
+particules est tr{\`e}s petit devant leur temps de vol libre. L'approximation ``gaz
+parfait'' sera d'autant meilleure que le gaz sera dilu{\'e}. Pour d{\'e}finir la
+dilution, appelons $d$ le diam{\`e}tre effectif\footnote{$d$ est le diam{\`e}tre associ{\'e}
+{\`a} la section efficace totale de la mol{\'e}cule, \ie le diam{\`e}tre de la mol{\'e}cule vue
+comme une sph{\`e}re dure.} des mol{\'e}cules et $\delta$ la distance intermol{\'e}culaire
+moyenne (voir Fig.~\ref{fig:limites-gaz-dilu{\'e}s}), alors le gaz sera qualifi{\'e} de
+\emph{dilu{\'e}} si :
+\begin{equation}
+  \label{eq:gaz-dilue}
+  \frac{\delta}{d} \gg 1, 
+\end{equation}
+dans le cas contraire, le gaz sera qualifi{\'e} de \emph{dense}.
+
+La distance intermol{\'e}culaire s'exprime d'autre part en fonction de la densit{\'e}
+locale $n = N/V$, comme $\delta \sim n^{-1/3}$ en dimension 3.
+
+D'autre part, le nombre $n$ de mol{\'e}cules contenues dans un volume {\'e}l{\'e}mentaire
+repr{\'e}sentatif (VER) doit {\^e}tre suffisamment grand pour que les fluctuations
+statistiques y soient n{\'e}gligeables, sans quoi les d{\'e}finitions des grandeurs
+macroscopiques perdent leur sens. L'amplitude des fluctuations statistiques des
+grandeurs macroscopiques {\'e}tant, pour des particules non corr{\'e}l{\'e}es, de l'ordre de
+$n/\sqrt{n}$ (\cf \cite{Diu}), on a pour $n=10^{3}$, des fluctuations de l'ordre
+de $3\%$ et elles seront de $1\%$ pour $n=10^{4}$. Nous supposerons qu'un niveau de
+fluctuations de $3\%$ est acceptable, d'o{\`u} un nombre minimum de $n_{min} =
+10^{3}$ mol{\'e}cules contenues dans le VER. Ainsi, la longueur minimale
+repr{\'e}sentative $l_{VER}$ devra r{\'e}pondre au crit{\`e}re $l_{VER}/\delta \ge 10$. La
+longueur macroscopique $L$ caract{\'e}ristique du syst{\`e}me {\'e}tudi{\'e} devra donc {\^e}tre
+sup{\'e}rieure {\`a} la longueur {\'e}l{\'e}mentaire repr{\'e}sentative $l_{VER}$, pour que les
+fluctuations soient n{\'e}gligeables.
+
+\begin{figure}[h]
+  \centering
+  \input{images/elements-theorie-cinetique/limites.pdf_t}
+  \caption{Limites des diff{\'e}rentes approximations (\cf Bird~\cite{bird94}). Les
+    droites $\delta/d=7$ (limite gaz dense - gaz dilu{\'e}), $L/\delta=100$ et
+    $Kn=0,1$ sont donn{\'e}es {\`a} titre indicatif. La longueur $L$ du syst{\`e}me est
+    prise telle que $L=10\,l_{VER}$ pour un niveau de fluctuations admissible de
+    $3\%$. Pour de l'air {\`a} TPS (\ie $T = 273\,K$ et $P=10^{5}\,Pa$), les
+    diff{\'e}rents r{\'e}gimes d'{\'e}coulement (fonction du nombre de Knudsen) on {\'e}t{\'e}
+    repr{\'e}sent{\'e}s. MMC repr{\'e}sente le r{\'e}gime hydrodynamique, Gl le r{\'e}gime de
+    glissement, Tr le r{\'e}gime transitionnel et ML celui des mol{\'e}cules libres.}
+  \label{fig:limites-gaz-dilu{\'e}s}
+\end{figure}
+
+Comme cela est fait en annexe (\cf annexe~\ref{chap:nombres-sans-dimension}),
+regardons le cas particulier de l'air dans des conditions normales de
+temp{\'e}rature et de pression (\ie $T = 273\,K$ et $P=10^{5}\,Pa$). Le diam{\`e}tre
+classique de l'air, vu comme une mol{\'e}cule moyenne, est de l'ordre de $d\approx
+0,35\,nm$, d'autre part, dans ces conditions standard, l'air est caract{\'e}ris{\'e} par
+$\delta =3,3\,nm$, un libre parcours moyen $\lambda = 65\,nm$ et une densit{\'e}
+num{\'e}rique $n=2,7\cdot10^{25}\,m^{-3}$. Dans ces conditions, la longueur
+repr{\'e}sentative limite est $l_{VER} = 10\,\delta = 33\,nm$, soit $l_{VER} \approx
+\lambda/2$.
+
+On remarque donc que lorsque l'on se rapproche du r{\'e}gime transitionnel (pour
+$K_{n}=\lambda/L\sim 1$), la longueur $L$ devient du m{\^e}me ordre de grandeur que
+$l_{VER}$ et alors il n'est pas {\'e}vident que l'{\'e}quation de Boltzmann, sous les
+hypoth{\`e}ses retenues ici, soit suffisante. Bien que l'objectif soit ici
+d'atteindre le r{\'e}gime transitionnel par r{\'e}solution de l'{\'e}quation de Boltzmann,
+ces consid{\'e}rations sur les fluctuations d{\'e}passent le cadre de cette th{\`e}se.
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "these.tex"
+%%% End: 

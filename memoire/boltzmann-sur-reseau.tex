@@ -1,0 +1,1735 @@
+\chapter[L'{\'e}quation de Boltzmann sur r{\'e}seau]{L'{\'e}quation de Boltzmann \\ sur
+  r{\'e}seau}
+\label{chap:boltzmann-sur-reseau}
+
+Ce chapitre constitue le coeur de cette th{\`e}se. Il porte sur le d{\'e}veloppement
+d'une m{\'e}thode de r{\'e}solution de l'{\'e}quation Boltzmann-BGK, que l'on souhaite
+adapt{\'e}e {\`a} la r{\'e}solution d'{\'e}coulements dans des r{\'e}gimes pouvant aller de
+l'hydrodynamique jusqu'au r{\'e}gime transitionnel. Ces diff{\'e}rents r{\'e}gimes pouvant
+cohabiter aux sein du m{\^e}me domaine d'int{\'e}gration.
+
+Pour r{\'e}pondre {\`a} ce probl{\`e}me, nous allons proc{\'e}der {\`a} une extension particuli{\`e}re
+des LBM, que l'on sait {\^e}tre valide dans le r{\'e}gime hydrodynamique, de sorte {\`a} les
+{\'e}tendre jusqu'au r{\'e}gime transitionnel. La d{\'e}marche que nous allons suivre est
+celle propos{\'e}e par Shan et He dans l'article~\cite{ShanHe1998}. Il est montr{\'e}
+dans cet article que les LBM peuvent se construire {\`a} partir de l'{\'e}quation de
+Boltzmann-BGK, en d{\'e}veloppement d'une part la fonction de distribution sur la
+base des polyn{\^o}mes d'Hermite, comme l'a fait Grad~\cite{GradMoments1949} dans sa
+th{\'e}orie des moments et d'autre part, en calculant les moments de cette fonction
+de distribution par une quadrature de Gauss-Hermite. Il est montr{\'e} en
+particulier que les LBM classiques $D_{2}Q_{9}$ et $D_{3}Q_{27}$ s'obtiennent en
+d{\'e}veloppant la fonction de distribution d'{\'e}quilibre {\`a} l'ordre deux sur la base
+des polyn{\^o}mes d'Hermite et en calculant ses moments gr{\^a}ce {\`a} une quadrature de
+Gauss-Hermite {\`a} trois points par direction ; quadrature que nous noterons par la
+suite $\ch_{3}$. Comme nous le verrons, l'ordre de la quadrature d{\'e}termine, dans
+ce contexte, le moment d'ordre le plus {\'e}lev{\'e} de la fonction de distribution
+qu'il est possible de calculer. Par exemple, une quadrature {\`a} trois points par
+direction ne permettra pas de calculer le flux de chaleur, ce qui explique que
+les LBM classiques ne supportent pas la thermique. Parti de ce constat, il est
+alors tentant de chercher {\`a} augmenter l'ordre de la quadrature, de fa{\c c}on {\`a}
+repr{\'e}senter (rendre calculable) les moments de la fonction de distribution
+d'ordres {\'e}lev{\'e}s, dont l'importance grandit avec le degr{\'e} de
+rar{\'e}faction/confinement d'un {\'e}coulement.
+
+Avant de pr{\'e}senter cette d{\'e}marche particuli{\`e}re, commen{\c c}ons par faire un bref
+{\'e}tat de l'art concernant les diff{\'e}rentes voies explor{\'e}es pour {\'e}tendre les LBM
+aux r{\'e}gimes non-hydrodynamiques.
+
+\section[Sch{\'e}mas de Boltzmann sur r{\'e}seau]{Sch{\'e}mas de Boltzmann sur r{\'e}seau
+  pour les {\'e}coulements non-hydrodynamiques}
+\label{sec:LBM-non-hydro}
+
+Les \emph{m{\'e}thodes de Boltzmann sur r{\'e}seau} (LBM) sont une classe de m{\'e}thodes de
+dynamique des fluides sur ordinateur (CFD), b{\^a}ties sur la base de
+l'\emph{{\'e}quation de Boltzmann-BGK sur r{\'e}seau} (LBE), {\`a} laquelle a {\'e}t{\'e} ajout{\'e} le
+support de ph{\'e}nom{\`e}nes physiques\footnote{Les LBM constituent maintenant une
+  alternative viable et comp{\'e}titive aux techniques classiques de CFD. Elles
+  offrent la possibilit{\'e} de simuler, par exemple, des {\'e}coulements turbulents, des
+  {\'e}coulements multiphasiques, les ph{\'e}nom{\`e}nes capillaires, entre autres. Il faut
+  noter n{\'e}anmoins qu'aucune des LBM ne supporte la thermique de mani{\`e}re
+  intrins{\`e}que, comme doit le permettre l'{\'e}quation de Boltzmann-BGK. Les LBM
+  anisothermes sont construites en couplant l'{\'e}quation de Boltzmann-BGK sur
+  r{\'e}seau (isotherme) et l'{\'e}quation de la chaleur.} non r{\'e}gis initialement par
+l'{\'e}quation de Boltzmann-BGK. L'{\'e}quation de Boltzmann-BGK repr{\'e}sente en effet,
+par sa d{\'e}finition, un gaz parfait dilu{\'e}. La construction des LBM commence par
+supposer que l'{\'e}quation de Boltzmann-BGK n'est pas valide uniquement pour les
+gaz parfaits dilu{\'e}s, mais aussi pour les liquides. L'objectif entendu des LBM
+n'est pas de simuler des liquides avec l'{\'e}quation de Boltzmann-BGK, ce qui
+n'aurait pas de sens, mais de construire des sch{\'e}mas de r{\'e}solution des {\'e}quations
+de Navier-Stokes\footnote{L'analogie entre gaz et liquides peut sembler abusive
+  au premier abord, d'autant qu'il est courant avec les LBM, de modifier la
+  densit{\'e} du liquide volontairement, notamment pour imposer une valeur de
+  pression sur un bord, comme cela est fait avec les conditions aux bords de Zou
+  et He~\cite{ZouHe1997}. En fait, cette d{\'e}marche est acceptable dans le cadre
+  ``limit{\'e}'' d'application des LBM. Ces m{\'e}thodes s'appliquent en effet {\`a} des
+  {\'e}coulements isothermes, pour lesquels la pression du liquide, donn{\'e}e par la
+  loi des gaz $p=\rho\theta_{0}$, ne d{\'e}pend que de la densit{\'e} $\rho$. La
+  r{\'e}solution de l'{\'e}quation de Boltzmann-BGK, pour la fonction de distribution,
+  permet de r{\'e}soudre simultan{\'e}ment les {\'e}quations pour la pression (densit{\'e}) et
+  pour l'impulsion, contrairement aux m{\'e}thodes classiques de r{\'e}solution des
+  {\'e}quations de Navier-Stokes, pour lesquelles ces champs sont r{\'e}solus s{\'e}par{\'e}ment
+  avant d'{\^e}tre coupl{\'e}s.}. Cette vision ``solver Navier-Stokes'' de l'{\'e}quation de
+Boltzmann-BGK, a amen{\'e} les LBM {\`a} s'{\'e}loigner de ses fondements
+cin{\'e}tiques. Beaucoup de choses couramment utilis{\'e}es dans ces m{\'e}thodes, {\`a}
+l'instar des conditions aux bords que l'on nomme ``Bounce-Back'' (retour en
+arri{\`e}re), n'ont aucun sens dans le cadre de la th{\'e}orie cin{\'e}tique. Ces conditions
+aux bords sont n{\'e}anmoins tr{\`e}s efficace pour imposer la condition de
+\emph{non-glissement} sur les parois qui d{\'e}limitent le fluide, au-del{\`a} m{\^e}me du
+r{\'e}gime hydrodynamique, comme le montre la figure~\ref{fig:QBounce}. On remarque
+notamment que ces conditions aux bords prolongent artificiellement le comportement
+hydrodynamique de l'{\'e}quation de Boltzmann-BGK, jusqu'{\`a} des Knudsen de l'ordre de
+$0,1$. En effet, pour $K_{n}\lesssim 0,1$, les d{\'e}bits obtenus avec le sch{\'e}ma
+$D_{2}Q_{9}$ correspondent {\`a} ceux donn{\'e}s par les {\'e}quations de Navier-Stokes
+sans glissement.
+
+\begin{figure}[h!]
+  \centering
+  \input{images/boltzmann-sur-reseau/QBounce.pdf_t}
+  \caption{D{\'e}bits de l'{\'e}coulement de Poiseuille en fonction du Knudsen selon
+    diff{\'e}rente approches : exp{\'e}rimentale, analytique et num{\'e}rique. Pour plus de
+    d{\'e}tails sur les courbes de d{\'e}bits repr{\'e}sent{\'e}es, le lecteur pourra se reporter
+    section~\ref{sec:ecoulement-poiseuille-avec-glissement}
+    page~\pageref{sec:ecoulement-poiseuille-avec-glissement}.}
+  \label{fig:QBounce}
+\end{figure}
+
+On remarquera que l'utilisation de conditions aux bords cin{\'e}tiques, avec un
+sch{\'e}ma de Boltzmann sur r{\'e}seau standard, permet de rendre compte du d{\'e}bit avec
+glissement pour $K_{n}\lesssim 0,1$.
+
+On montre par ce simple exemple que les LBM, dans leur formulation classique,
+sont faites pour l'hydrodynamique et sp{\'e}cialement pour cela. On montre d'autre
+part que l'emploi des conditions aux bords cin{\'e}tiques permet de rendre compte,
+dans une certaine mesure ($K_{n}\lesssim 0,1$), d'un effet de rar{\'e}faction : le
+glissement. Cependant, l'am{\'e}lioration apport{\'e}e par ce choix de conditions aux
+bords n'est pas suffisante pour {\'e}tendre ces m{\'e}thodes jusqu'au r{\'e}gime
+transitionnel.
+
+Plusieurs d{\'e}marches d'extension des LBM vers le r{\'e}gime transitionnel sont
+entreprises {\`a} ce jours. Toutes les m{\'e}thodes d{\'e}velopp{\'e}es en ce sens n'abandonnent
+pas les conditions aux bords de type Bounce-Back, mais les composent avec des
+conditions aux bords r{\'e}flectives, de sorte {\`a} construire des conditions
+similaires {\`a} celles de Maxwell, (Voir par exemple Tang \andal~\cite{Tang2005} o{\`u}
+l'{\'e}coulement d'un gaz {\`a} travers un milieu poreux est {\'e}tudi{\'e}, le sch{\'e}ma utilis{\'e}
+est en outre le $D_{2}Q_{9}$).
+
+Une seconde approche consiste {\`a} utiliser des conditions aux bords cin{\'e}tiques,
+tout en gardant une discr{\'e}tisation de l'espace des vitesses simple (typiquement
+$D_{2}Q_{9}$). La d{\'e}marche consiste alors {\`a} tenter de limiter le glissement aux
+parois, surestim{\'e} aux grands Knudsen par le sch{\'e}ma. Une telle d{\'e}marche est
+pr{\'e}sent{\'e}e dans l'article de Toschi et Succi~\cite{Toschi2005}. Ces auteurs
+assimilent le trop fort glissement {\`a} un manque d'isotropie de l'espace des
+vitesses\footnote{La fonction de distribution ne peut se propager que dans un
+  nombre de directions trop restreint.}. En particulier, les faisceaux dont la
+vitesse est parall{\`e}le aux bords (dans le cas de l'{\'e}coulement de Poiseuille), ne
+rencontrent jamais la paroi. Dans le cas o{\`u} le temps de relaxation est grand, ces
+faisceaux acc{\'e}l{\`e}rent quasi librement, et produisent une surestimation du d{\'e}bit
+(\cf figure \ref{fig:QBounce}). Pour corriger ce d{\'e}faut, qu'ils nomment
+``\emph{run-away pathology}'', Toschi et Succi proposent d'ajouter aux
+collisions entre particules (op{\'e}rateur BGK), des collisions virtuelles avec les
+parois du canal. Ces collisions virtuelles introduisent un temps de relaxation
+effectif, qui d{\'e}pend de la distance {\`a} la paroi et de la direction de propagation
+du faisceau consid{\'e}r{\'e}. D'autres d{\'e}marches du m{\^e}me type font appel {\`a} des temps de
+relaxation effectifs \cite{Kim200826704,Zhang2006b}, ou encore {\`a} des m{\'e}thodes
+dites de r{\'e}gularisation \cite{Dong2007}.
+
+Signalons l'existence d'une autre m{\'e}thode de r{\'e}solution de l'{\'e}quation de
+Boltzmann-BGK, dite \emph{m{\'e}thode {\`a} vitesses discr{\`e}tes}
+\cite{Mieussens2000}. Celle-ci diff{\`e}re des LBM par l'emploi d'une quadrature de
+Newton-Cotes pour calculer les moments et par la recherche de la fonction
+d'{\'e}quilibre par le th{\'e}or{\`e}me H de Boltzmann.
+
+Finalement, la d{\'e}marche propos{\'e}e par Shan et He~\cite{ShanHe1998} se base sur le
+d{\'e}veloppement de la fonction de distribution sur les polyn{\^o}mes d'Hermite,
+associ{\'e} {\`a} l'emploi de la quadrature de Gauss-Hermite, pour en calculer les
+moments. Nous verrons que la quadrature des moments induit la discr{\'e}tisation de
+l'espace des vitesses, car les vitesses discr{\`e}tes seront les racines du polyn{\^o}me
+d'Hermite associ{\'e} {\`a} la quadrature. Les racines de ces polyn{\^o}mes {\'e}tant en g{\'e}n{\'e}ral
+dans des rapport irrationnels, nous serons amen{\'e} {\`a} utiliser un sch{\'e}ma de
+transport plus sophistiqu{\'e} que celui des LBM\footnote{Ces sch{\'e}mas, pour lesquels
+  certains des faisceaux ne retombent pas sur les n\oe{}uds du r{\'e}seau, ont {\'e}t{\'e}
+  nomm{\'e}s ``\emph{Multispeed off-Lattice Boltzmann Models}'' par Bardow et
+  Karlin~\cite{Bardow2008}.}. Signalons finalement que des quadratures de
+Gauss-Hermite sp{\'e}ciales, dont les racines des polyn{\^o}mes associ{\'e}s peuvent {\'e}pouser
+un maillage r{\'e}gulier de l'espace des configurations, ont {\'e}t{\'e} propos{\'e}es par Shan
+\andal~\cite{Shan2006} et Nie \andal~\cite{Nie2008}, mais nous n'utiliserons pas
+cette m{\'e}thode, lui pr{\'e}f{\'e}rant l'application des quadratures selon leur d{\'e}finition
+premi{\`e}re.
+
+\section{Sch{\'e}ma g{\'e}n{\'e}ral de r{\'e}solution de l'{\'e}quation de Boltzmann-BGK}
+\label{sec:schema-general-r{\'e}solution-Boltzmann-BGK}
+
+Reprenons l'{\'e}quation de Boltzmann-BGK~\eqref{eq:Boltzmann-BGK}, en supposant dans un
+premier temps le terme de force ext{\'e}rieur nul :
+\begin{equation}
+  \label{eq:Boltz-BGK}
+  \drt f +  \vv \cdot  \nablax f  = -\frac{1}{\tau}(f - \feq),
+\end{equation}
+o{\`u} $\feq$ est la distribution de Maxwell-Boltzmann :
+\begin{equation}
+  \label{eq:dist-MB}
+  f^{eq} = \rho\left(\frac{m}{2 \pi k_B T} \right)^{D/2}
+  \exp{\left(-\frac{m(\vv - \vu)^{2}}{2 k_B T}\right)}.
+\end{equation}
+
+Pour r{\'e}soudre num{\'e}riquement l'{\'e}quation de Boltzmann-BGK, il nous faut la
+discr{\'e}tiser dans l'espace des configurations, des vitesses et selon le temps ;
+pratiquons cette discr{\'e}tisation par {\'e}tapes en commencent par le temps : $dt
+\rightarrow \delta t$, avec $\delta t$ fini et
+constant. L'{\'e}quation~(\ref{eq:Boltz-BGK}) devient alors :
+\begin{equation} \frac{\delta f}{\delta t} + \vv \cdot \nablax f =
+  -\frac{1}{\tau}(f - \feq).
+\end{equation} 
+Cette {\'e}quation se r{\'e}sout par \emph{splitting}, c'est-{\`a}-dire en r{\'e}solvant dans un
+premier temps l'{\'e}quation sans second membre :
+\begin{equation}
+   \frac{\delta f}{\delta t} +  \vv \cdot \nablax f = 0,
+\end{equation}
+dont la solution est :
+\begin{equation}
+  \label{eq:transport}
+  f(\vx, \vv, t + \delta t)  =  f(\vx - \vv\,\delta t,\vv ,t),
+\end{equation}
+correspondant {\`a} un transport pur {\`a} vitesse $\vv$ de la fonction de distribution
+$f$ dans l'espace des configurations. Puis dans un second temps, {\`a} pratiquer les
+collisions :
+\begin{equation}
+   \frac{\delta f}{\delta t} = -\frac{1}{\tau}(f - \feq),
+\end{equation}
+en quelque sorte instantan{\'e}ment, {\`a} l'instant $t+\delta t$. Il faudra n{\'e}anmoins
+consid{\'e}rer l'ensemble des collisions qui ont lieu pendant l'intervalle de temps
+$\delta t$, ce que nous ferons section~\ref{sec:Collisions}.
+
+L'algorithme~\ref{algo:fonda} r{\'e}sume la d{\'e}marche. 
+
+\begin{algorithm}
+  \emph{Initialisation} : \\
+  $\feq_{t=0} \leftarrow \feq(\rho_{t=0},\vu_{t=0},\theta_{t=0})$\\
+  $f_{{t=0}} \leftarrow \feq_{t=0}$\\
+  
+  \emph{Boucle principale en temps} : \\
+  \For{t $\leftarrow $ 0 \KwTo $T_{final}$}{
+    $f_{t+1} \leftarrow transport(f_{t})$ \\
+    $[\rho_{t+1},\vu_{t+1},\theta_{t+1}] \leftarrow quadrature(\vv^{0,1,2}f_{t+1})$\\
+    $\feq_{t+1} \leftarrow \feq(\rho_{t+1},\vu_{t+1},\theta_{t+1})$\\
+    $f^*_{t+1} \leftarrow collisions(f_{t+1},\feq_{t+1})$\\
+    $f_{t} \leftarrow f^{*}_{t+1}$ : initialisation du pas de temps suivant }
+  \caption{Algorithme fondamental de r{\'e}solution de l'{\'e}quation de Boltzmann. Le
+    pas de temps est ici $\delta t = 1$. On remarquera que la fonction de
+    distribution $f$ est initialis{\'e}e {\`a} l'{\'e}quilibre $\feq$, pour les champs
+    macroscopiques initiaux $\rho_{t=0},\vu_{t=0},\theta_{t=0}$. Nous n'avons en
+    effet pas d'autre choix, car la fonction de distribution d'{\'e}quilibre est la
+    seule pour laquelle il y a une bijection entre les grandeurs macroscopiques
+    et microscopiques. Elle constitue en quelque sorte un pivot entre ces deux
+    {\'e}chelles.}
+  \label{algo:fonda}
+\end{algorithm}
+
+
+Nous sommes donc amen{\'e} {\`a} r{\'e}soudre deux probl{\`e}mes num{\'e}riques, que nous verrons
+{\^e}tre coupl{\'e}s. Le premier est un probl{\`e}me d'int{\'e}gration num{\'e}rique et si{\`e}ge dans
+l'{\'e}tape de collisions. En effet, l'{\'e}tape de collisions n{\'e}cessite de calculer la
+fonction de distribution {\`a} l'{\'e}quilibre $\feq$~\eqref{eq:dist-MB}, donc des trois
+premiers moments de la fonction de distribution $f$ elle-m{\^e}me. Le calcul de ces
+moments se faisant par int{\'e}gration de la fonction ${\vv}^n f \, (\text{pour } n
+= 0, 1, 2)$ sur l'espace des vitesses, nous allons {\^e}tre amen{\'e} {\`a} induire la
+discr{\'e}tisation de l'espace des vitesses par le choix d'une m{\'e}thode de
+discr{\'e}tisation de ces int{\'e}grales, d'une \emph{quadrature}\footnote{Les m{\'e}thodes
+  de quadratures permettent de transformer des sommes continues (des int{\'e}grales)
+  en sommes discr{\`e}tes. Deux grandes familles de m{\'e}thodes de quadratures existent
+  : les m{\'e}thodes dites de Newton-Cotes (m{\'e}thode des rectangles, des trap{\`e}zes,
+  ...) et les m{\'e}thodes dites de Gauss. Les premi{\`e}res sont les plus couramment
+  utilis{\'e}es, car elles permettent d'int{\'e}grer un grand nombre de fonctions avec
+  une bonne pr{\'e}cision, les secondes sont, elles, d{\'e}di{\'e}es {\`a} des fonctions
+  particuli{\`e}res. La m{\'e}thode de quadrature la plus adapt{\'e}e {\`a} notre probl{\`e}me est
+  celle de Gauss-Hermite, dont l'emploi est pr{\'e}conis{\'e} pour l'int{\'e}gration des
+  fonctions Gaussiennes (une br{\`e}ve description de cette m{\'e}thode ainsi qu'un
+  formulaire sont donn{\'e}s dans l'annexe~\ref{sec:quadrature-hermite}.). Outre Les
+  qualit{\'e}s num{\'e}riques de cette quadrature, nous allons voir que son utilisation,
+  et l'utilisation des polyn{\^o}mes d'Hermite qui en d{\'e}coule, s'accorde bien avec
+  la th{\'e}orie des moments de H. Grad.}. Nous verrons que la quadrature la plus
+adapt{\'e}e {\`a} ce probl{\`e}me est celle de Gauss-Hermite. Cependant, son utilisation
+nous obligera, d{\`e}s lors que la quadrature sera faite sur plus de trois points, {\`a}
+interpoler la fonction de distribution dans l'espace des configurations pour
+pouvoir pratiquer l'{\'e}tape de transport. En outre, nous verrons que, pour les
+quadratures {\`a} trois points et moins, nous retombons sur les m{\'e}thodes LB, pour
+lesquelles il n'est pas n{\'e}cessaire d'interpoler la fonction de distribution
+entre les n{\oe}uds du r{\'e}seau, ce qui est leur principal atout.
+
+\section[Projection de l'{\'e}quation de Boltzmann-BGK ...]{Projection de l'{\'e}quation de
+  Boltzmann-BGK sur la base des polyn{\^o}mes d'Hermite}
+\label{sec:projection-quation-Boltzmann}
+
+Le contexte th{\'e}orique utilis{\'e} ici est similaire {\`a} celui utilis{\'e} par
+H. Grad~\cite{GradMoments1949,GradHermite1949} dans sa th{\'e}orie des moments. Nous
+ne rentrerons pas dans les d{\'e}tails de cette th{\'e}orie, mais utiliserons seulement
+l'id{\'e}e selon laquelle l'{\'e}quation de Boltzmann peut {\^e}tre exprim{\'e}e sous forme de
+la projection de ses solutions (les moments), sur la base fonctionnelle des
+polyn{\^o}mes d'Hermite. Ce nouveau cadre th{\'e}orique semble donner actuellement une
+nouvelle impulsion au d{\'e}veloppement des LBM, ainsi qu'une assise mieux d{\'e}finie
+dans la th{\'e}orie cin{\'e}tique~\cite{Shan2006}. De m{\'e}thodes de r{\'e}solution pour les
+{\'e}quations Navier-Stokes, elles deviennent des m{\'e}thodes cin{\'e}tiques, susceptibles
+d'aller au-del{\`a} de l'hydrodynamique, des milieux continus.
+
+Repartons de la distribution d'{\'e}quilibre thermodynamique
+local~(\ref{eq:dist-max-bolt}) :
+\begin{equation}
+  \label{eq:Ad_MB1}
+  \feq (\vx,\vv,t,\theta) = \frac{\rho (\vx,t)}{(2\pi\theta)^{D/2}}
+  \exp{\left(-\frac{(\vv - \vu (\vx,t))^{2}}{2\,\theta}\right)}.
+\end{equation}
+En d{\'e}veloppant l'argument de l'exponentielle, faisons appara{\^\i}tre
+$$w^{[\theta]}(\vv) = 1/ (2 \pi \theta)^{D/2} \, \exp{\left(-\vv^{2}/2
+    \theta\right)}$$ en facteur dans cette expression, il vient:
+\begin{equation}
+  \label{eq:Ad_MB2}
+  \feq = \rho \,w^{[\theta]}(\vv) \,
+  \exp{\left(\frac{\vv \cdot \vu}{\theta} - \frac{\vu^{2}}{2
+        \theta} \right)}.
+\end{equation}
+Expression dans laquelle on peut reconna{\^\i}tre la fonction g{\'e}n{\'e}ratrice des
+polyn{\^o}mes d'Hermite g{\'e}n{\'e}ralis{\'e}s\footnote{La d{\'e}marche qui suit est celle de
+  Grad, {\`a} la diff{\'e}rence que Grad renormalise le probl{\`e}me par rapport {\`a} la
+  temp{\'e}rature de r{\'e}f{\'e}rence $\theta_{0}$. Il prend notamment comme temp{\'e}rature de
+  r{\'e}f{\'e}rence normalis{\'e}e $\hat \theta_{0} = \theta_{0}/\theta_{0} = 1$, ce qui
+  induit une projection sur la base des polyn{\^o}mes d'Hermite standards, mais qui
+  a le d{\'e}faut d'{\'e}liminer un degr{\'e} de libert{\'e} au probl{\`e}me. Or, nous verrons que
+  cette temp{\'e}rature $\theta_{0}$, est importante pour la construction du sch{\'e}ma
+  num{\'e}rique.} $\bm\ch_n^{[\theta]}$ (cf. Annexe~\ref{sec:tenseurs-grad-hermite}) :
+\begin{equation}
+  \label{eq:Generatrice}
+  \exp{\left(\frac{\vv \cdot \vu}{\theta} - \frac{\vu^{2}}{2
+        \theta} \right)} =  \sum_{n = 0}^{\infty}
+  \frac{1}{n!}\bigotimes^{n}\vu :  \bm\ch_n^{[\theta]}(\vv).
+\end{equation}
+R{\'e}{\'e}crivons maintenant l'{\'e}quation~(\ref{eq:Ad_MB2}) en tenant compte de
+l'{\'e}quation~(\ref{eq:Generatrice}) :
+\begin{equation}
+  \label{eq:Ad_MB3}
+  \feq = \, w^{[\theta]}(\vv) \, \sum_{n = 0}^{\infty}
+  \frac{1}{n!}\bigotimes^{n} \rho \vu :  \bm\ch_n^{[\theta]}(\vv).
+\end{equation}
+Cette forme de la fonction de distribution de Maxwell-Boltzmann est totalement
+{\'e}quivalente {\`a} celle de d{\'e}part~\eqref{eq:Ad_MB1}, {\`a} la diff{\'e}rence qu'elle est
+maintenant projet{\'e}e sur une base de fonctions orthogonales (les
+$\bm\ch_n^{[\theta]}$), dont nous pouvons b{\'e}n{\'e}ficier des propri{\'e}t{\'e}s
+math{\'e}matiques. Dans cette expression, les coefficients du d{\'e}veloppement sont les
+$\bigotimes^{n} \rho \vu$, et ne font intervenir que les deux premiers moments
+de $\feq$, $\rho$ et $\vu$. Le troisi{\`e}me moment $\theta$, est maintenant contenu
+dans la base des polyn{\^o}mes d'Hermite, ce qui fait appara{\^\i}tre une difficult{\'e}. En
+effet, en un point $\vx$ de l'espace des configurations, o{\`u} la temp{\'e}rature est
+$\theta$, va arriver de l'information (fonction de distribution) venant d'autres
+points $\vx'$, o{\`u} la temp{\'e}rature est $\theta'$. Il faudrait donc savoir passer
+d'une projection {\`a} une autre, \ie exprimer une fonction de distribution projet{\'e}e
+sur $\bm\ch_n^{[\theta']}$, sur la base des $\bm\ch_n^{[\theta]}$ avec $\theta
+\ne \theta'$. Nous n'explorerons pas cette voie et consid{\'e}rerons plut{\^o}t pour
+$\feq$ un d{\'e}veloppement de la forme :
+\begin{equation}
+  \label{eq:dev-feq}
+  \feq(\vx,\vv,t,\theta) = \, w^{[\theta_{0}]}(\vv) \, \sum_{n = 0}^{\infty}
+  \frac{1}{n!}\, \aneq(\vx,t,\theta) \bm\ch_n^{[\theta_{0}]}(\vv),
+\end{equation}
+o{\`u} les $\aneq(\vx,t,\theta)$ sont les coefficients du d{\'e}veloppement de
+$\feq(\vx,t,\theta)$, projet{\'e}e sur la base des polyn{\^o}mes
+$\bm\ch_n^{[\theta_{0}]}$, avec $\theta_{0}$ la temp{\'e}rature de r{\'e}f{\'e}rence,
+qui est uniforme. Notez que la temp{\'e}rature de r{\'e}f{\'e}rence $\theta_{0}$ (fixe et
+uniforme), n'est pas celle ($\theta$) de la fonction de distribution, qui elle
+est libre de varier dans l'espace et dans le temps.
+
+Ces coefficients peuvent alors {\^e}tre calcul{\'e}s gr{\^a}ce {\`a} la relation d'orthogonalit{\'e}
+entre les polyn{\^o}mes d'Hermite~(\ref{orth_relat-multi}), en effet :
+\begin{align}
+  \left\langle \feq(\vx,\vv,t,\theta) \middle| \bm\ch_n^{[\theta_{0}]}(\vv)
+  \right\rangle & = \left\langle w^{[\theta_{0}]}(\vv) \, \sum_{n =
+      0}^{\infty} \frac{1}{n!} \aneq(\vx,t) \bm\ch_n^{[\theta_{0}]}(\vv)
+    \middle| \bm\ch_m^{[\theta_{0}]}(\vv) \right\rangle \\
+  & = \sum_{n=0}^{\infty}\frac{\aneq(\vx,t)}{n!} \int
+  \bm\ch_n^{[\theta_{0}]}(\vv)\bm\ch_m^{[\theta_{0}]}(\vv)
+  w^{[\theta_{0}]}(\vv)\, d\vv\\
+  & = \frac{\bm{a}_{n}^{eq}}{n!}\, \frac{n!}{\theta_0^{n}}\,\delta_{nm}\\
+  & =  \frac{\bm{a}_{m}^{eq}}{\theta_{0}^{m}}.
+\end{align}
+
+On a donc : 
+\begin{align}
+  \label{eq:am-orth-relat}
+  \bm{a}_{m}^{eq}(\vx,t,\theta) &=
+  \theta_{0}^{m} \left\langle \feq(\vx,\vv,t,\theta) \middle| \bm\ch_m^{[\theta_{0}]}(\vv)
+  \right\rangle,
+\end{align}
+ou encore :
+\begin{align}
+  \label{eq:ameq}
+  \bm{a}_{m}^{eq}(\vx,t,\theta) &= \theta_{0}^{m} \int
+  \feq(\vx,\vv,t,\theta) \bm\ch_m^{[\theta_{0}]}(\vv) d\vv.
+\end{align}
+
+Dans le cas de la distribution de Maxwell-Boltzmann, les coefficients
+$\bm{a}_{n}^{eq}$ peuvent {\^e}tre calcul{\'e}s explicitement en utilisant les
+expressions des polyn{\^o}mes d'Hermite donn{\'e}es en
+annexe~\ref{sec:tenseurs-grad-hermite}, pour $n=0\ldots 4$, ils sont\footnote{Un
+  exemple en une dimension :
+  \begin{align*}
+    a^{eq}_2  & = \theta_0^2 \int_{- \infty}^{\infty} \feq
+    \,\mathcal{H}_2^{[\theta_0]}(v)\,d v = \theta_0^2  \int_{- \infty}^{\infty} \feq \,
+        \left( \frac{v^2}{\theta_0^2} - \frac{1}{\theta_0}\right)d v\\
+    & = \rho\,u^2 + \rho\,\theta - \rho\,\theta_0 = \rho\,u^2 + (\theta - c_0^2)\,\rho.\\
+   \end{align*} } :
+ \begin{align}
+   \label{eq:aneq-0}
+   \aneqind[0] &= \rho,\\
+   \aneqind[1\; \alpha]&= \rho\, u_\alpha,\\
+   \aneqind[2\; \alpha\beta] &= \rho\, u_\alpha\,u_\beta +
+   \rho\,(\theta - \theta_0)\,\delta_{\alpha\beta},\\
+   \aneqind[3\; \alpha\beta\gamma] &= \rho\, u_\alpha\,u_\beta\,u_\gamma +
+   \rho\,(\theta - \theta_0) (u_\alpha \, \delta_{\beta \, \gamma} + u_\beta \,
+   \delta_{\alpha \, \gamma} + u_\gamma \delta_{\alpha \, \beta}),\\\nonumber
+   \label{eq:aneq-4}
+   \aneqind[4\; \alpha\beta\gamma\delta] &= \rho\,u_{\alpha} u_{\beta}
+   u_{\gamma} u_{\delta} +  \rho(\theta-\theta_{0})^{2}(\delta_{\alpha\beta}\delta_{\gamma\delta}
+   +\delta_{\alpha\gamma} \delta_{\beta\delta} +\delta_{\alpha\delta} \delta_{\beta\gamma})\\\nonumber
+   &\quad + \rho(\theta-\theta_{0})(\delta_{\alpha\beta} u_{\gamma} u_{\delta} +
+   \delta_{\alpha\gamma}u_{\beta}u_{\delta} + \delta_{\alpha\delta}u_{\beta}
+   u_{\gamma} + \delta_{\beta\gamma}u_{\alpha}u_{\delta}\\ 
+   &\quad + \delta_{\beta\delta}u_{\alpha}u_{\gamma} + \delta_{\gamma\delta} u_{\alpha}
+   u_{\beta}).
+\end{align}
+
+On remarque que la temp{\'e}rature $\theta$ a bien {\'e}t{\'e} r{\'e}introduite ici. Les
+$\bm{a}_{n}^{eq}$ sont de la forme : $\bm{a}_{n}^{eq} = \bigotimes^{n} \rho \vu
++ \V G_{n} (\rho, \vu,(\theta - \theta_{0}))$ o{\`u} $\V G_{n}$ est une fonction
+tensorielle d'ordre $n$ qui repr{\'e}sente l'{\'e}cart {\`a} la temp{\'e}rature de r{\'e}f{\'e}rence
+$\theta_{0}$. Par la suite, par simplicit{\'e} d'{\'e}criture, nous omettrons de
+mentionner la d{\'e}pendance des coefficients d'Hermite {\`a} la temp{\'e}rature.
+
+Penchons-nous sur la fonction de distribution $f$ elle-m{\^e}me. {\'E}tant donn{\'e} que le
+fluide n'est pas {\`a} l'{\'e}quilibre thermodynamique (mais en est proche, \ie $f \sim
+\feq$), la fonction $f$ n'a \textit{a priori} pas les m{\^e}mes coefficients que
+$\feq$, nous la d{\'e}velopperons comme suit:
+\begin{equation}
+  \label{eq:dev-f}
+  f(\vx,\vv,t) = \, w^{[\theta_{0}]}(\vv) \, \sum_{n = 0}^{\infty}
+  \frac{1}{n!}\, \an(\vx,t) \bm\ch_n^{[\theta_{0}]}(\vv).
+\end{equation}
+Dont les coefficients $\an(\vx,t)$ se calculent de la m{\^e}me mani{\`e}re que ceux de
+$\feq$, avec :
+\begin{align}
+  \label{eq:am} \bm{a}_{m}(\vx,t,\theta) &= \theta_{0}^{m} \int
+  f(\vx,\vv,t,\theta) \bm\ch_m^{[\theta_{0}]}(\vv) d\vv,
+\end{align}
+mais cette fois en utilisant l'expression des moments de $f$
+(Eqs.~(\ref{eq:moment-rho}),~(\ref{eq:moment-u})
+et (\ref{eq:moment-tenseur-visc})). Leurs expressions sont, pour $n=0\ldots 4$ :
+\begin{align}
+  \anind[0] &= \rho,\\
+  \anind[1\; \alpha]&= \rho\, u_\alpha,\\\nonumber
+  \anind[2\; \alpha\beta] &= P_{\alpha\beta}
+  + \rho (u_\alpha\,u_\beta  - \theta_0\delta_{\alpha\beta}),\\
+  & = \Pi_{\alpha\beta} +
+  \rho\, u_\alpha\,u_\beta + \rho\,(\theta - \theta_0)\,\delta_{\alpha\beta},\\
+  \anind[3\; \alpha\beta\gamma] &= Q_{\alpha\beta\gamma}
+  + u_{\alpha}\anind[2\; \beta\gamma]
+  + u_{\beta}\anind[2\; \alpha\gamma]
+  + u_{\gamma}\anind[2\; \alpha\beta]
+  + (1-D)\,\rho\, u_\alpha\,u_\beta\,u_\gamma,\\\nonumber
+  \anind[4\; \alpha\beta\gamma\delta] &= R_{\alpha\beta\gamma\delta} -
+  (P_{\alpha\beta} \delta_{\gamma\delta} +
+  P_{\alpha\gamma}\delta_{\beta\delta} + P_{\alpha\delta}\delta_{\beta\gamma} +
+  P_{\beta\gamma}\delta_{\alpha\delta} + P_{\beta\delta} \delta_{\alpha\gamma} +
+  P_{\gamma\delta}\delta_{\alpha\beta})\\
+  &\quad + (\delta_{\alpha\beta} \delta_{\gamma\delta} +
+  \delta_{\alpha\gamma}\delta_{\beta\delta} +
+  \delta_{\alpha\delta} \delta_{\beta\gamma}).
+\end{align}
+O{\`u} l'on rappelle que 
+\begin{equation}
+ \V P = \int \vxi\vxi\, f\, d \vxi,\quad \V Q = \int \vxi\vxi\vxi\, f\, d \vxi,
+\end{equation}
+et o{\`u}
+\begin{equation}
+ \V R = \int \vxi\vxi\vxi\vxi \, f\, d \vxi.
+\end{equation}
+
+Il faut remarquer ici que les $\an$ d'ordre successifs font appara{\^\i}tre
+successivement les moments de $f$, tout comme les $\aneq$ font appara{\^\i}tre
+successivement les moments de $\feq$. En outre, un coefficient d'ordre $n$
+donn{\'e}, ne contiendra que des quantit{\'e}s calculables aux rangs inf{\'e}rieurs. En
+d'autres termes, les $\an$ forment une hi{\'e}rarchie, {\'e}quivalente {\`a} celle des
+moments de $f$. Pour nous en convaincre, nous reprendrons dans ce chapitre
+(section~\ref{sec:hierarchie-coefficients-hermite}) la proc{\'e}dure de la
+section~\ref{sec:hierarchie-des-moments-sans-force} du
+chapitre~\ref{chap:limite-hydrodynamique-boltzmann}, pour l'{\'e}quation de
+Boltzmann-BGK sans force ext{\'e}rieure.
+
+En outre, les deux premiers coefficients de $f$ et $\feq$ sont {\'e}gaux, ainsi que
+les traces de $\V a_{2}$ et de $\V a^{eq}_{2}$, correspondant  aux contraintes
+d'invariance collisionnelles. 
+
+\section{Quadrature et troncature de la fonction de distribution}
+\label{sec:troncature-quadrature-moments}
+
+Comme cela a {\'e}t{\'e} {\'e}nonc{\'e} dans la
+section~\ref{sec:schema-general-r{\'e}solution-Boltzmann-BGK}, nous devons {\^e}tre
+capable, pour appliquer les collisions, de calculer le fonction de distribution
+d'{\'e}quilibre $\feq$, donc les trois premiers moments de la fonction de
+distribution $f$ elle-m{\^e}me. Dans le formalisme de la section pr{\'e}c{\'e}dente, cela
+revient {\`a} {\^e}tre capable de calculer les coefficients $a_{0}$, $a_{1\,\alpha}$ et
+les {\'e}l{\'e}ments de la trace de $\V a_{2}$, les $a_{2\,\alpha\alpha}$.
+
+Ainsi, nous aurons :
+\begin{align}
+  \rho &= a_{0},\\
+  u_{\alpha} &= \frac{a_{1\,\alpha}}{a_{0}} = \frac{a_{1\,\alpha}}{\rho}, \\\nonumber
+  \theta &= \frac{a_{2\,\alpha\alpha}}{a_{0}} - \left(
+    \frac{a_{1\,\alpha}}{a_{0}} \right)^{2} + \theta_{0}\\
+  &= \frac{a_{2\,\alpha\alpha}}{\rho} - u_{\alpha}u_{\alpha} + \theta_{0},
+\end{align}
+et nous pourrons alors calculer tous les coefficients $\aneq(\rho,\vu,\theta)$,
+donc $\feq$. Mais laissons pour l'instant de c{\^o}t{\'e} la fonction de distribution
+d'{\'e}quilibre et penchons-nous sur la fonction de distribution $f$.
+
+Les coefficients $\an$ de $f$ {\'e}tant calcul{\'e}s par une int{\'e}grale, la relation
+d'orthogonalit{\'e}~\eqref{eq:am} et {\'e}tant donn{\'e} que $f$ poss{\`e}de la gaussienne
+$w^{[\theta_{0}]}(\vv)$ en facteur, il semble naturel d'utiliser la quadrature
+de Gauss-Hermite pour les calculer.
+
+Ainsi pour une quadrature {\`a} $q$ points par direction, soit $q^{D}$ points en
+dimension $D$, nous aurons :
+\begin{align}
+\label{eq:quad-an1}
+  \nonumber
+  \bm{a}_{m}(\vx,t) &= \theta_{0}^{m} \int
+  f(\vx,\vv,t) \,\bm\ch_m^{[\theta_{0}]}(\vv) d\vv\\\nonumber
+  &= \theta_{0}^{m} \int w^{[\theta_{0}]}(\vv)
+  \frac{f(\vx,\vv,t) \,\bm\ch_m^{[\theta_{0}]}(\vv)}{w^{[\theta_{0}]}(\vv)} d\vv\\
+  & \approx \theta_{0}^{m} \sum_{i=1}^{q^{D}} \omega_{i} \frac{f(\vx,\vv_{i},t)
+    \,\bm\ch_m^{[\theta_{0}]}(\vv_{i})}{w^{[\theta_{0}]}(\vv_{i})},
+\end{align} o{\`u} les $\vv_{i}$ sont les n\oe{}uds de la quadrature, \ie les z{\'e}ros
+de $\bm\ch_q^{[\theta_{0}]}$ et les $\omega_{i}$ leurs poids (\cf
+annexe~\ref{sec:quadrature-hermite}).
+
+On remarque alors imm{\'e}diatement  que l'{\'e}valuation de $\bm{a}_{q}$ avec une
+quadrature {\`a} $q$ points, donne $\bm{a}_{q}=0$, car les $\vv_{i}$ sont les
+racines de $\bm\ch_q^{[\theta_{0}]}$. D'autre part, nous savons qu'une
+quadrature de Gauss {\`a} $q$ points par direction permet d'int{\'e}grer exactement,
+tout polyn{\^o}me de degr{\'e} $N \le 2q$. Dans le cas o{\`u} le d{\'e}veloppement de $f$ est
+tronqu{\'e} {\`a} l'ordre $q$ :
+\begin{equation}
+  \label{eq:dev-f-tronc}
+  \tilde f(\vx,\vv,t) = \, w^{[\theta_{0}]}(\vv) \, \sum_{n = 0}^{q}
+  \frac{1}{n!}\, \an(\vx,t) \bm\ch_n^{[\theta_{0}]}(\vv),
+\end{equation}
+l'obtention des $q+1$ coefficients $\an$, de cette fonction $\tilde f$ tronqu{\'e}e,
+par la relation~\eqref{eq:quad-an1}, correspond {\`a} des quadratures de tels
+polyn{\^o}mes, et les quadratures :
+\begin{align}
+  \label{eq:quad-an2}
+  \bm{a}_{m}(\vx,t) &= \theta_{0}^{m}
+  \sum_{i=1}^{q^{D}} \omega_{i} \frac{\tilde f(\vx,\vv_{i},t)
+    \,\bm\ch_m^{[\theta_{0}]}(\vv_{i})}{w^{[\theta_{0}]}(\vv_{i})},
+\end{align}
+sont exactes. 
+
+N{\'e}anmoins, le coefficient $\bm{a}_{q}$ {\'e}tant nul par construction, $\tilde f$ ne
+sera \emph{d{\'e}veloppable explicitement}\footnote{Il est important de comprendre
+  que, bien qu'en pratique, seuls les deux premiers ainsi que la trace du
+  troisi{\`e}me coefficients de $f$ sont calcul{\'e}s, de sorte {\`a} construire $\feq$, les
+  autres coefficients de $f$ sont tr{\`e}s importants. En effet, ces derniers
+  comptent pour repr{\'e}sentation du hors {\'e}quilibre et devront donc {\^e}tre
+  calculables exactement. Nous verrons, lors de la simulation d'un gaz sans
+  collision (section~\ref{sec:gaz-kn-1D}), que plus l'ordre de la quadrature
+  sera important et plus nous pourrons suivre le gaz s'{\'e}loigner de l'{\'e}quilibre
+  de mani{\`e}re importante, car plus nous repr{\'e}senterons, implicitement, un nombre
+  important de coefficients de $f$.} et de mani{\`e}re exacte, que jusqu'{\`a} l'ordre
+$q-1$.
+
+Finalement, nous poserons :
+\begin{align}
+  \label{eq:dev-fi}
+  \nonumber
+  f_{i}(\vx,t) &=  \omega_{i} \sum_{n = 0}^{q-1} \frac{1}{n!}\, \an(\vx,t)
+  \bm\ch_n^{[\theta_{0}]}(\vv_{i}),\\
+  &= \omega_{i} \frac{\tilde f(\vx,\vv_{i},t)}{w^{[\theta_{0}]}(\vv_{i})},
+\end{align}
+avec 
+\begin{equation}
+  \label{eq:quad-an-fi}
+  \bm{a}_{m}(\vx,t) = \theta_{0}^{m}
+  \sum_{i=1}^{q^{D}} f_{i}(\vx,t)\,\bm\ch_m^{[\theta_{0}]}(\vv_{i}).
+\end{equation}
+
+En particulier, les trois premiers moments seront :
+\begin{align}
+  \rho =& \sum_{i=1}^{q^D} f_i, \\
+  \rho\,\V{u} =& \sum_{i=1}^{q^D} \V{v_i}\, f_i, \\
+  D\,\rho\,\theta + \rho\, \V{u}^2 =& \sum_{i=1}^{q^D} \V{v_i}^2\, f_i.
+\end{align}
+
+La fonction de distribution discr{\'e}tis{\'e}e $f_{i}$ est maintenant caract{\'e}ris{\'e}e par
+sa vitesse discr{\`e}te $\vv_{i}$. Nous parlerons donc parfois de faisceau
+monocin{\'e}tique de particules, ou simplement de faisceau. Chaque faisceau ayant
+son propre poids $\omega_{i}$ et son propre peuplement, d{\'e}pendant des
+$\bm{a}_{n}(\vx,t)$ projet{\'e}s sur les $\bm\ch_n^{[\theta_{0}]}(\vv_{i})$. 
+
+\section{Fonction d'{\'e}quilibre discr{\`e}te}
+\label{sec:fonction-quilibre-discrete}
+
+De m{\^e}me que pour la fonction de distribution $f$ (\cf
+Eq.~(\ref{eq:dev-f-tronc})), tronquons le d{\'e}veloppement de la fonction de
+distribution d'{\'e}quilibre {\`a} un ordre\footnote{L'ordre du d{\'e}veloppement de $\feq$
+  n'est pas forc{\'e}ment le m{\^e}me que celui de $f$, comme nous le verrons.} $N \le
+q-1$:
+\begin{equation}
+  \tilde \feq(\V{x},\vv,t)  = w^{[\theta_{0}]}(\vv) \, \sum_{n = 0}^{N} \frac{1}{n!}\,
+ \bm{a}_{n}^{eq}(\V{x},t)\bm\ch_m^{[\theta_{0}]}(\vv),
+\end{equation}
+o{\`u} les cinq premiers coefficients $\bm{a}_{n}^{eq}$ sont donn{\'e}s par les  {\'e}quations
+(\ref{eq:aneq-0})-(\ref{eq:aneq-4}). 
+
+Et nous la discr{\'e}tiserons de m{\^e}me :
+\begin{equation}
+  \label{eq:dev-feqi}
+  \feq_{i}(\vx,t) =  \omega_{i} \sum_{n = 0}^{N} \frac{1}{n!}\, \an^{eq}(\vx,t) \bm\ch_n^{[\theta_{0}]}(\vv_{i}),
+\end{equation}
+avec 
+\begin{equation}
+  \label{eq:quad-aneq2}
+  \bm{a}^{eq}_{m}(\vx,t) = \theta_{0}^{m}
+  \sum_{i=1}^{q^{D}} \feq_{i}(\vx,t)\,\bm\ch_m^{[\theta_{0}]}(\vv_{i}).
+\end{equation}
+
+
+Les quatre premiers termes $\an^{eq}(\vx,t) \bm\ch_n^{[\theta_{0}]}(\vv_{i})$ de
+$\feq_{i}$ peuvent {\^e}tre calcul{\'e}s explicitement :
+\begin{align}
+  a_{0}^{eq}\times \ch_0^{[\theta_{0}]}(\vv_{i}) & = \rho, \\
+  \bm a_{1}^{eq}\cdot \bm\ch_{1}^{[\theta_{0}]}(\vv_{i}) & = \rho\,\frac{\V{u}\cdot\vv_{i}}{\theta_{0}},\\
+  \bm a_{2}^{eq} : \bm\ch_{2}^{[\theta_{0}]}(\vv_{i})
+  &= \rho\,\frac{( \V{u}\cdot\vv_{i} )^2}{\theta_{0}^{2}} + \rho\left(\theta -
+    \theta_{0}\right)\left(\frac{\vv_{i}^2}{\theta_{0}^{2}}
+    - \frac{D}{\theta_{0}}\right)  - \rho\frac{\V{u}^2}{\theta_{0}},\\\nonumber
+  \bm a_{3}^{eq} : \bm\ch_{3}^{[\theta_{0}]}(\vv_{i})& =
+  \rho\frac{( \V{u}\cdot\vv_{i} )^3}{\theta_{0}^{3}}  + 3\,\rho \left(\theta -
+    \theta_{0}\right)\left(\frac{\vv_{i}^2}{\theta_{0}^{2}} -
+    \frac{(D+2)}{\theta_{0}}\right)\,\frac{\V{u} \cdot \vv_{i}}{\theta_{0}}\\
+   & \quad - 3\,\rho\frac{(
+    \V{u}\cdot\vv_{i} )\V{u}^2}{\theta_{0}^{2}}.
+\end{align}
+
+Un d{\'e}veloppement important de $\feq$ est celui pour lequel $N=2$ :
+\begin{align}
+  \label{eq:feq-i-N2}
+  \feq_{i} = \omega_i\,\rho\,\left(1 + \frac{\V{u}\cdot\vv_i}{\theta_{0}} +
+    \frac{( \V{u}\cdot\vv_i )^2}{2\,\theta_{0}^{2}} + \frac{\left(\theta -
+        \theta_{0}\right)}{2\,\theta_{0}}\left(\frac{\vv_i^2}{\theta_{0}} -
+      D\right) - \frac{\V{u}^2}{2\,\theta_{0}}\right),
+\end{align}
+qui est le premier {\`a} faire appara{\^\i}tre la temp{\'e}rature $\theta$, et donc celui
+avec lequel nous pourrons aborder les probl{\`e}mes anisothermes.
+
+Une chose remarquable dans le d{\'e}veloppement qui vient d'{\^e}tre fait, par
+comparaison {\`a} celui utilis{\'e} initialement pour d{\'e}river les LBM
+(voir~\cite{Wolf-Gladrow}), est la pr{\'e}sence de la temp{\'e}rature $\theta$ dans la
+fonction de distribution d'{\'e}quilibre, qui lorsqu'elle est {\'e}gale {\`a} la temp{\'e}rature
+de r{\'e}f{\'e}rence $\theta_{0}$, nous redonne, pour $N=2$, la fonction d'{\'e}quilibre des
+LBM. Nous verrons plus tard que ceci n'est pas un hasard, du fait que les LBM
+sont construites, pour les plus {\'e}l{\'e}mentaires, sur des quadratures {\`a} trois points
+par direction. Ces LBM, nomm{\'e}es $D2Q9$ en dimension 2 et $D3Q27$ en dimension 3,
+sont en effet isothermes, car elles ne poss{\`e}dent pas assez de degr{\'e}s de libert{\'e}
+(de faisceaux) pour que le flux de chaleur soit repr{\'e}sent{\'e}. En effet, pour ces
+sch{\'e}mas, $\bm a_{3} = 0$ par construction (quadrature) et seuls les {\'e}l{\'e}ments non
+diagonaux du tenseur des pressions (le coefficient $\bm a_{2}$) repr{\'e}sentent le
+hors {\'e}quilibre dans $f$, du fait de sa troncature ({\`a} l'ordre $q-1=2$) par la
+quadrature ({\`a} $q=3$ points par direction).
+
+\section{Op{\'e}rateur de collisions}
+\label{sec:Collisions}
+
+Dans les deux sections pr{\'e}c{\'e}dentes, nous avons discr{\'e}tis{\'e} l'espace des vitesses
+par le choix d'une quadrature des moments et ainsi obtenu des formes discr{\`e}tes
+pour $f$ (Eq.~\eqref{eq:dev-fi}) et $\feq$ (Eq.~\eqref{eq:dev-feqi}). Nous
+allons maintenant passer {\`a} la discr{\'e}tisation du temps par la discr{\'e}tisation de
+l'op{\'e}rateur de collisions pour la fonction $f_{i}$, l'espace des configurations
+restant pour l'instant continu.
+
+Nous cherchons donc ici {\`a} r{\'e}soudre une {\'e}quation diff{\'e}rentielle ordinaire, pour
+$f_{i}$ :
+\begin{equation}
+  \label{eq:diff-coll}
+  \Dt f_{i} + \frac{f_{i}}{\tau} = \frac{\feq_{i}}{\tau},
+\end{equation}
+o{\`u} $\Dt = \drt + \vv\cdot\nablax$.
+
+
+Deux m{\'e}thodes distinctes permettent de r{\'e}aliser cette t{\^a}che~\cite{Xu2003100}. La
+premi{\`e}re que l'on nomme \emph{splitting des op{\'e}rateurs} de transport et de
+collisions, est bien connue et fr{\'e}quemment utilis{\'e}e, notamment en DSMC ; c'est
+la m{\'e}thode qui a {\'e}t{\'e} la plus utilis{\'e}e dans le cadre des
+LBM~\cite{Wolf-Gladrow,Chen_Doolen_1998}. Comme nous le verrons, elle impose un
+certain nombre d'hypoth{\`e}ses, notamment que le pas de temps d'int{\'e}gration $\delta
+t$ soit petit devant le temps de relaxation $\tau$ et n{\'e}cessitera un
+d{\'e}veloppement multi-{\'e}chelles, type Chapman-Enskog pour retrouver une coh{\'e}rence
+avec le r{\'e}gime hydrodynamique. La seconde m{\'e}thode consiste {\`a} faire une moyenne
+des collisions sur chaque pas de temps.
+
+\subsection{Splitting des op{\'e}rateurs}
+\label{sec:Splitting}
+
+Formellement\footnote{Il faut utiliser ici la m{\'e}thode de la variation de la
+  constante. En effet, pendant le temps d'int{\'e}gration $\delta t$, la fonction de
+  distribution d'{\'e}quilibre est susceptible de varier, on r{\'e}sout donc une
+  {\'e}quation de la forme : $a y'(t) + y(t) = g(t)$, avec $a\equiv\tau$, $y\equiv
+  f_{i}$ et $g\equiv \feq_{i}$. La solution g{\'e}n{\'e}rale de cette {\'e}quation
+  diff{\'e}rentielle est la suivante :
+  \begin{equation}
+    y(t) = e^{F(t)}\left( K + \int \frac{g(t)}{a}e^{-F(t)} dt \right),
+  \end{equation}
+  avec $F(t) = - \int a^{-1} dt$. Pour l'{\'e}quation~\eqref{eq:diff-coll}, cette
+  int{\'e}grale est faite le long de la trajectoire caract{\'e}ristique $(\vx,t)
+  \rightarrow (\vx + \vv_{i}\delta t,t + \delta t)$, d'o{\`u} :
+  \begin{equation}
+     f_{i}(\V{x} + \vv_{i}\delta t, t + \delta t) = Ke^{-\frac{\delta t}{\tau}}
+     + \frac{e^{-\frac{\delta t}{\tau}}}{\tau}\int_{0}^{\delta t} 
+     e^{\frac{t'}{\tau}} \feq_{i}(\V{x} + \vv_{i}t', t + t') dt'.
+  \end{equation}
+  Finalement, la condition initiale, pour $\delta t =0$, nous donne $K =
+  f_{i}(\vx,0)$. D'o{\`u} l'expression~\equref{eq:int-coll1}.
+  
+} l'{\'e}quation (\ref{eq:diff-coll}), s'int{\`e}gre sur un laps de temps $\delta t$,
+et donne :
+\begin{equation}
+  \label{eq:int-coll1}
+     f_{i}(\V{x} + \vv_{i}\delta t, t + \delta t) = e^{-\frac{\delta t}{\tau}}f_{i}(\vx,t)
+     + \frac{e^{-\frac{\delta t}{\tau}}}{\tau}\int_{0}^{\delta t} 
+     e^{\frac{t'}{\tau}} \feq_{i}(\V{x} + \vv_{i}t', t + t') dt'.
+\end{equation}
+
+Il nous faut donc maintenant {\'e}valuer le terme int{\'e}gral contenu dans cette
+{\'e}quation. Pour $\delta t$ petit\footnote{Ou en consid{\'e}rant que $\feq_{i}$ varie
+  lin{\'e}airement.}, nous pouvons approximer $\feq_{i}$ par son d{\'e}veloppement au
+premier ordre :
+\begin{equation}
+  \feq_{i}(\V{x} + \vv_{i}t', t + t') = \feq_{i}(\V{x}, t) +
+  t'\frac{\feq_{i}(\V{x} + \vv_{i} \delta t, t + \delta t) -
+    \feq_{i}(\V{x},t)}{\delta t} + \co (\delta t^{2}).
+\end{equation}
+De m{\^e}me pour $\exp{(-\delta t/\tau)} = 1 - \delta t /\tau + \co (\delta
+t^{2})$ et pour $\exp{(t'/\tau)} = 1 + t' /\tau + \co (\delta t^{2})$. 
+
+Finalement, l'{\'e}valuation de l'{\'e}quation~\equref{eq:int-coll1} sous ces
+hypoth{\`e}ses, apr{\`e}s {\'e}limination de tous les termes en $\co (\delta t^{2})$,
+donne :
+\begin{equation}
+  \label{eq:splitting}
+     f_{i}(\V{x} + \vv_{i}\delta t, t + \delta t) = f_{i}(\vx,t)
+     - \frac{\delta t}{\tau}(f_{i}(\vx,t) - \feq_{i}(\vx,t)),
+\end{equation}
+qui est maintenant discr{\'e}tis{\'e}e en vitesse et en temps. 
+
+
+Il nous faut cependant maintenant d{\'e}terminer quels sont les coefficients de
+transport (viscosit{\'e} et conductivit{\'e} thermique) associ{\'e}s {\`a} cette {\'e}quation
+discr{\`e}te. Pour ce faire, nous devons pratiquer une expansion de Chapman-Enskog,
+similaire {\`a} celle pr{\'e}sent{\'e}e section~\ref{sec:equations-hydrodynamiques}, mais
+diff{\'e}rente du fait du caract{\`e}re discret de l'{\'e}quation~\eqref{eq:splitting}.
+
+Commen{\c c}ons par exprimer le membre de gauche de l'{\'e}quation~\eqref{eq:splitting}
+sous forme d'un d{\'e}veloppement de Taylor :
+\begin{equation}
+  \label{eq:taylor}
+     f_{i}(\V{x} + \vv_{i}\delta t, t + \delta t) = \sum_{n=0}^{\infty}
+     \frac{\delta t^{n}}{n!}\Dt^{n} f_{i}(\V{x}, t),
+\end{equation}
+puis, substituons ce d{\'e}veloppement, tronqu{\'e} {\`a} l'ordre 2, dans
+l'expression~\eqref{eq:splitting}, il vient :
+\begin{equation}
+  \label{eq:splitting-taylor}
+   \Dt f_{i}(\vx,t) +  \frac{\delta t}{2}\Dt^{2} f_{i}(\V{x}, t) =
+   - \frac{1}{\tau}(f_{i}(\vx,t) - \feq_{i}(\vx,t)).
+\end{equation}
+
+Lorsque l'on {\'e}tudie le comportement macroscopique d'un {\'e}coulement, aux {\'e}chelles
+caract{\'e}ristiques de temps et d'espace $\tau_{M}$ et $L$, avec $\tau \ll
+\tau_{M}$, l'{\'e}quation~\eqref{eq:splitting-taylor} peut {\^e}tre r{\'e}{\'e}crite sous la
+forme adimensionn{\'e}e suivante :
+\begin{equation}
+  \label{eq:splitting-taylor-ad}
+   D_{\hat t} f(\vx,t) +  \frac{\epsilon_{0}}{2}D_{\hat t}^{2} f_{i}(\V{x}, t) =
+   - \frac{1}{\epsilon}(f_{i}(\vx,t) - \feq_{i}(\vx,t)),
+\end{equation}
+o{\`u}  $D_{\hat t} = \tau_{M} \Dt$, $\epsilon = \tau/\tau_{M}$ et $\epsilon_{0} =
+\delta t /\tau_{M} \ll \epsilon$.
+
+D{\'e}veloppons maintenant $f$ sous forme de son d{\'e}veloppement perturbatif autour
+de l'{\'e}quilibre :
+\begin{equation}
+  \label{eq:dev-perturbatif-fi}
+  f(\vx,t) =\sum_{m=0}^{\infty} \epsilon^{m}f_{i}^{m} = \feq_{i} +
+  \sum_{m=1}^{\infty} \epsilon^{m}f_{i}^{m} = \feq_{i} + f_{i}^{neq},
+\end{equation}
+avec $f_{i}^{neq} = \epsilon f_{i}^{(1)} + \epsilon^{2} f_{i}^{(2)} + \ldots$
+
+Alors, par substitution de cette expression dans
+l'{\'e}quation~(\ref{eq:splitting-taylor-ad}), nous obtenons :
+\begin{align}
+  \epsilon^{0} : \quad & D_{\hat t} \feq_{i} = -f_{i}^{(1)}, \\
+  \epsilon^{1} : \quad & D_{\hat t} f_{i}^{(1)}  +
+  \frac{\epsilon_{0}}{2\epsilon} D^{2}_{\hat t} \feq_{i} = -f_{i}^{(2)}, \\
+  \epsilon^{2} : \quad & D_{\hat t}f_{i}^{(2)} +
+  \frac{\epsilon_{0}}{2\epsilon} D^{2}_{\hat t} f_{i}^{(1)}= -f_{i}^{(3)}, \\ \nonumber
+  \vdots \quad &
+\end{align}
+{\'E}quations auxquelles nous devons ajouter les contraintes suivantes :
+\begin{equation}
+  \sum_{i=1}^{q^{D}}
+  \left(
+  \begin{array}{c}
+  1\\
+  \vv_{i}\\
+  \vv_{i}\cdot \vv_{i}
+  \end{array}
+  \right)
+  f_{i}^{(m)} = 0,\quad \text{pour} \quad m=1,2,3,\ldots.
+\end{equation}
+Car les composantes hors {\'e}quilibres de $f_{i}$, ne contribuent pas aux trois
+premiers moments.
+
+L{\`a} encore, le calcul des {\'e}quations hydrodynamiques associ{\'e}es aux diff{\'e}rents
+ordres en $\epsilon$, permet d'obtenir les relations entre le temps de
+relaxation $\tau$ et les coefficients de transport $\nu$ et $\alpha$. Cependant,
+la discr{\'e}tisation du temps, introduite par le splitting des op{\'e}rateurs, modifie
+les coefficients de transport macroscopiques. En particulier, la viscosit{\'e} $\nu$
+et la diffusivit{\'e} thermique $\alpha$ ne seront plus ceux de l'{\'e}quation continue
+de d{\'e}part. Cette diff{\'e}rence se r{\'e}percutera cependant de la m{\^e}me mani{\`e}re sur ces
+deux coefficients, par l'ajout de la quantit{\'e} $\delta t /2$ au temps de
+relaxation continu. Nous aurons :
+\begin{equation}
+  \nu_{\delta t} = \theta (\tau - \delta t/2)
+\end{equation}
+et 
+\begin{equation}
+  \alpha_{\delta t} = \theta (\tau - \delta t/2).
+\end{equation}
+
+\subsection{Moyenne des collisions}
+\label{sec:moyenne-des-collisions}
+
+Ici, au lieu de faire l'hypoth{\`e}se qu'aucune collision n'a lieu durant l'{\'e}tape de
+transport, comme cela a {\'e}t{\'e} fait dans la section pr{\'e}c{\'e}dente, nous allons
+supposer que l'effet des collisions sur un intervalle de temps donn{\'e}, correspond
+{\`a} la moyenne des collisions au d{\'e}but et {\`a} la fin de cet intervalle. Cette
+op{\'e}ration revient {\`a} int{\'e}grer le second membre de l'{\'e}quation de Boltzmann-BGK, le
+membre de droite {\'e}tant donn{\'e} par la solution caract{\'e}ristique :
+\begin{equation}
+  \label{eq:Boltz-BGK-integree}
+  f_{i}(\V{x} + \vv_{i}\delta t, t + \delta t)- f_{i}(\vx,t)  =
+  -\frac{1}{\tau}\int_{t}^{t+\delta t}(f_{i}(\vx,t') - \feq_{i}(\vx,t'))dt',
+\end{equation}
+par la m{\'e}thode de trap{\`e}zes :
+\begin{equation}
+  \label{eq:trapezes}
+  f_{i}(\V{x} + \vv_{i}\delta t, t + \delta t) - f_{i}(\vx,t) = 
+  - \frac{1}{\tau}\frac{\delta t}{2}(f^{neq}_{i}(\V{x} + \vv_{i}\delta t, t +
+  \delta t) + f^{neq}_{i}(\vx,t)) + \co (\delta t^{2}),
+\end{equation}
+o{\`u} $f_{i}^{neq} = f_{i}-\feq_{i}$.
+
+Ici, contrairement {\`a} la m{\'e}thode de splitting, aucune hypoth{\`e}se sur la petitesse
+de $\delta t/\tau$ n'a {\'e}t{\'e} faite. Et bien que le sch{\'e}ma r{\'e}sultant soit
+\emph{implicite en temps}, il peut {\^e}tre rendu \emph{explicite} par
+l'introduction du changement de variable suivant :
+\begin{align}
+  \label{eq:fbar}
+  \bar f_{i} &= f_{i} + \frac{\delta t}{2\tau}f_{i}^{neq},\\
+  \bar f_{i}^{eq} &= \feq_{i},
+\end{align}
+qui ne modifie pas les contraintes sur les invariants collisionnels,
+d'o{\`u} :
+\begin{align}
+  \rho =& \sum_{i=1}^{q^D} \bar f_i, \\
+  \rho\,\V{u} =& \sum_{i=1}^{q^D} \V{v_i}\, \bar f_i, \\
+  D\,\rho\,\theta + \rho\, \V{u}^2 =& \sum_{i=1}^{q^D} \V{v_i}^2\, \bar f_i,
+\end{align}
+et permettra d'{\'e}crire :
+\begin{equation}
+  \label{eq:trapezes-final}
+  \bar f_{i}(\V{x} + \vv_{i}\delta t, t + \delta t) - \bar f_{i}(\vx,t) = 
+  - \frac{\delta t}{\tau + \delta t /2}(\bar f_{i}(\vx,t) - \feq_{i}(\vx,t)).
+\end{equation}
+
+Cette {\'e}quation de Boltzmann-BGK diff{\`e}re de l'{\'e}quation~\eqref{eq:splitting} par
+son temps de relaxation $\bar \tau = \tau +\delta t/2$, qui incorpore
+directement la modification des coefficients de transport li{\'e}e {\`a} la
+discr{\'e}tisation du temps. Dans le cas pr{\'e}sent, la viscosit{\'e} $\nu$ et la
+diffusivit{\'e} thermique $\alpha$ seront les m{\^e}mes que pour l'{\'e}quation continue,
+soit $\nu=\alpha = \theta\tau$, cependant comme $\tau = \bar \tau - \delta
+t/2$, l'{\'e}quation~\eqref{eq:trapezes-final} sera bien {\'e}quivalente {\`a}
+l'{\'e}quation~\eqref{eq:splitting} avec $\nu_{\delta t}=\alpha_{\delta t} =
+\theta(\bar \tau-\delta t /2)$.
+
+Ce d{\'e}veloppement est discut{\'e} et g{\'e}n{\'e}ralis{\'e} par Bardow \andal
+\cite{Bardow2006,Bardow2008}.
+
+\section{Hi{\'e}rarchie des coefficients d'Hermite}
+\label{sec:hierarchie-coefficients-hermite}
+
+Dans le cas continu (\cf section~\ref{sec:hierarchie-des-moments-sans-force}),
+nous avons vu qu'{\`a} l'{\'e}quation de Boltzmann-BGK correspondait une hi{\'e}rarchie
+d'{\'e}quations de bilan sur les moments $\V \cm_{k}$ de la fonction de distribution
+$f$. Nous allons voir ici, qu'il en est de m{\^e}me pour les coefficients d'Hermite
+du d{\'e}veloppement de $f$ {\'e}nonc{\'e} section
+\ref{sec:projection-quation-Boltzmann}. Apr{\`e}s avoir {\'e}crit, dans le cas g{\'e}n{\'e}ral,
+cette hi{\'e}rarchie d'{\'e}quations sur les coefficients $\an$, nous regarderons quel
+est l'effet d'une quadrature de Gauss-Hermite sur celle-ci. Le fait qu'une
+quadrature d'ordre $q$, appliqu{\'e}e {\`a} la fonction de distribution d{\'e}velopp{\'e}e sur
+la base des polyn{\^o}mes d'Hermite, en annule le coefficient de rang $q$ ($\V
+a_{q}$), laisse en effet pr{\'e}sager que l'effet de la quadrature sur la
+hi{\'e}rarchie, sera de la tronquer {\`a} cet ordre. Nous allons ici v{\'e}rifier cette
+propri{\'e}t{\'e}.
+
+Reprenons l'{\'e}quation de Boltzmann-BGK sans force ext{\'e}rieure :
+\begin{equation}
+  \label{eq:Boltzmann-BGK-noFext}
+  \drt f + \vv\cdot\nablax f = -\frac{1}{\tau}(f - \feq),
+\end{equation}
+o{\`u} l'on consid{\`e}re maintenant les fonctions $f$ et $\feq$ sous leur
+formes~(\ref{eq:dev-f}) et (\ref{eq:dev-feq}).
+
+Prenons alors le produit Hermitien de~\eqref{eq:Boltzmann-BGK-noFext} avec
+$\bm\ch_n^{[\theta_{0}]}(\vv)$, on obtient :
+\begin{equation}
+  \label{eq:hierarchie-an-a}
+  \theta_{0}^{-n} \drt \bm{a}_{n} + \nablax  \int \vv\, \bm\ch_n^{[\theta_{0}]} f d\vv
+  = -\frac{\theta_{0}^{-n}}{\tau}(\bm{a}_{n} -\bm{a}_{n}^{eq}),
+\end{equation}
+avec
+\begin{equation}
+  \bm{a}_{n} = \theta_{0}^{n} \int
+  f\, \bm\ch_n^{[\theta_{0}]} d\vv, \quad \bm{a}_{n}^{eq} = \theta_{0}^{n} \int
+  \feq\, \bm\ch_n^{[\theta_{0}]} d\vv.
+\end{equation}
+
+Or, $\vv\, \bm\ch_n^{[\theta_{0}]} = \theta_{0}^{n}\,\bm\ch_{n+1}^{[\theta_{0}]}
++ \bm\ch_{n-1}^{[\theta_{0}]}$ (\cf \ref{sec:tenseurs-grad-hermite}),
+expression gr{\^a}ce {\`a} laquelle nous pouvons {\'e}valuer le terme int{\'e}gral restant dans
+l'{\'e}quation~\eqref{eq:hierarchie-an-a}.
+
+On obtient finalement :
+\begin{equation}
+  \label{eq:hierarchie-an-b}
+  \drt \bm{a}_{n} + \nablax \cdot \bm{a}_{n+1} + \theta_{0} \nablax \otimes
+  \bm{a}_{n-1} = -\frac{1}{\tau}(\bm{a}_{n} -\bm{a}_{n}^{eq}),
+\end{equation}
+avec $\bm{a}_{-1} \equiv 0$. Ici $\displaystyle \nablax \cdot$ est une
+divergence et $\displaystyle \nablax \otimes$ est un gradient.
+
+Nous savons (\cf \ref{sec:troncature-quadrature-moments}) que l'{\'e}valuation de
+$\bm{a}_{q}$ avec une quadrature {\`a} $q$ points, donne $\bm{a}_{q}=0$, car les
+$\vv_{i}$ sont les racines de $\bm\ch_q^{[\theta_{0}]}$. Regardons alors quelles
+cons{\'e}quences ceci a sur la hi{\'e}rarchie des
+coefficients~(\ref{eq:hierarchie-an-b}), en se pla{\c c}ant au rang $q$ et en
+supposant que les $\bm{a}_{n}^{eq}$ sont calcul{\'e}s de la m{\^e}me mani{\`e}re que les
+$\bm{a}_{n}$ (Eq.~(\ref{eq:quad-an1})). Il vient :
+\begin{align}
+\label{herarchie-an-q}
+  \nonumber
+q-1:&\quad   \drt \bm{a}_{q-1} + \theta_{0} \nablax \otimes
+  \bm{a}_{q-2} = -\frac{1}{\tau}(\bm{a}_{q-1} -\bm{a}_{q-1}^{eq}) \\
+q:  &\quad   \nablax \cdot \bm{a}_{q+1} + \theta_{0} \nablax \otimes
+  \bm{a}_{q-1} = 0 \\ \nonumber
+q+1:&\quad   \drt \bm{a}_{q+1} + \nablax \cdot \bm{a}_{q+2}
+= -\frac{1}{\tau}(\bm{a}_{q+1} -\bm{a}_{q+1}^{eq})
+\end{align}
+On peut donc voir ici un couplage {\`a} l'ordre $q$, entre les ordres $q-1$ et
+$q+1$, par la relation $\nablax \cdot \bm{a}_{q+1} + \theta_{0} \nablax \otimes
+\bm{a}_{q-1} = 0$.
+
+Nous savons qu'une quadrature {\`a} $q$ points ne permet pas de calculer exactement
+les coefficients $\bm{a}_{n}$ d'ordre $n\ge q$. Un transit d'information {\`a}
+travers la hi{\'e}rarchie, de l'ordre $q+1$ {\`a} l'ordre $q-1$, introduirait donc des
+erreurs dans la restriction de la hi{\'e}rarchie que nous voulons repr{\'e}senter. Ce
+couplage {\`a} l'ordre $q$, est cependant sans effet sur les {\'e}quations d'ordres
+inf{\'e}rieurs et sup{\'e}rieurs {\`a} $q$ et ne repr{\'e}sente qu'une propri{\'e}t{\'e} de la m{\'e}thode.
+
+
+%% D'autre part, dans le cas particulier o{\`u} la fonction de distribution est
+%% sym{\'e}trique par rapport {\`a} $\vv = \V 0$\footnote{Ce cas est tr{\`e}s restrictif et
+%%   correspond {\`a} l'{\'e}quilibre. Il impose que tous les moments d'ordre impairs de
+%%   $f$ soient nuls, {\`a} l'exception de la densit{\'e}.}, \ie {\`a} l'{\'e}quilibre. {\'E}tant donn{\'e}
+%% la sym{\'e}trie des racines des polyn{\^o}mes d'Hermite, alors si $q$ est pair on aura
+%% $\bm{a}_{q+1} = 0$ et si $q$ est impair on aura $\bm{a}_{q+1} \ne 0$ \textit{a
+%%   priori}. Regardons alors quels cons{\'e}quences ceci a sur la hi{\'e}rarchie des
+%% coefficients~(\ref{eq:hierarchie-an-b}), en se pla{\c c}ant au rang $q$ et en
+%% supposant que les $\bm{a}_{n}^{eq}$ sont calcul{\'e}s de la m{\^e}me mani{\`e}re que les
+%% $\bm{a}_{n}$ (Eq.~(\ref{eq:quad-an1})). Nous avons : Pour $q$ pair :
+%% \begin{align}
+%% q-1:&\quad   \drt \bm{a}_{q-1} +  \theta_{0} \nablax \otimes
+%%   \bm{a}_{q-2} = 0\\
+%% q:  &\quad  \theta_{0} \nablax \otimes \bm{a}_{q-1} = 0 \\
+%% q+1:&\quad  \nablax \cdot \bm{a}_{q+2}  = 0
+%% \end{align}
+%% Pour $q$ impair :
+%% \begin{align}
+%% q-1:&\quad   \drt \bm{a}_{q-1} + \theta_{0} \nablax \otimes
+%%   \bm{a}_{q-2} = 0\\
+%% q:  &\quad   \nablax \cdot \bm{a}_{q+1} + \theta_{0} \nablax \otimes
+%%   \bm{a}_{q-1} = 0 \\
+%% q+1:&\quad   \drt \bm{a}_{q+1} + \nablax \cdot \bm{a}_{q+2} = 0
+%% \end{align}
+
+%% On remarque alors qu'\emph{{\`a} l'{\'e}quilibre}, dans le cas o{\`u} $q$ est pair, l'effet de la
+%% quadrature est de couper le transit de l'information entre les rangs $q-1$ et
+%% $q+1$ {\`a} travers la hi{\'e}rarchie~(\ref{eq:hierarchie-an-b}) et d'imposer $\nablax
+%% \otimes \bm{a}_{q-1} = 0$ au rang $q$. Le cas de la quadrature d'ordre impair
+%% est diff{\'e}rent, les rangs $q-1$ et $q+1$ y sont en effet coupl{\'e}s au rang $q$ par
+%% la relation $\nablax \cdot \bm{a}_{q+1} + \theta_{0} \nablax \otimes
+%% \bm{a}_{q-1} = 0$.
+
+
+%% Nous verrons par ailleurs au chapitre suivant, lors de l'application de la
+%% m{\'e}thode, que les r{\'e}sultats obtenus pour diverses probl{\`e}mes pr{\'e}sentent des
+%% diff{\'e}rences notables selon la parit{\'e} de la quadrature utilis{\'e}e. Ces diff{\'e}rences
+%% de comportements nous am{\`e}nerons {\`a} combiner des quadratures d'ordres successifs,
+%% donc de parit{\'e} diff{\'e}rentes.
+
+%% \section{{\'E}quations hydrodynamiques associ{\'e}es}
+%% \label{sec:}
+
+\section{Forces ext{\'e}rieures}
+\label{sec:forces-exterieurs}
+
+Jusqu'{\`a} pr{\'e}sent, nous avons laiss{\'e} de c{\^o}t{\'e} les forces ext{\'e}rieures $\V F = m\V g$,
+correspondant au terme $\V g \cdot\nablav f$ dans l'{\'e}quation de
+Boltzmann-BGK. Comme cela a {\'e}t{\'e} dit dans la
+section~\ref{sec:equation-liouville}, l'application d'une force ext{\'e}rieure
+correspond {\`a} un transport {\`a} la ``vitesse'' $\V g$ de la fonction de distribution
+dans l'espace des vitesses. Bien que l'application d'une proc{\'e}dure de transport
+soit possible dans l'espace des vitesses, nous ne proc{\'e}derons pas de cette fa{\c c}on et
+appliquerons les forces ext{\'e}rieures par une modification appropri{\'e}e de la fonction
+de distribution d'{\'e}quilibre.
+
+Rappelons que l'op{\'e}rateur BGK consiste {\`a} faire relaxer la fonction de
+distribution $f(\vx,\vv,t)$ vers la fonction de distribution d'{\'e}quilibre
+$\feq(\vx,\vv,t)$, dont l'expression est :
+\begin{equation}
+  \feq = \rho\,(2 \pi \theta)^{-D/2}
+  \exp{\left(-\frac{(\vv - \vu)^{2}}{2 \theta}\right)}.
+\end{equation}
+
+Consid{\'e}rons alors la loi fondamentale de la dynamique, $ \V g =
+d \vu/d t$, qui nous permet d'{\'e}crire l'accroissement de la vitesse
+$\delta \vu$ sur un laps de temps $\delta t$ en pr{\'e}sence de la force $m\V g$ :
+\begin{equation}
+  \label{eq:6}
+  \delta \vu = \V g \delta t,
+\end{equation}
+d'o{\`u}, en premi{\`e}re approximation :
+\begin{equation}
+  \label{eq:du}
+\vu(\vx,t + \delta t) = \vu(\vx,t) + \V g \delta t.
+\end{equation}
+
+Consid{\'e}rons alors une nouvelle fonction de distribution d'{\'e}quilibre :
+\begin{equation}
+ f^{eq^*} = \rho\,(2 \pi \theta)^{-D/2}
+  \exp{\left(-\frac{(\vv - [\vu + A])^{2}}{2 \theta}\right)},
+\end{equation}
+dont la vitesse moyenne a {\'e}t{\'e} augment{\'e}e d'une certaine quantit{\'e} $A$, puis
+calculons l'accroissement de la vitesse durant l'{\'e}tape de collisions.
+
+La variation de $f$ due aux collisions  {\'e}tant :
+\begin{equation}
+  \left. \frac{\delta f}{\delta t}\right|_{coll} = 
+  - \frac{1}{\tau}(f(\vx,t) - \feq(\vx,t)),
+\end{equation}
+nous avons pour la vitesse :
+\begin{equation}
+  \left. \frac{\delta u}{\delta t}\right|_{coll} = 
+  - \frac{1}{\tau}\int \vv (f(\vx,t) - \feq(\vx,t))d\vv = \frac{\rho A}{\tau},
+\end{equation}
+soit :
+\begin{equation}
+ \vu(\vx,t + \delta t) = \vu(\vx,t) +  \frac{\rho A}{\tau}\delta t.
+\end{equation}
+Finalement, par identification avec l'{\'e}quation~\eqref{eq:du}, nous obtenons $A =
+\V g\rho/\tau$.
+
+Ainsi, l'application d'une force ext{\'e}rieure se fera en d{\'e}finissant une fonction
+de distribution d'{\'e}quilibre translat{\'e}e de $\V g\rho/\tau$ dans l'espace des
+vitesses, soit :
+\begin{equation}
+ f^{eq^*} = \rho\,(2 \pi \theta)^{-D/2}
+  \exp{\left(-\frac{(\vv - [\vu + \V g\rho/\tau])^{2}}{2 \theta}\right)}.
+\end{equation}
+
+\clearpage
+\section{Conditions aux limites}
+\label{sec:Conditions-bords}
+
+Deux types de conditions aux limites vont {\^e}tre pr{\'e}sent{\'e}s dans cette section. Le
+premier type correspond {\`a} la discr{\'e}tisation par la quadrature de Gauss-Hermite
+des conditions aux bords de Maxwell avec accommodation totale, pr{\'e}sent{\'e}es
+sections~\ref{sec:modele-mawxell} dans le cas continu. Ces conditions aux bords
+nous permettront d'imposer, dans les simulations, la vitesse $\V U_{W}$ et la
+temp{\'e}rature $\theta_{W}$ sur les parois solides d{\'e}limitant le gaz en
+{\'e}coulement. Le second type de conditions aux limites sera des conditions de
+pression.
+
+\begin{figure}
+  \centering
+  \input{images/boltzmann-sur-reseau/geom.pdf_t}
+  \caption{Exemple d'une g{\'e}om{\'e}trie g{\'e}n{\'e}r{\'e}e {\`a} partir d'une image obtenue gr{\^a}ce aux
+    programmes donn{\'e}s dans l'annexe~\ref{sec:maBLB-Geometrie}. Les conditions aux
+    bords cin{\'e}tiques n{\'e}cessitent la connaissance des normales aux bords
+    repr{\'e}sent{\'e}es ici par des vecteurs. On observe que pour les parois selon les
+    diagonales, la distance entre les n\oe{}uds de bords est dilat{\'e}e d'un
+    facteur $\sqrt{2}$ par rapport {\`a} celle des parois dans les directions
+    principales.}
+  \label{fig:geom}
+\end{figure}
+
+\subsection{Discr{\'e}tisation des conditions aux bords cin{\'e}tiques}
+\label{sec:Discretisation-des-conditions-bords-cin{\'e}tique}
+
+L'objectif est ici de discr{\'e}tiser les conditions aux bords de Maxwell avec
+accommodation totale {\'e}nonc{\'e}es~\ref{sec:modele-mawxell}. Nous avions obtenu comme
+expression pour la fonction de distribution {\'e}mergeant de la surface d'une paroi
+solide :
+\begin{equation}
+  f(\vx_{W},\vxi,t) = \feq_{W}(\vx_{W},\vxi,t) \frac{\int_{\vxi'
+      \cdot \V n < 0} | \vxi \cdot \V n | \, f(\vx_{W},\vxi',t) d \vxi }
+  {\int_{\vxi' \cdot \V n < 0} | \vxi' \cdot \V n | \, \feq_{W}(\vx_{W},\vxi',t),
+    d \vxi'},\quad (\vxi\cdot\V n > 0),
+\end{equation}
+o{\`u} $\V n$ est la normale dirig{\'e}e vers le fluide, $\vxi= \vv - \V U_{W}$ et
+$\vxi'= \vv' - \V U_{W}$ sont respectivement les vitesses des particules
+sortants et entrants de la paroi, enfin $\feq_{W}$ est la distribution de
+Maxwell-Boltzmann {\`a} la vitesse $\V U_{W}$ et {\`a} la temp{\'e}rature $T_{W}$ de la
+paroi.
+
+Tout comme les moments $\bm{a}_{n}$, les int{\'e}grales seront calcul{\'e}es
+num{\'e}riquement gr{\^a}ce {\`a} une quadrature de Gauss-Hermite. Posons $\vxi_{i}= \vv_{i}
+- \V U_{W}$ et $\vxi_{i}'= \vv_{i}' - \V U_{W}$, les vitesses discr{\`e}tes,
+n\oe{}uds de la quadrature, exprim{\'e}es dans le r{\'e}f{\'e}rentiel de la paroi, il vient
+:
+\begin{equation}
+  f_{i} = \feq_{i\,W} \frac{\sum_{\vxi_{i}' \cdot \V n < 0} |
+    \vxi_{i} \cdot \V n | \, f_{i}} {\sum_{\vxi_{i}' \cdot \V n < 0} | \vxi_{i}' \cdot
+    \V n | \, \feq_{i\,W}},\quad (\vv_{i} - \V U_{W})\cdot\V n > 0,
+\end{equation}
+avec :
+\begin{align}
+  %    \label{eq:feq1}
+  \feq_{i\, W} = \omega_i\,\rho_{W}\,\left(1 + \frac{\V{U}_{W}\cdot\vv_i}{\theta_{0}} +
+    \frac{( \V{U}_{W}\cdot\vv_i )^2}{2\,\theta_{0}^{2}} + \frac{\left(\theta_{W} -
+        \theta_{0}\right)}{2\,\theta_{0}}\left(\frac{\vv_i^2}{\theta_{0}} -
+      D\right) - \frac{\V{U}_{W}^2}{2\,\theta_{0}}\right),
+\end{align}
+si nous choisissons de d{\'e}velopper la fonction d'{\'e}quilibre au second ordre.
+
+
+Pour {\^e}tre appliqu{\'e}es, ces conditions aux bords n{\'e}cessitent la connaissance de la
+normale {\`a} la paroi. Dans le cadre de cette th{\`e}se, tout comme dans la majorit{\'e}
+des m{\'e}thodes de Boltzmann sur r{\'e}seau, l'espace des configurations est maill{\'e}
+uniform{\'e}ment. Les n\oe{}uds du r{\'e}seau auront alors la possibilit{\'e} de faire
+partie, soit d'une partie du domaine contenant du fluide, soit d'une partie
+contenant du solide. {\`A} l'interface entre ces deux types de n\oe{}uds se
+trouveront donc des bords, sur lesquels les normales $\V n$ devront {\^e}tre
+d{\'e}finies. La recherche des bords et la d{\'e}finition des normales {\`a} ceux-ci,
+constituent un probl{\`e}me en soi. Ce probl{\`e}me d{\'e}pendra en partie des choix fait
+dans la mise en \oe{}uvre de la m{\'e}thode. En effet, consid{\'e}rons l'exemple de deux
+canaux parall{\`e}les s{\'e}par{\'e}s par une membrane solide, alors si nous choisissons que
+les n\oe{}uds de bords ne poss{\`e}dent qu'une normale, cette membrane devra {\^e}tre
+constitu{\'e}e d'au moins deux couches de n\oe{}uds de bords, une couche supportant
+les normales {\`a} la paroi pour l'un des canaux et l'autre couche pour le second.
+\textit{A contrario}, si nous choisissons de mettre en \oe{}uvre des n\oe{}uds de
+bords pouvant supporter, par exemple, deux normales de sens oppos{\'e}s, alors une
+seule couche de n\oe{}uds permettrait de d{\'e}finir une telle membrane. Le choix
+qui a {\'e}t{\'e} fait dans la mise en \oe{}uvre donn{\'e}e en annexe (annexe~\ref{sec:maBLB})
+de ce m{\'e}moire est le premier; une seule normale est d{\'e}finie pour les n\oe{}uds
+de bords, une v{\'e}rification de la g{\'e}om{\'e}trie est donc n{\'e}cessaire, de fa{\c c}on {\`a}
+garantir qu'aucun n\oe{}uds ne soit isol{\'e}. D'autres probl{\`e}mes doivent par
+ailleurs {\^e}tre pris en consid{\'e}ration, en particulier lorsqu'une paroi n'est pas
+d{\'e}finie selon une direction principale de l'espace. En effet, dans ce cas la
+discr{\'e}tisation de l'espace produit une discr{\'e}tisation du bord en forme de
+marches d'escalier, comportant deux types de coins que l'on peut qualifier, soit
+d'entrant, soit de sortant. L{\`a} encore, un choix de mise en \oe{}uvre est {\`a}
+faire. Le choix retenu ici est de ne consid{\'e}rer que les coins sortants comme
+faisant partie du bords, les coins entrants {\'e}tant quant {\`a} eux consid{\'e}r{\'e}s comme
+faisant partie du solide. La cons{\'e}quence de ce choix est simplement que les
+n\oe{}uds d'un bord en diagonal sont s{\'e}par{\'e}s par un distance de $\sqrt{2}\delta
+x$, avec $\delta x$ le pas du r{\'e}seau. L'illustration d'une g{\'e}om{\'e}trie, g{\'e}n{\'e}r{\'e}e {\`a}
+partir d'une image, est repr{\'e}sent{\'e}e figure~\ref{fig:geom}. Cette g{\'e}om{\'e}trie a {\'e}t{\'e}
+obtenue gr{\^a}ce aux programmes donn{\'e}s dans
+l'annexe~\ref{sec:maBLB-Geometrie}. Signalons que la d{\'e}marche employ{\'e}e ici (\cf
+code de l'annexe~\ref{sec:maBLB-Geometrie}) est ind{\'e}pendante de la dimension du
+probl{\`e}me car toute les op{\'e}rations peuvent {\^e}tre ``splitt{\'e}es''.
+
+Le point le plus d{\'e}licat concernant les bords est celui des bords en coins,
+d'autant que ces derniers sont indispensables pour simuler des {\'e}coulements dans
+des g{\'e}om{\'e}tries complexes. Pour v{\'e}rifier que les choix {\'e}nonc{\'e}s plus haut
+n'affectent pas la validit{\'e} des r{\'e}sultats, consid{\'e}rons le cas d'un {\'e}coulement de
+Poiseuille dans un canal en diagonal. Ce probl{\`e}me n'est peut-{\^e}tre pas le pire
+des cas, mais il pr{\'e}sente l'int{\'e}r{\^e}t de poss{\'e}der une solution analytique,
+contrairement {\`a} un {\'e}coulement autour d'un disque, par exemple. Consid{\'e}rons donc
+la g{\'e}om{\'e}trie repr{\'e}sent{\'e}e figure~\ref{fig:diag-geom}.
+
+\begin{figure}[h]
+  \centering
+  \input{images/boltzmann-sur-reseau/diag-geom.pdf_t}
+  \caption{G{\'e}om{\'e}trie utilis{\'e}e pour valider le bords ``en coins''. Le syst{\`e}me est
+  p{\'e}riodique selon $x$ et $y$, et l'{\'e}coulement est mis en mouvement par une
+  force ext{\'e}rieure parall{\`e}le {\`a} la paroi. Il s'agit donc ici d'un seul {\'e}coulement
+  enroul{\'e} {\`a} la surface d'un tore.}
+  \label{fig:diag-geom}
+\end{figure}
+
+La simulation de cet {\'e}coulement gr{\^a}ce au code maBLB (donn{\'e} en
+annexe~\ref{sec:maBLB}), pour un nombre de Knudsen $K_{n} = 0,1$, est
+repr{\'e}sent{\'e}e figure~\ref{fig:diag-flow}. La solution analytique montre que la
+solution num{\'e}rique obtenue est en tr{\`e}s bon accord avec la th{\'e}orie.
+
+\begin{figure}[h]
+  \centering
+  \input{images/boltzmann-sur-reseau/diag.pdf_t}
+  \caption{Champ de vitesse obtenu pour l'{\'e}coulement de Poiseuille en
+    diagonal.}
+  \label{fig:diag-flow}
+\end{figure}
+
+Ces conditions aux bords discr{\`e}tes ont {\'e}t{\'e} introduites par Ansumali \andal~dans
+le cadre des LBM entropiques (ELBM). Il est montr{\'e} (\cf \cite{Ansumali200266})
+que l'erreur commise sur les bords par la quadrature est la m{\^e}me que celle
+commise dans le fluide. Cette analyse est importante, car contrairement {\`a} la
+fonction de distribution du fluide, la fonction de distribution sur les bords
+n'est pas gaussienne, mais form{\'e}e de deux gaussiennes, une pour la paroi, {\`a} la
+temp{\'e}rature $\theta_{W}$ et {\`a} la vitesse $\V U_{W}$ et une pour le fluide
+adjacent {\`a} la paroi et dont la temp{\'e}rature est $\theta(\vx_{W}) \ne \theta_{W}$
+et la vitesse est $\vu(\vx_{W}) \ne \V U_{W}$. La fonction de distribution
+pr{\'e}sente donc \textit{a priori} une discontinuit{\'e} sur les parois et il n'est pas
+{\'e}vident qu'une quadrature de Gauss-Hermite y soit aussi bien adapt{\'e}e qu'au sein
+du fluide.
+
+%\clearpage
+\subsection{Conditions aux bords de pression}
+\label{sec:conditions-bords-pression}
+
+Les conditions aux bords pr{\'e}sent{\'e}es ici seront utilis{\'e}es pour r{\'e}aliser les
+simulations pr{\'e}sent{\'e}es section~\ref{sec:ecoulements-sous-pression}, o{\`u}
+l'{\'e}coulement d'un gaz {\`a} travers un long canal est impos{\'e} par des consignes sur
+la densit{\'e} {\`a} l'entr{\'e}e et {\`a} la sortie du canal. 
+
+Rappelons qu'en th{\'e}orie cin{\'e}tique, la pression d'un gaz parfait dilu{\'e} est donn{\'e}e
+par la relation $p = \rho \theta$, o{\`u} $\rho$ est la densit{\'e} et $\theta =
+k_{B}T/m$. La pression d{\'e}pend donc {\`a} la fois de la densit{\'e} et de la temp{\'e}rature
+locale. Imposer une pression sur le bord du domaine d'int{\'e}gration consistera
+donc essentiellement {\`a} imposer $\rho$ et $\theta$ sur ce bord. Cependant, ne
+faire que cela ne suffit pas. D'une part, la connaissance de la pression que
+l'on impose, n'informe pas sur la valeur {\`a} donner {\`a} la vitesse macroscopique sur
+le bord, il nous faudra donc d{\'e}finir une strat{\'e}gie pour la d{\'e}terminer. D'autre
+part, nous devons, {\`a} partir de la valeur des champs macroscopiques, construire
+la fonction de distribution qui leur est associ{\'e}e. Or cette t{\^a}che n'est pas si
+simple qu'il y para{\^\i}t. En effet, la seule fonction de distribution que l'on
+sache construire sans ambigu{\"\i}t{\'e} {\`a} partir d'un {\'e}tat macroscopique
+$(\rho,\vu,\theta)$, est la fonction de distribution d'{\'e}quilibre de
+Maxwell-Boltzmann, et rien ne permet de dire \textit{a priori}, que la fonction
+de distribution soit {\`a} l'{\'e}quilibre sur les bords o{\`u} une valeur de la pression
+est impos{\'e}e. Ces bords ne sont en effet pas du m{\^e}me type que ceux d{\'e}finis dans
+la section pr{\'e}c{\'e}dente, ce ne sont pas des parois, mais des limites math{\'e}matiques
+impos{\'e}es par la finitude du domaine d'int{\'e}gration. En d'autres termes, du fluide
+est implicitement pr{\'e}sent au-del{\`a} de ces bords, {\`a} l'ext{\'e}rieur du domaine. Nous
+devons donc faire en sorte de rendre compte de sa pr{\'e}sence en d{\'e}finissant
+correctement la fonction de distribution sur ces bords.
+
+
+Commen{\c c}ons par nous int{\'e}resser aux champs macroscopiques $(\rho,\vu,\theta)$, en
+laissant de c{\^o}t{\'e} l'aspect cin{\'e}tique. Comme cela vient d'{\^e}tre {\'e}nonc{\'e}, un bord du
+domaine sur lequel nous cherchons {\`a} imposer une pression doit {\^e}tre virtuellement
+ouvert. La variation du champ de vitesse $\vu$ doit donc {\^e}tre nulle, en premi{\`e}re
+approximation au passage de ce bord. Si nous appelons $\partial \Omega$ la
+fronti{\`e}re du domaine $\Omega$ sur laquelle nous voulons imposer la pression,
+alors nous devons avoir :
+\begin{equation}
+  \label{eq:flux-nul}
+  \V n \cdot \left. \V \nabla u_{\alpha} \right|_{\partial \Omega} = 0,
+\end{equation}
+o{\`u} $\V n$ est le vecteur normal au bord $\partial \Omega$. 
+
+Consid{\'e}rons alors le cas discret repr{\'e}sent{\'e} figure~\ref{fig:richardson}, o{\`u} une
+limite est plac{\'e}e sur un des n\oe{}uds d'un maillage r{\'e}gulier de pas $\delta x$.
+
+\begin{figure}[h]
+  \centering
+  \input{images/boltzmann-sur-reseau/richardson.pdf_t}
+  \caption{Illustration du maillage pr{\`e}s d'un bord. Le bord se trouve en $x$. Il
+    est n{\'e}cessaire de d{\'e}finir deux n\oe{}uds {\`a} l'int{\'e}rieur de la paroi, en
+    $x+\delta x$ et en $x+2\delta x$, pour appliquer l'extrapolation.}
+  \label{fig:richardson}
+\end{figure}
+
+La solution au probl{\`e}me~(\ref{eq:flux-nul}) sur ce maillage est donn{\'e}e par la
+proc{\'e}dure d'extrapolation dite de Richardson, dont le principe est donn{\'e}
+ci-apr{\`e}s. Par simplicit{\'e} d'{\'e}criture, nous ne consid{\'e}rerons que le cas 1D, la
+g{\'e}n{\'e}ralisation aux dimensions sup{\'e}rieures est {\'e}vidente et consiste {\`a} appliquer la
+proc{\'e}dure {\`a} chaque composante des champs vectoriels ou tensoriels. Commen{\c c}ons
+par {\'e}crire $u(x+\delta x)$ et $u(x+2\delta x)$ sous forme de d{\'e}veloppements de
+Taylor au troisi{\`e}me ordre :
+\begin{align}
+  \label{eq:ric1}
+  u(x+\delta x)  = & u(x) + \delta x\,u'(x) + \frac{\delta x^{2}}{2}u''(x) +
+  \co(\delta x^{3}),\\
+  \label{eq:ric2}
+  u(x+2\delta x) = & u(x) + 2\delta x\,u'(x) + \frac{4\delta
+    x^{2}}{2}u''(x) + \co(\delta x^{3}).
+\end{align}
+
+Or la condition de non-variation du champs sur le bord (Eq.~\ref{eq:flux-nul}),
+impose $u'(x)=0$. D'o{\`u}, en prenant $4\times$(\ref{eq:ric1}) - (\ref{eq:ric2})
+:
+\begin{equation}
+  \label{eq:rich}
+  u(x) = \frac{4}{3} u(x+\delta x) - \frac{1}{3} u(x+2\delta x).
+\end{equation}
+
+Cette expression permet, connaissant $u(x+\delta x)$ et $u(x+2\delta x)$,
+d'imposer $u(x)$ de telle sorte que l'{\'e}quation~(\ref{eq:flux-nul}) soit
+v{\'e}rifi{\'e}e. 
+
+Cette expression n'est cependant pas exactement celle dont nous avons besoin,
+car nous ne connaissons pas la valeur de $u$ {\`a} l'ext{\'e}rieur du domaine, en
+$x+\delta x$ et $x+2\delta x$. C'est pourquoi nous allons prendre le probl{\`e}me {\`a}
+l'envers, en partant du principe que le champ $u$ est connu dans le domaine et
+chercher la valeur {\`a} imposer sur le bord. Nous placerons donc le bords en
+$x+2\delta x$, comme illustr{\'e} sur la figure~\ref{fig:richardson2}, o{\`u} $u$ connu
+partout, sauf sur le bord. 
+
+\begin{figure}[h]
+  \centering
+  \input{images/boltzmann-sur-reseau/richardson2.pdf_t}
+  \caption{Illustration du maillage pr{\`e}s d'un bord. Le bord se trouve en
+    maintenant en $x+2\delta x$.}
+  \label{fig:richardson2}
+\end{figure}
+
+Alors, en inversant l'{\'e}quation~(\ref{eq:rich}), nous avons :
+\begin{equation}
+  \label{eq:rich-finale}
+  u(x+2\delta x) = 4\,u(x+\delta x) - 3\,u(x).
+\end{equation}
+
+Expression que l'on utilisera pour extrapoler le champ de vitesse depuis le
+fluide vers le bord sur lequel la pression est impos{\'e}e.
+
+Signalons que ce traitement n'est pas r{\'e}serv{\'e} qu'au champ de vitesse $\vu$, il
+est en effet possible de n'imposer sur le bord que la valeur de la densit{\'e} et
+d'extrapoler le champ de temp{\'e}rature gr{\^a}ce {\`a} la relation~(\ref{eq:rich-finale}),
+auquel cas la pression sur le bord d{\'e}pendra de la temp{\'e}rature impos{\'e}e par
+l'{\'e}coulement.
+
+Passons maintenant {\`a} la partie cin{\'e}tique du probl{\`e}me. Le but est de d{\'e}finir la
+fonction de distribution sur un bord du domaine o{\`u} les champs macroscopiques ont
+{\'e}t{\'e}, soit impos{\'e}s, soit extrapol{\'e}s par la m{\'e}thode de Richardson {\'e}nonc{\'e}e
+pr{\'e}c{\'e}demment. Comme cela a {\'e}t{\'e} bri{\`e}vement {\'e}nonc{\'e} au d{\'e}but de cette section, nous
+ne savons d{\'e}finir sans ambigu{\"\i}t{\'e}, {\`a} partir de la connaissance des champs
+macroscopiques de densit{\'e}, de vitesse et de temp{\'e}rature, qu'une seule fonction
+de distribution, qui est celle d'{\'e}quilibre $\feq$. Or, imposer cette fonction de
+distribution sur les bords que nous consid{\'e}rons ici, aurait comme effet de
+d{\'e}truire la partie hors d'{\'e}quilibre ($f^{neq}$) de $f$, que l'on rappelle {\^e}tre
+de la forme $f = \feq + f^{neq}$. La solution propos{\'e}e ici sera d'imposer
+l'{\'e}quilibre $\feq$ sur le bord, puis de r{\'e}introduire la composante hors
+d'{\'e}quilibre de la fonction de distribution en l'extrapolant, par la m{\'e}thode de
+Richardson, depuis le fluide vers le bord. En reprenant le maillage repr{\'e}sent{\'e}
+figure~\ref{fig:richardson2}, cette proc{\'e}dure s'{\'e}crira :
+\begin{equation}
+  \label{eq:rich-fneq}
+  f^{neq}(x+2\delta x) = 4\,f^{neq}(x+\delta x) - 3\,f^{neq}(x),
+\end{equation}
+avec $f^{neq} = f - \feq$.
+
+La mise en \oe{}uvre de ces conditions aux bords est donn{\'e}e en
+annexe~\ref{sec:maBLB-pois-pr}.
+
+\section{Quadratures et sch{\'e}mas hybrides}
+\label{sec:quadratures-et-sch{\'e}mas-de-transport}
+
+Pour que la m{\'e}thode soit compl{\`e}te, il faut maintenant d{\'e}terminer un sch{\'e}ma de
+transport de la fonction de distribution.
+
+Rappelons que la m{\'e}thode pr{\'e}sent{\'e}e peut se voir comme une g{\'e}n{\'e}ralisation des
+LBM, en ce sens que nous cherchons {\`a} calculer les moments de la fonction de
+distribution, par des quadratures de Gauss-Hermite d'ordres arbitraires, alors
+que les LBM sont construites sur la base de quadratures d'ordre 3. Pour ces LBM,
+il y a donc {\`a} 3 faisceaux par direction, dont les vitesses discr{\`e}tes sont les
+racines du polyn{\^o}me $\ch_{3}$, soit $\{-\sqrt{3},0,\sqrt{3}\}$, en dimension
+1. Cette particularit{\'e} rend les LBM particuli{\`e}rement simples, car, dans ce cas,
+il est toujours possible de d{\'e}finir des pas d'espace $\delta x$ et de temps
+$\delta t$, tels que la distance parcourue par les faisceaux sur un pas de
+temps, soit {\'e}gale au pas du r{\'e}seau. Ou, de fa{\c c}on {\'e}quivalente, {\`a} choisir $\delta
+x = \delta t =1$ et {\`a} redimensionner les vitesses discr{\`e}tes par la vitesse de
+plus grande amplitude $v_{max}$\footnote{Proc{\'e}der ainsi aura pour effet de
+  redimensionner la temp{\'e}rature par $v_{max}^{2}$. En particulier, la
+  temp{\'e}rature de r{\'e}f{\'e}rence sera $\hat \theta_{0} = \theta_{0}/v_{max}^{2}$.}. Le
+sch{\'e}ma de transport en est alors simplifi{\'e} et consiste en une proc{\'e}dure de copie
+de la fonction de distribution du n\oe{}ud courant, vers le n\oe{}ud point{\'e} par
+la vitesse discr{\`e}te {\`a} laquelle se propage le faisceau (on dit que le transport
+est de type \emph{automate cellulaire}). Malheureusement, un tel sch{\'e}ma de
+transport n'est plus applicable d{\`e}s lors que le degr{\'e} de la quadrature de
+Gauss-Hermite est sup{\'e}rieur {\`a} 3. La raison en est l'irrationalit{\'e} des racines
+des polyn{\^o}mes d'Hermite $\ch_{n}$, pour $n>3$. Avant d'aborder le sch{\'e}ma de
+transport, nous commencerons par d{\'e}crire les quadratures de Gauss-Hermite.
+
+\subsection{Quadratures pures}
+\label{sec:quadratures}
+
+Les figures~\ref{fig:quad-pures-1D} et~\ref{fig:quad-pures-2D} donnent des
+repr{\'e}sentations de syst{\`e}mes de vitesses respectivement en une et en deux
+dimensions. Sur la figure~\ref{fig:quad-pures-1D}, sont aussi donn{\'e}s, en
+ordonn{\'e}s, les poids associ{\'e}s {\`a} chacune des vitesses. On remarque que
+l'accroissement de l'ordre de la quadrature permet, d'une part de mieux
+repr{\'e}senter le ``gras'' de la distribution de Maxwell-Boltzmann (voir
+figure~\ref{fig:quad-pures-1D}), d'autre part, dans le cas o{\`u} le dimension est
+sup{\'e}rieure {\`a} 1, d'augmenter le nombre de directions point{\'e}es par les
+faisceaux. 
+
+\begin{figure}[h]
+    \subfigure[]{\input{images/boltzmann-sur-reseau/H3.pdf_t}}\quad
+    \subfigure[]{\input{images/boltzmann-sur-reseau/H4.pdf_t}}
+    \subfigure[]{\input{images/boltzmann-sur-reseau/H5.pdf_t}}\quad
+    \subfigure[]{\input{images/boltzmann-sur-reseau/H6.pdf_t}}
+    
+    \caption{Exemples de quadratures. Les vitesses discr{\`e}tes, racines des
+      polyn{\^o}mes d'Hermite $\ch_{n}$, ont {\'e}t{\'e}s redimensionn{\'e}es par rapport {\`a} la
+      vitesse maximale $v_{max}(\ch_{n})$, de sorte que le crit{\`e}re CFL soit
+      respect{\'e} par tous les faisceaux pour $\delta x = \delta t = 1$. La
+      distribution de Maxwell-Boltzmann repr{\'e}sent{\'e}e sur chaque graphe a pour
+      temp{\'e}rature redimensionn{\'e}e
+      $\hat \theta_{0} =  \theta_{0}/v^{2}_{max}(\ch_{n})$, $\theta_{0}$ {\'e}tant la temp{\'e}rature de
+      r{\'e}f{\'e}rence du syst{\`e}me. On remarque que les quadratures d'ordre impair,
+      contrairement aux quadratures d'ordre pair, poss{\`e}dent un faisceau de vitesse
+      nulle dont le poids est le plus fort. Cette caract{\'e}ristique a une influence,
+      comme nous le verrons, sur les r{\'e}sultats produits par les sch{\'e}mas engendr{\'e}s
+      par ces diff{\'e}rentes quadratures.}
+    \label{fig:quad-pures-1D}
+\end{figure}
+
+\begin{figure}[h]
+  \subfigure[]{\input{images/boltzmann-sur-reseau/H3-2D.pdf_t}}\hfill
+  \subfigure[]{\input{images/boltzmann-sur-reseau/H4-2D.pdf_t}}
+  \subfigure[]{\input{images/boltzmann-sur-reseau/H5-2D.pdf_t}}\hfill
+  \subfigure[]{\input{images/boltzmann-sur-reseau/H6-2D.pdf_t}}
+  
+  \caption{Exemples de maillages de l'espace des vitesses en dimension 2. Les
+    vitesses discr{\`e}tes, racines des polyn{\^o}mes de Grad-Hermite $\V \ch_{n}$, ont
+    {\'e}t{\'e} redimensionn{\'e}es par rapport {\`a} la vitesse maximale $v_{max}(\ch_{n})$,
+    de sorte que le crit{\`e}re CFL soit respect{\'e} par tous les faisceaux pour
+    $\delta x = \delta t = 1$. Elles sont engendr{\'e}es par les permutations des
+    vitesses en une dimension, prises deux {\`a} deux. Comme dans le cas
+    unidimensionnel, les quadratures d'ordre impair comportent un faisceau de
+    vitesse nulle, dont le poids est le plus fort. On remarquera que le syst{\`e}me
+    de vitesses construit sur $\ch_{3}$ est identique au $D_{2}Q_{9}$ des
+    LBM.}
+  \label{fig:quad-pures-2D}
+\end{figure}
+
+Il appara{\^\i}t cependant que l'augmentation de l'ordre de la quadrature ajoute
+rapidement des faisceaux dont les poids sont tr{\`e}s faibles, ils ne transporteront
+donc que tr{\`e}s peu de particules et on peut se demander si leur existence
+am{\'e}liore r{\'e}ellement les choses. Par exemple, on voit que la quadrature associ{\'e}e
+{\`a} $\ch_{6}$ (Fig.~\ref{fig:quad-pures-1D}(d)), ne comporte que 4 faisceaux de
+poids r{\'e}ellement significatifs, (tout comme $\ch_{4}$
+(Fig.~\ref{fig:quad-pures-1D}(b))), les deux faisceaux les plus rapides de
+$\ch_{6}$ ne transportant que tr{\`e}s peu de particules. {\'E}tant donn{\'e} qu'en
+dimension sup{\'e}rieure {\`a} un, les poids associ{\'e}s aux vitesses sont {\'e}gaux aux
+produits des poids des vitesses 1D combin{\'e}es pour g{\'e}n{\'e}rer la vitesse 2D, le
+poids du faisceau de cordonn{\'e}es $(1,1)$ de $\ch_{6}$
+(Fig.~\ref{fig:quad-pures-2D}(d)), par exemple sera encore extr{\^e}mement petit.
+
+\subsection{Quadratures composites}
+\label{sec:quadratures-composites}
+
+
+Pour pallier l'introduction de faisceaux de poids trop faibles, nous proposons
+d'utiliser une composition de quadratures d'ordre peu {\'e}lev{\'e}, par exemple
+$\ch_{3}$ et $\ch_{4}$, plut{\^o}t qu'une quadrature d'ordre {\'e}lev{\'e} avec un nombre de
+faisceaux {\'e}quivalents. De telles \emph{quadratures composites} sont repr{\'e}sent{\'e}es
+figure~\ref{fig:quad-compos}. Il existe d'autres possibilit{\'e}s de compositions,
+cependant nous nous limiterons ici {\`a} celles dont la construction nous a sembl{\'e}
+la plus naturelle. Ces quadratures sont compos{\'e}es de deux quadratures ``pures''
+d'ordres successifs $n$ et $n+1$ et seront not{\'e}es $\ch_{n|n+1}$.
+
+La construction de la quadrature composite $\ch_{n|n+1}$ est relativement
+simple. Elle consiste {\`a} construire les quadratures $\ch_{n}$ et $\ch_{n+1}$ en
+dimension souhait{\'e}e, {\`a} redimensionner les vitesses de chacune d'elles par la
+vitesse de plus grande amplitude $v_{max}(\ch_{n+1})$ et finalement {\`a} diviser
+les poids $\omega_{i}$ de chacune, par 2. La somme des poids de la quadrature
+composite r{\'e}sultante sera donc toujours {\'e}gale {\`a} l'unit{\'e}, tout comme pour les
+quadratures initiales. Les vitesses discr{\`e}tes sont donc celles des deux
+quadratures prises ind{\'e}pendamment. C'est au moment de l'application des
+collisions que l'ensemble des faisceaux interagissent.
+
+Sur la figure~\ref{fig:quad-compos}, sont repr{\'e}sent{\'e}es les quadratures
+composites $\ch_{3|4}$ et $\ch_{4|5}$ en une et en deux dimensions. La
+comparaison de ces deux derni{\`e}res avec les quadratures pures repr{\'e}sent{\'e}es
+figures~\ref{fig:quad-pures-1D} et~\ref{fig:quad-pures-2D}, permet de constater
+que cette proc{\'e}dure de composition permet, {\`a} nombre de faisceaux {\'e}quivalent, un
+bien meilleur {\'e}chantillonnage de la distribution de Maxwell-Boltzmann. {\`A} noter
+que par le mode de construction d{\'e}fini ici, toutes les quadratures composites
+poss{\`e}dent un faisceau de vitesse nulle, contrairement aux quadratures pures, pour
+lesquelles l'existence de ce faisceau d{\'e}pendait de la parit{\'e} de celle-ci.
+
+Dans la partie application (\cf chapitre~\ref{chap:applications}), nous
+analyserons syst{\'e}matiquement les r{\'e}sultats obtenus avec des quadratures pures et
+des quadratures composites. Nous verrons alors que la quadrature $\ch_{4|5}$
+semble {\^e}tre quasi optimale dans le cadre que nous nous sommes fix{\'e}, \ie pour
+simuler des {\'e}coulements dont le nombre de Knudsen est compris dans l'intervalle
+$0,0001 < K_{n} < 10$. Les quadratures composites pr{\'e}sentent en effet de bien
+meilleurs r{\'e}sultats que les quadratures pures, cependant les am{\'e}liorations
+apport{\'e}es par les quadratures composites $\ch_{n|n+1}$ pour $n>4$ ne sont que
+minimes.
+
+\begin{figure}[h]
+    \subfigure[]{\input{images/boltzmann-sur-reseau/H3-4.pdf_t}}\quad
+    \subfigure[]{\input{images/boltzmann-sur-reseau/H34-2D.pdf_t}}
+    \subfigure[]{\input{images/boltzmann-sur-reseau/H4-5.pdf_t}}\quad
+    \subfigure[]{\input{images/boltzmann-sur-reseau/H45-2D.pdf_t}}
+    
+    \caption{Exemples de quadratures composites. Les vitesses discr{\`e}tes, racines
+      des polyn{\^o}mes d'Hermite $\ch_{n}$ et $\ch_{n+1}$, ont {\'e}t{\'e} redimensionn{\'e}es
+      par rapport {\`a} la vitesse maximale $v_{max}(\ch_{n+1})$, de sorte que le
+      crit{\`e}re CFL soit respect{\'e} par tous les faisceaux pour $\delta x = \delta t
+      = 1$. On remarquera que les quadratures composites, {\`a} nombre de faisceaux
+      {\'e}quivalent, discr{\'e}tisent plus finement le ``gras'' de la fonction de
+      distribution de Maxwell-Boltzmann (comparer par exemple $\ch_{3|4}$
+      Fig.~(a), avec $\ch_{6}$, Fig.~\ref{fig:quad-pures-1D}(d)).}
+    \label{fig:quad-compos}
+\end{figure}
+
+\clearpage
+\section{Sch{\'e}ma de transport}
+\label{sec:transport}
+
+Les vitesses discr{\`e}tes introduites par les quadratures de Gauss-Hermite n'{\'e}tant
+pas rationnelles, nous allons {\^e}tre amen{\'e} {\`a} consid{\'e}rer un sch{\'e}ma de transport
+plus complexe que celui adopt{\'e} pour les sch{\'e}mas de type LBM, pour lesquels la
+fonction de distribution passe, en un pas de temps, d'un n\oe{}ud du r{\'e}seau {\`a} un
+autre. 
+
+Le probl{\`e}me abord{\'e} ici est celui de la r{\'e}solution de la partie transport de
+l'{\'e}quation de Boltzmann-BGK :
+\begin{equation}
+  \label{equ:boltzmann-transp}
+  \drt f_{i} + \hat v_{i} \,\partial_{x} f_{i} = 0.
+\end{equation}
+Les collisions ne sont pas consid{\'e}r{\'e}es ici car le transport et les collisions
+sont d{\'e}coupl{\'e}s, ils peuvent donc {\^e}tre trait{\'e}s s{\'e}par{\'e}ment.
+
+Le temps et l'espace des configurations seront d{\'e}coup{\'e}s r{\'e}guli{\`e}rement, avec des
+pas respectifs $\delta t$ et $\delta x$. L'espace des vitesses est quant {\`a} lui
+discr{\'e}tis{\'e} selon les vitesses $\vv_{i}$, impos{\'e}es par les quadratures pr{\'e}sent{\'e}es
+dans la section pr{\'e}c{\'e}dente. Nous avons pos{\'e} $\hat v_{i} = v_{i}/v_{max}$ o{\`u}
+$v_{max}$ est la vitesse de plus grande amplitude. Les quadratures ayant pour
+n\oe{}uds les racines des polyn{\^o}mes d'Hermite, dont les valeurs sont
+irrationnelles, nous ne pourrons pas pratiquer le transport par un sch{\'e}ma de
+type automate cellulaire, et nous allons devoir interpoler la fonction de
+distribution entre les n\oe{}uds du r{\'e}seau. De nombreux sch{\'e}mas permettent de
+r{\'e}aliser cette t{\^a}che\footnote{Les codes donn{\'e}s en annexe~\ref{chap:Codes}
+  impl{\'e}mentent deux sch{\'e}mas de transport. La biblioth{\`e}que maBLB
+  (annexe~\ref{sec:maBLB}) impl{\'e}mente les diff{\'e}rents limiteurs de flux pr{\'e}sent{\'e}s
+  ici. Dans les codes 1D (annexe~\ref{sec:Mise-en-oeuvre-1D}), le transport est
+  r{\'e}alis{\'e} par m{\'e}thode spectrale (par transform{\'e}e de Fourier). Le transport par
+  transform{\'e}e de Fourier n'est pas d{\'e}velopp{\'e} dans ce m{\'e}moire.}.
+
+Commen{\c c}ons par pr{\'e}senter le plus simple de ces sch{\'e}mas, appel{\'e} \emph{Upwind} et
+dont l'illustration est donn{\'e}e figure~\ref{fig:upwind}. Il consiste simplement {\`a}
+interpoler le champ {\`a} transporter (ici la fonction de distribution), par une
+fonction affine. Il s'agit donc d'un sch{\'e}ma de transport du premier ordre. Sur
+la figure~\ref{fig:upwind}, la fonction de distribution discr{\`e}te $f_{i}$ est
+transport{\'e}e {\`a} la vitesse $C_{O} = (|v_{i}|/v_{max})\times (\delta x/\delta t) $
+sur un pas de temps $\delta t$. L'objectif est de d{\'e}terminer la valeur {\`a}
+affecter {\`a} la fonction de distribution au point $x$, apr{\`e}s transport. Dans le
+cas o{\`u} $C_{O}\delta t \ne \delta x$, cette valeur n'est pas connue, le sch{\'e}ma
+Upwind consiste donc {\`a} {\'e}valuer la fonction en $x - C_{O}\delta t$ par son
+interpolation au premier ordre, repr{\'e}sent{\'e}e par la droite sur la
+figure~\ref{fig:upwind}. Pour simplifier les {\'e}critures, nous poserons $\delta x
+= \delta t = 1$ {\`a} partir de maintenant ; ce choix, {\'e}tant donn{\'e} que $|\hat v_{i}|
+=|v_{i}|/v_{max} \le 1$, permettra de respecter le crit{\`e}re CFL pour tous le
+faisceaux. Le sch{\'e}ma Upwind s'{\'e}crit alors de la fa{\c c}on suivante :
+\begin{equation}
+  \label{eq:upwind}
+  \begin{cases}
+    f_{i}(x, t + 1)= f_{i}(x, t) - |\hat v_{i}|\left[f_{i}(x, t) - f_{i}(x-1, t)\right]
+    & \mathrm{si\ }\hat v_{i} \ge 0\\
+    f_{i}(x, t + 1)= f_{i}(x, t) - |\hat v_{i}|\left[f_{i}(x, t) - f_{i}(x+1, t)\right]
+    & \mathrm{si\ }\hat v_{i} \le 0
+  \end{cases}
+\end{equation}
+Ce sch{\'e}ma n'est pas sym{\'e}trique et la r{\`e}gle {\`a} appliquer d{\'e}pendra du signe de la vitesse.
+
+\begin{figure}[h!]
+  \centering
+  \input{images/boltzmann-sur-reseau/upwind.pdf_t}
+  \caption{Illustration du sch{\'e}ma de transport Upwind. La vitesse discr{\`e}te
+    $v_{i}$ est une des racines du polyn{\^o}me d'Hermite associ{\'e} {\`a} la quadrature
+    (\cf sous-section pr{\'e}c{\'e}dente) et $v_{max}$ la vitesse discr{\`e}te d'amplitude
+    maximale, on a donc $|v_{i}|/v_{max} \le 1$. Le rapport $\delta x/\delta t$
+    est la vitesse du r{\'e}seau. Le produit $(|v_{i}|/v_{max})\times (\delta x/\delta
+    t)$, que l'on notera $C_{O}$ le nombre de \emph{Courant}, ce nombre permet
+    de d{\'e}finir un crit{\`e}re de stabilit{\'e} pour les sch{\'e}mas, le crit{\`e}re CFL:
+    $C_{O}\le 1$. }
+  \label{fig:upwind}
+\end{figure}
+
+La m{\^e}me d{\'e}marche avec une interpolation par un polyn{\^o}me du second degr{\'e},
+n{\'e}cessitant donc trois points, produit un sch{\'e}ma de transport au second ordre
+appel{\'e} \emph{sch{\'e}ma de Lax-Wendroff}. Contrairement au Upwind, il est sym{\'e}trique
+et s'{\'e}crit :
+\begin{align}
+  \label{eq:lax}
+  \nonumber
+    f_{i}(x, t + 1)= f_{i}(x, t) &+ \frac{|\hat v_{i}|}{2}\left[f_{i}(x-1, t) - f_{i}(x+1,
+      t)\right]\\
+    &+ \frac{\hat v^{2}_{i}}{2}\left[f_{i}(x-1, t) - 2\,f_{i}(x, t) +
+    f_{i}(x+1, t) \right].
+\end{align}
+
+Cela ne sera pas montr{\'e} dans ce m{\'e}moire, mais ni le sch{\'e}ma Upwind
+(Eq.~(\ref{eq:upwind})), ni celui de Lax-Wendroff (Eq.~(\ref{eq:lax})) ne sont
+de qualit{\'e} suffisante pour les probl{\`e}mes que nous cherchons {\`a} r{\'e}soudre. Les
+caract{\'e}ristiques respectives de ces deux sch{\'e}mas sont une diffusion num{\'e}rique
+importante pour le sch{\'e}ma Upwind, quant au sch{\'e}ma de Lax-Wendroff, il est tr{\`e}s
+dispersif (il produit des ondes). Ces caract{\'e}ristiques ont un effet diff{\'e}rent
+selon la valeur du nombre de Knudsen de l'{\'e}coulement que l'on simule. Aux petits
+Knudsen, typiquement pour $K_{n}<0,01$, le sch{\'e}ma de Lax-Wendroff montre une
+tr{\`e}s bonne stabilit{\'e} et permet d'obtenir de tr{\`e}s bons r{\'e}sultats, par comparaison
+{\`a} la solution analytique pour l'{\'e}coulement de Poiseuille par exemple. Le sch{\'e}ma
+Upwind est quant {\`a} lui tr{\`e}s instable aux petits Knudsen, la raison de cette
+instabilit{\'e} est malheureusement mal comprise. Aux grands Knudsen, typiquement
+pour $K_{n} > 0,3$, la tendance s'inverse, en ce sens que le sch{\'e}ma de
+Lax-Wendroff devient tr{\`e}s instable alors que le sch{\'e}ma Upwind se stabilise et
+donne de bons r{\'e}sultats. Cette observation s'explique simplement. Aux grands
+Knudsen, les collisions sont peu fr{\'e}quentes et l'{\'e}volution de la fonction de
+distribution devient essentiellement un transport pur. Les d{\'e}fauts des sch{\'e}mas
+de transport sont donc libres de se manifester, en particulier, les oscillations
+produites par le sch{\'e}ma de Lax-Wendroff ont la possibilit{\'e} de se d{\'e}velopper,
+rendant la simulation instable. \textit{A contrario}, la diffusion num{\'e}rique
+introduite par le sch{\'e}ma Upwind tend {\`a} stabiliser la simulation, en introduisant
+en quelque sorte des collisions. Partant des observations aux grands Knudsen,
+dont l'interpr{\'e}tation est simple, nous pouvons proposer des explications sur les
+comportements observ{\'e}s aux petits Knudsen. On peut en effet supposer que la
+stabilit{\'e} du sch{\'e}ma de Lax-Wendroff y est am{\'e}lior{\'e}e par les collisions qui
+tendent {\`a} d{\'e}truire les oscillations produites par la dispersion. On peut enfin
+supposer que la diffusion introduite par le sch{\'e}ma Upwind, assimilable {\`a} des
+collisions, rend la simulation instable en faisant que la viscosit{\'e} effective du
+fluide simul{\'e} soit nulle, voire n{\'e}gative, car la viscosit{\'e} d{\'e}pend du temps de
+relaxation vers l'{\'e}quilibre.
+
+Au vu des qualit{\'e}s et d{\'e}fauts des deux sch{\'e}mas de transport discut{\'e}s
+pr{\'e}c{\'e}demment, nous allons nous orienter vers une classe de sch{\'e}mas de transports
+qui les combine de fa{\c c}on judicieuse : \emph{les limiteurs de flux}. Nous
+n'entrerons pas dans les d{\'e}tails du d{\'e}veloppement de ces sch{\'e}mas et n'en
+donnerons que l'expression, qui est la suivante :
+\begin{align}
+  \label{eq:flux-lim}
+  \nonumber
+  &f_{i}(x, t + 1)= f_{i}(x, t) - |\hat v_{i}|\left[f_{i}(x-1, t) - f_{i}(x+1, t)\right]\\
+  &- \frac{|\hat v_{i}|}{2}(1-|\hat v_{i}|)\left\{ \psi(r_{a})\left[f_{i}(x+1,
+      t) - f_{i}(x, t) \right] - \psi(r_{b})\left[f_{i}(x,
+      t)- f_{i}(x-1, t) \right]\right\}, 
+\end{align}
+o{\`u}
+\begin{align}
+  \label{eq:ra}
+  r_{a} &= \frac{f_{i}(x, t) - f_{i}(x-1, t)}{f_{i}(x+1, t) - f_{i}(x, t)},\\
+  \label{eq:rb}
+  r_{b} &= \frac{f_{i}(x-1, t) - f_{i}(x+2, t)}{f_{i}(x, t) - f_{i}(x-1, t)}
+\end{align}
+et o{\`u} la fonction $\psi$ s'appelle le limiteur de flux. 
+
+Dans la sous-section suivante, nous allons, gr{\^a}ce {\`a} quelques tests, d{\'e}terminer
+quelle fonction $\psi$, donc quel sch{\'e}ma limiteur de flux est le plus performant
+pour r{\'e}soudre notre probl{\`e}me. Pour plus de d{\'e}tails sur les sch{\'e}mas de transport,
+voir par exemple~\cite{Toro1999}.
+
+\subsubsection{Choix du limiteur de flux}
+\label{sec:transport-choix-limiteur-flux}
+
+Trois limiteurs de flux sont test{\'e}s ici. Le cas test choisi est un {\'e}coulement de
+Poiseuille plan, mis en mouvement par une force ext{\'e}rieure, probl{\`e}me que l'on
+{\'e}tudiera par ailleurs au chapitre suivant
+(section~\ref{sec:paradoxe-de-knudsen}). Le principe est ici de comparer les
+r{\'e}sultats obtenus avec la m{\'e}thode de Boltzmann sur r{\'e}seau, bas{\'e}e sur la
+quadrature $\ch_{4|5}$, pour diff{\'e}rentes discr{\'e}tisations de l'espace (maillage
+plus ou moins fin) et pour diff{\'e}rents nombres de Knudsen.
+
+Les limiteurs de flux test{\'e}s sont les suivants :
+\begin{itemize}
+\item Superbee : $\psi(r) = max(0,\,max(min(2\,r,1),\,min(r,\,2))$,
+\item Koren : $\psi(r) = max(0,\,min(min(2\,r,(2+r)/3),\,2)$,
+\item Minmod : $\psi(r) = max(0,\,min(r,1))$.\\
+\end{itemize}
+
+Les r{\'e}sultats obtenus, pour des nombres de Knudsen compris entre $0,001$ et
+$8,1924$, sont repr{\'e}sent{\'e}s figures~\ref{fig:limiteur-de-flux-a}
+et~\ref{fig:limiteur-de-flux-b}. Le nombre de points de discr{\'e}tisation $L$,
+{\'e}tant de 15 pour la colonne de gauche et de 40 pour les figures de la colonne de
+droite. 
+
+Ces r{\'e}sultats montrent que pour les grands Knudsen
+(Fig.~\ref{fig:limiteur-de-flux-b}), ces trois limiteurs de flux donnent des
+r{\'e}sultats quasi identiques pour les deux discr{\'e}tisations $L=15$ et $L=40$.
+
+Pour un nombre de Knudsen plus petit et correspondant au r{\'e}gime de glissement
+(Fig.~\ref{fig:limiteur-de-flux-a}(e)-(f)), une
+l{\'e}g{\`e}re diff{\'e}rence appara{\^\i}t entre les limiteurs de flux, mais seulement pour la
+discr{\'e}tisation la plus grossi{\`e}re.
+
+Des diff{\'e}rences marqu{\'e}es n'apparaissent que dans le r{\'e}gime hydrodynamique,
+(Fig. \ref{fig:limiteur-de-flux-a}(a)-(d)). Notamment, pour la discr{\'e}tisation la
+plus fine, pour $L=40$, le limiteur Koren se montre le plus performant, en
+particulier pour $K_{n}=0,001$. Concernant la discr{\'e}tisation grossi{\`e}re, avec
+$L=15$ et pour $K_{n}=0,001$, aucun des limiteurs n'est bon et Superbee se
+montre instable (c'est pourquoi la solution n'est pas repr{\'e}sent{\'e}e
+figure~\ref{fig:limiteur-de-flux-a}(a) pour ce limiteur). Ces observations nous
+permettent donc de conclure que le limiteur Koren est le plus adapt{\'e} {\`a} notre
+probl{\`e}me.
+
+Il faudra donc simplement veiller, lors de la conception d'une simulation, que
+la discr{\'e}tisation de la plus petite structure confinente soit suffisamment fine,
+selon la valeur locale du Knudsen. Le maillage de l'espace des configuration
+{\'e}tant r{\'e}gulier, les grandes structures, dans lesquelles le Knudsen sera plus
+petit, seront naturellement discr{\'e}tis{\'e}es par un plus grand nombre de points.
+
+\begin{figure}[h]
+    \subfigure[$K_{n} = 0,001$, $L=15$]{\scalebox{0.97}{\input{images/compSchemTrans/transL15kn001.pdf_t}}}\quad
+    \subfigure[$K_{n} = 0,001$, $L=40$]{\scalebox{0.97}{\input{images/compSchemTrans/transL40Kn001.pdf_t}}}
+
+    \subfigure[$K_{n} = 0,008$, $L=15$]{\scalebox{0.97}{\input{images/compSchemTrans/transL15kn008.pdf_t}}}\quad
+    \subfigure[$K_{n} = 0,008$, $L=40$]{\scalebox{0.97}{\input{images/compSchemTrans/transL40Kn008.pdf_t}}}
+
+    \subfigure[$K_{n} = 0,128$, $L=15$]{\scalebox{0.97}{\input{images/compSchemTrans/transL15kn0128.pdf_t}}}\quad
+    \subfigure[$K_{n} = 0,128$, $L=40$]{\scalebox{0.97}{\input{images/compSchemTrans/transL40Kn0128.pdf_t}}}
+
+    \caption{Comparaison des champs de vitesses obtenus par les limiteurs de
+      flux superbee, koren et minmod sur Poiseuille plan. {\`A} chaque ligne de
+      graphes correspond une valeur du nombre de Knudsen et des discr{\'e}tisations
+      de $15\times 4$ et $40\times 4$ pour les colonnes de gauche et de droite,
+      respectivement. \quad (\textbf{Suite {\`a} la
+        figure~\ref{fig:limiteur-de-flux-b}.})}
+  \label{fig:limiteur-de-flux-a}
+\end{figure}
+
+\begin{figure}[h]
+    \subfigure[$K_{n} = 1,024$, $L=15$]{\scalebox{0.97}{\input{images/compSchemTrans/transL15kn1024.pdf_t}}}\quad
+    \subfigure[$K_{n} = 1,024$, $L=40$]{\scalebox{0.97}{\input{images/compSchemTrans/transL40Kn1024.pdf_t}}}
+
+    \subfigure[$K_{n} = 8,1924$, $L=15$]{\scalebox{0.97}{\input{images/compSchemTrans/transL15kn8192.pdf_t}}}\quad
+    \subfigure[$K_{n} = 8,192$, $L=40$]{\scalebox{0.97}{\input{images/compSchemTrans/transL40Kn8192.pdf_t}}}
+
+    \caption{(\textbf{Suite de la figure~\ref{fig:limiteur-de-flux-a}}) \quad}
+  \label{fig:limiteur-de-flux-b}
+\end{figure}
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "these"
+%%% End: 

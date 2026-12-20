@@ -1,0 +1,683 @@
+
+
+*******************************************************************************
+Wed May  4 00:19:03 2011
+
+
+FIT:    data read from 'profils.res' index idx using :($2)
+        format = x:z
+	y range restricted to [2.00000 : 98.0000]
+        #datapoints = 97
+        residuals are weighted equally (unit weight)
+
+function used for fitting: g(x)
+fitted parameters initialized with current variable values
+
+
+
+ Iteration 0
+ WSSR        : 1.71752e+09       delta(WSSR)/WSSR   : 0
+ delta(WSSR) : 0                 limit for stopping : 1e-05
+ lambda	  : 5453.84
+
+initial set of free parameter values
+
+a               = 1
+b               = 1
+c               = 1
+
+After 12 iterations the fit converged.
+final sum of squares of residuals : 0.000118618
+rel. change during last iteration : -1.00937e-06
+
+degrees of freedom    (FIT_NDF)                        : 94
+rms of residuals      (FIT_STDFIT) = sqrt(WSSR/ndf)    : 0.00112334
+variance of residuals (reduced chisquare) = WSSR/ndf   : 1.26189e-06
+
+Final set of parameters            Asymptotic Standard Error
+=======================            ==========================
+
+a               = 3.82428          +/- 0.0006841    (0.01789%)
+b               = 98.9111          +/- 0.01521      (0.01538%)
+c               = 0.0429598        +/- 0.009395     (21.87%)
+
+
+correlation matrix of the fit parameters:
+
+               a      b      c      
+a               1.000 
+b              -0.427  1.000 
+c               0.355 -0.832  1.000 
+
+
+*******************************************************************************
+Wed May  4 00:19:05 2011
+
+
+FIT:    data read from 'profils.res' index idx using :($2)
+        format = x:z
+	y range restricted to [2.00000 : 98.0000]
+BREAK:          No data to fit 
+
+
+
+*******************************************************************************
+Wed May  4 00:19:07 2011
+
+
+FIT:    data read from 'profils.res' index idx using :($2)
+        format = x:z
+	y range restricted to [2.00000 : 98.0000]
+        #datapoints = 97
+        residuals are weighted equally (unit weight)
+
+function used for fitting: g(x)
+fitted parameters initialized with current variable values
+
+
+
+ Iteration 0
+ WSSR        : 1.71752e+09       delta(WSSR)/WSSR   : 0
+ delta(WSSR) : 0                 limit for stopping : 1e-05
+ lambda	  : 5453.84
+
+initial set of free parameter values
+
+a               = 1
+b               = 1
+c               = 1
+
+After 12 iterations the fit converged.
+final sum of squares of residuals : 0.000118618
+rel. change during last iteration : -1.00937e-06
+
+degrees of freedom    (FIT_NDF)                        : 94
+rms of residuals      (FIT_STDFIT) = sqrt(WSSR/ndf)    : 0.00112334
+variance of residuals (reduced chisquare) = WSSR/ndf   : 1.26189e-06
+
+Final set of parameters            Asymptotic Standard Error
+=======================            ==========================
+
+a               = 3.82428          +/- 0.0006841    (0.01789%)
+b               = 98.9111          +/- 0.01521      (0.01538%)
+c               = 0.0429598        +/- 0.009395     (21.87%)
+
+
+correlation matrix of the fit parameters:
+
+               a      b      c      
+a               1.000 
+b              -0.427  1.000 
+c               0.355 -0.832  1.000 
+
+
+*******************************************************************************
+Wed May  4 00:19:09 2011
+
+
+FIT:    data read from 'profils.res' index idx using :($2)
+        format = x:z
+	y range restricted to [2.00000 : 98.0000]
+BREAK:          No data to fit 
+
+
+
+*******************************************************************************
+Wed May  4 00:19:33 2011
+
+
+FIT:    data read from 'profils.res' index idx using :($2)
+        format = x:z
+	y range restricted to [2.00000 : 98.0000]
+        #datapoints = 97
+        residuals are weighted equally (unit weight)
+
+function used for fitting: g(x)
+fitted parameters initialized with current variable values
+
+
+
+ Iteration 0
+ WSSR        : 1.71752e+09       delta(WSSR)/WSSR   : 0
+ delta(WSSR) : 0                 limit for stopping : 1e-05
+ lambda	  : 5453.84
+
+initial set of free parameter values
+
+a               = 1
+b               = 1
+c               = 1
+
+After 12 iterations the fit converged.
+final sum of squares of residuals : 0.000118618
+rel. change during last iteration : -1.00937e-06
+
+degrees of freedom    (FIT_NDF)                        : 94
+rms of residuals      (FIT_STDFIT) = sqrt(WSSR/ndf)    : 0.00112334
+variance of residuals (reduced chisquare) = WSSR/ndf   : 1.26189e-06
+
+Final set of parameters            Asymptotic Standard Error
+=======================            ==========================
+
+a               = 3.82428          +/- 0.0006841    (0.01789%)
+b               = 98.9111          +/- 0.01521      (0.01538%)
+c               = 0.0429598        +/- 0.009395     (21.87%)
+
+
+correlation matrix of the fit parameters:
+
+               a      b      c      
+a               1.000 
+b              -0.427  1.000 
+c               0.355 -0.832  1.000 
+
+
+*******************************************************************************
+Wed May  4 00:19:35 2011
+
+
+FIT:    data read from 'profils.res' index idx using :($2)
+        format = x:z
+	y range restricted to [2.00000 : 98.0000]
+        #datapoints = 97
+        residuals are weighted equally (unit weight)
+
+function used for fitting: g(x)
+fitted parameters initialized with current variable values
+
+
+
+ Iteration 0
+ WSSR        : 0.0914344         delta(WSSR)/WSSR   : 0
+ delta(WSSR) : 0                 limit for stopping : 1e-05
+ lambda	  : 0.107493
+
+initial set of free parameter values
+
+a               = 3.82428
+b               = 98.9111
+c               = 0.0429598
+
+After 4 iterations the fit converged.
+final sum of squares of residuals : 6.89752e-05
+rel. change during last iteration : -1.14911e-06
+
+degrees of freedom    (FIT_NDF)                        : 94
+rms of residuals      (FIT_STDFIT) = sqrt(WSSR/ndf)    : 0.000856609
+variance of residuals (reduced chisquare) = WSSR/ndf   : 7.33779e-07
+
+Final set of parameters            Asymptotic Standard Error
+=======================            ==========================
+
+a               = 3.96147          +/- 0.0005216    (0.01317%)
+b               = 100.052          +/- 0.01166      (0.01165%)
+c               = -0.53063         +/- 0.00716      (1.349%)
+
+
+correlation matrix of the fit parameters:
+
+               a      b      c      
+a               1.000 
+b              -0.437  1.000 
+c               0.365 -0.836  1.000 
+
+
+*******************************************************************************
+Wed May  4 00:19:37 2011
+
+
+FIT:    data read from 'profils.res' index idx using :($2)
+        format = x:z
+	y range restricted to [2.00000 : 98.0000]
+BREAK:          No data to fit 
+
+
+
+*******************************************************************************
+Wed May  4 00:23:36 2011
+
+
+FIT:    data read from 'profils.res' index idx using :($2)
+        format = x:z
+	y range restricted to [2.00000 : 98.0000]
+        #datapoints = 97
+        residuals are weighted equally (unit weight)
+
+function used for fitting: g(x)
+fitted parameters initialized with current variable values
+
+
+
+ Iteration 0
+ WSSR        : 1.71752e+09       delta(WSSR)/WSSR   : 0
+ delta(WSSR) : 0                 limit for stopping : 1e-05
+ lambda	  : 5453.84
+
+initial set of free parameter values
+
+a               = 1
+b               = 1
+c               = 1
+
+After 12 iterations the fit converged.
+final sum of squares of residuals : 0.000118618
+rel. change during last iteration : -1.00937e-06
+
+degrees of freedom    (FIT_NDF)                        : 94
+rms of residuals      (FIT_STDFIT) = sqrt(WSSR/ndf)    : 0.00112334
+variance of residuals (reduced chisquare) = WSSR/ndf   : 1.26189e-06
+
+Final set of parameters            Asymptotic Standard Error
+=======================            ==========================
+
+a               = 3.82428          +/- 0.0006841    (0.01789%)
+b               = 98.9111          +/- 0.01521      (0.01538%)
+c               = 0.0429598        +/- 0.009395     (21.87%)
+
+
+correlation matrix of the fit parameters:
+
+               a      b      c      
+a               1.000 
+b              -0.427  1.000 
+c               0.355 -0.832  1.000 
+
+
+*******************************************************************************
+Wed May  4 00:23:38 2011
+
+
+FIT:    data read from 'profils.res' index idx using :($2)
+        format = x:z
+	y range restricted to [2.00000 : 98.0000]
+        #datapoints = 97
+        residuals are weighted equally (unit weight)
+
+function used for fitting: g(x)
+fitted parameters initialized with current variable values
+
+
+
+ Iteration 0
+ WSSR        : 0.0914344         delta(WSSR)/WSSR   : 0
+ delta(WSSR) : 0                 limit for stopping : 1e-05
+ lambda	  : 0.107493
+
+initial set of free parameter values
+
+a               = 3.82428
+b               = 98.9111
+c               = 0.0429598
+
+After 4 iterations the fit converged.
+final sum of squares of residuals : 6.89752e-05
+rel. change during last iteration : -1.14911e-06
+
+degrees of freedom    (FIT_NDF)                        : 94
+rms of residuals      (FIT_STDFIT) = sqrt(WSSR/ndf)    : 0.000856609
+variance of residuals (reduced chisquare) = WSSR/ndf   : 7.33779e-07
+
+Final set of parameters            Asymptotic Standard Error
+=======================            ==========================
+
+a               = 3.96147          +/- 0.0005216    (0.01317%)
+b               = 100.052          +/- 0.01166      (0.01165%)
+c               = -0.53063         +/- 0.00716      (1.349%)
+
+
+correlation matrix of the fit parameters:
+
+               a      b      c      
+a               1.000 
+b              -0.437  1.000 
+c               0.365 -0.836  1.000 
+
+
+*******************************************************************************
+Wed May  4 00:23:40 2011
+
+
+FIT:    data read from 'profils.res' index idx using :($2)
+        format = x:z
+	y range restricted to [2.00000 : 98.0000]
+        #datapoints = 97
+        residuals are weighted equally (unit weight)
+
+function used for fitting: g(x)
+fitted parameters initialized with current variable values
+
+
+
+ Iteration 0
+ WSSR        : 0.191742          delta(WSSR)/WSSR   : 0
+ delta(WSSR) : 0                 limit for stopping : 1e-05
+ lambda	  : 0.108119
+
+initial set of free parameter values
+
+a               = 3.96147
+b               = 100.052
+c               = -0.53063
+
+After 4 iterations the fit converged.
+final sum of squares of residuals : 0.000203054
+rel. change during last iteration : -1.75447e-06
+
+degrees of freedom    (FIT_NDF)                        : 94
+rms of residuals      (FIT_STDFIT) = sqrt(WSSR/ndf)    : 0.00146975
+variance of residuals (reduced chisquare) = WSSR/ndf   : 2.16015e-06
+
+Final set of parameters            Asymptotic Standard Error
+=======================            ==========================
+
+a               = 4.14911          +/- 0.000895     (0.02157%)
+b               = 101.98           +/- 0.02041      (0.02002%)
+c               = -1.49898         +/- 0.01243      (0.8292%)
+
+
+correlation matrix of the fit parameters:
+
+               a      b      c      
+a               1.000 
+b              -0.454  1.000 
+c               0.382 -0.843  1.000 
+
+
+*******************************************************************************
+Wed May  4 00:23:42 2011
+
+
+FIT:    data read from 'profils.res' index idx using :($2)
+        format = x:z
+	y range restricted to [2.00000 : 98.0000]
+        #datapoints = 97
+        residuals are weighted equally (unit weight)
+
+function used for fitting: g(x)
+fitted parameters initialized with current variable values
+
+
+
+ Iteration 0
+ WSSR        : 0.650021          delta(WSSR)/WSSR   : 0
+ delta(WSSR) : 0                 limit for stopping : 1e-05
+ lambda	  : 0.109137
+
+initial set of free parameter values
+
+a               = 4.14911
+b               = 101.98
+c               = -1.49898
+
+After 4 iterations the fit converged.
+final sum of squares of residuals : 0.000978165
+rel. change during last iteration : -2.73242e-06
+
+degrees of freedom    (FIT_NDF)                        : 94
+rms of residuals      (FIT_STDFIT) = sqrt(WSSR/ndf)    : 0.00322584
+variance of residuals (reduced chisquare) = WSSR/ndf   : 1.0406e-05
+
+Final set of parameters            Asymptotic Standard Error
+=======================            ==========================
+
+a               = 4.49134          +/- 0.001964     (0.04373%)
+b               = 105.459          +/- 0.04652      (0.04411%)
+c               = -3.2461          +/- 0.02792      (0.86%)
+
+
+correlation matrix of the fit parameters:
+
+               a      b      c      
+a               1.000 
+b              -0.481  1.000 
+c               0.410 -0.855  1.000 
+
+
+*******************************************************************************
+Wed May  4 00:23:44 2011
+
+
+FIT:    data read from 'profils.res' index idx using :($2)
+        format = x:z
+	y range restricted to [2.00000 : 98.0000]
+        #datapoints = 97
+        residuals are weighted equally (unit weight)
+
+function used for fitting: g(x)
+fitted parameters initialized with current variable values
+
+
+
+ Iteration 0
+ WSSR        : 2.64618           delta(WSSR)/WSSR   : 0
+ delta(WSSR) : 0                 limit for stopping : 1e-05
+ lambda	  : 0.110915
+
+initial set of free parameter values
+
+a               = 4.49134
+b               = 105.459
+c               = -3.2461
+
+After 5 iterations the fit converged.
+final sum of squares of residuals : 0.00404188
+rel. change during last iteration : -1.19856e-10
+
+degrees of freedom    (FIT_NDF)                        : 94
+rms of residuals      (FIT_STDFIT) = sqrt(WSSR/ndf)    : 0.00655734
+variance of residuals (reduced chisquare) = WSSR/ndf   : 4.29987e-05
+
+Final set of parameters            Asymptotic Standard Error
+=======================            ==========================
+
+a               = 5.19305          +/- 0.003992     (0.07687%)
+b               = 111.537          +/- 0.09932      (0.08905%)
+c               = -6.29408         +/- 0.05829      (0.9261%)
+
+
+correlation matrix of the fit parameters:
+
+               a      b      c      
+a               1.000 
+b              -0.520  1.000 
+c               0.451 -0.873  1.000 
+
+
+*******************************************************************************
+Wed May  4 00:23:46 2011
+
+
+FIT:    data read from 'profils.res' index idx using :($2)
+        format = x:z
+	y range restricted to [2.00000 : 98.0000]
+        #datapoints = 97
+        residuals are weighted equally (unit weight)
+
+function used for fitting: g(x)
+fitted parameters initialized with current variable values
+
+
+
+ Iteration 0
+ WSSR        : 11.8058           delta(WSSR)/WSSR   : 0
+ delta(WSSR) : 0                 limit for stopping : 1e-05
+ lambda	  : 0.113853
+
+initial set of free parameter values
+
+a               = 5.19305
+b               = 111.537
+c               = -6.29408
+
+After 5 iterations the fit converged.
+final sum of squares of residuals : 0.0101399
+rel. change during last iteration : -1.63801e-09
+
+degrees of freedom    (FIT_NDF)                        : 94
+rms of residuals      (FIT_STDFIT) = sqrt(WSSR/ndf)    : 0.0103861
+variance of residuals (reduced chisquare) = WSSR/ndf   : 0.000107872
+
+Final set of parameters            Asymptotic Standard Error
+=======================            ==========================
+
+a               = 6.69957          +/- 0.006321     (0.09435%)
+b               = 121.446          +/- 0.1632       (0.1344%)
+c               = -11.2525         +/- 0.09308      (0.8272%)
+
+
+correlation matrix of the fit parameters:
+
+               a      b      c      
+a               1.000 
+b              -0.567  1.000 
+c               0.504 -0.895  1.000 
+
+
+*******************************************************************************
+Wed May  4 00:23:48 2011
+
+
+FIT:    data read from 'profils.res' index idx using :($2)
+        format = x:z
+	y range restricted to [2.00000 : 98.0000]
+        #datapoints = 97
+        residuals are weighted equally (unit weight)
+
+function used for fitting: g(x)
+fitted parameters initialized with current variable values
+
+
+
+ Iteration 0
+ WSSR        : 56.0813           delta(WSSR)/WSSR   : 0
+ delta(WSSR) : 0                 limit for stopping : 1e-05
+ lambda	  : 0.118156
+
+initial set of free parameter values
+
+a               = 6.69957
+b               = 121.446
+c               = -11.2525
+
+After 5 iterations the fit converged.
+final sum of squares of residuals : 0.0101985
+rel. change during last iteration : -3.06281e-08
+
+degrees of freedom    (FIT_NDF)                        : 94
+rms of residuals      (FIT_STDFIT) = sqrt(WSSR/ndf)    : 0.0104161
+variance of residuals (reduced chisquare) = WSSR/ndf   : 0.000108495
+
+Final set of parameters            Asymptotic Standard Error
+=======================            ==========================
+
+a               = 9.97986          +/- 0.006336     (0.06349%)
+b               = 136.832          +/- 0.1641       (0.12%)
+c               = -18.9385         +/- 0.09068      (0.4788%)
+
+
+correlation matrix of the fit parameters:
+
+               a      b      c      
+a               1.000 
+b              -0.614  1.000 
+c               0.562 -0.921  1.000 
+
+
+*******************************************************************************
+Wed May  4 00:23:50 2011
+
+
+FIT:    data read from 'profils.res' index idx using :($2)
+        format = x:z
+	y range restricted to [2.00000 : 98.0000]
+        #datapoints = 97
+        residuals are weighted equally (unit weight)
+
+function used for fitting: g(x)
+fitted parameters initialized with current variable values
+
+
+
+ Iteration 0
+ WSSR        : 284.514           delta(WSSR)/WSSR   : 0
+ delta(WSSR) : 0                 limit for stopping : 1e-05
+ lambda	  : 0.123701
+
+initial set of free parameter values
+
+a               = 9.97986
+b               = 136.832
+c               = -18.9385
+
+After 5 iterations the fit converged.
+final sum of squares of residuals : 0.00344484
+rel. change during last iteration : -2.50795e-06
+
+degrees of freedom    (FIT_NDF)                        : 94
+rms of residuals      (FIT_STDFIT) = sqrt(WSSR/ndf)    : 0.00605369
+variance of residuals (reduced chisquare) = WSSR/ndf   : 3.66472e-05
+
+Final set of parameters            Asymptotic Standard Error
+=======================            ==========================
+
+a               = 17.1823          +/- 0.003678     (0.02141%)
+b               = 162.883          +/- 0.09813      (0.06025%)
+c               = -31.9519         +/- 0.0525       (0.1643%)
+
+
+correlation matrix of the fit parameters:
+
+               a      b      c      
+a               1.000 
+b              -0.658  1.000 
+c               0.620 -0.946  1.000 
+
+
+*******************************************************************************
+Wed May  4 00:23:52 2011
+
+
+FIT:    data read from 'profils.res' index idx using :($2)
+        format = x:z
+	y range restricted to [2.00000 : 98.0000]
+        #datapoints = 97
+        residuals are weighted equally (unit weight)
+
+function used for fitting: g(x)
+fitted parameters initialized with current variable values
+
+
+
+ Iteration 0
+ WSSR        : 22155.7           delta(WSSR)/WSSR   : 0
+ delta(WSSR) : 0                 limit for stopping : 1e-05
+ lambda	  : 0.130408
+
+initial set of free parameter values
+
+a               = 17.1823
+b               = 162.883
+c               = -31.9519
+
+After 7 iterations the fit converged.
+final sum of squares of residuals : 0.000380156
+rel. change during last iteration : -2.57012e-09
+
+degrees of freedom    (FIT_NDF)                        : 94
+rms of residuals      (FIT_STDFIT) = sqrt(WSSR/ndf)    : 0.00201102
+variance of residuals (reduced chisquare) = WSSR/ndf   : 4.04421e-06
+
+Final set of parameters            Asymptotic Standard Error
+=======================            ==========================
+
+a               = 78.1908          +/- 0.001209     (0.001546%)
+b               = 307.777          +/- 0.05265      (0.01711%)
+c               = -104.382         +/- 0.02681      (0.02569%)
+
+
+correlation matrix of the fit parameters:
+
+               a      b      c      
+a               1.000 
+b              -0.716  1.000 
+c               0.704 -0.986  1.000 

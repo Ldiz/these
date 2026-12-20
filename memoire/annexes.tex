@@ -1,0 +1,1094 @@
+\appendix
+\appendixpage
+%\addappheadtotoc
+
+\chapter{Polyn{\^o}mes d'Hermites et quadrature de Gauss-Hermite}
+\label{chapter:polynomes-et-quadrature}
+
+Commun{\'e}ment, les polyn{\^o}mes d'Hermite et la quadrature de Gauss-Hermite sont
+d{\'e}finis pour la fonction de pond{\'e}ration $w=e^{-x^2}$ {\`a} laquelle sont associ{\'e}s
+les polyn{\^o}mes d'Hermite dans leur forme dite physique. Or, en physique
+statistique, nous sommes amen{\'e} {\`a} consid{\'e}rer des fonctions de distributions
+gaussiennes (de Maxwell-Boltzmann) dont la largeur {\`a} mi-hauteur (la temp{\'e}rature)
+n'est pas fix{\'e}e {\`a} l'unit{\'e}. Nous consid{\'e}rerons donc, ici, les polyn{\^o}mes d'Hermite
+$\Hn^{[\sigma^2]}$ dans leur forme dite g{\'e}n{\'e}ralis{\'e}e. Ces polyn{\^o}mes sont
+orthogonaux par rapport {\`a} la distribution de Maxwell-Boltzmann centr{\'e}e
+$w^{[\sigma^2]}(\xi)=\frac{1}{\sqrt{2 \pi\sigma^2}} \, e^{-\xi^2/2\sigma^2}$,
+pour laquelle $\sigma = \sqrt{\frac{k_B T}{m}}$ est la vitesse du son dans le
+milieu.
+  
+\section{Polyn{\^o}mes d'Hermite}
+\label{sec:polynomes_hermite}
+
+\subsection{D{\'e}finition}
+
+Les polyn{\^o}mes d'Hermite sous leur forme dite g{\'e}n{\'e}ralis{\'e}e peuvent {\^e}tre d{\'e}finis de
+la fa{\c c}on suivante :
+
+\begin{equation}
+  \ch_n^{[\sigma^2]}(x) = \frac{(- 1)^n}{w^{[\sigma^2]}(x)}
+  \frac{d^n}{d x^n} w^{[\sigma^2]}(x)
+\end{equation}
+
+O{\`u} $w^{[\sigma^2]}(x)$ est la fonction de pond{\'e}ration\footnote{On dit aussi une
+  mesure.} pour ces polyn{\^o}mes, telle que :
+
+\begin{equation}
+  w^{[\sigma^2]}(x) =\frac{1}{\sqrt{2 \pi\sigma^2}} \, exp{\left(
+      - \frac{x^2}{2\sigma^2} \right)}
+\end{equation}
+
+\begin{rem}
+  Il existe deux formes usuelles des polyn{\^o}mes d'Hermite, une forme
+  dite \emph{Probabiliste}, pour $\sigma^2 = 1$ et une forme dite
+  \emph{Physique}, pour $\sigma^2 = 1/2$.
+\end{rem}
+
+\subsection{Propri{\'e}t{\'e}s}
+
+\subsubsection{Orthogonalit{\'e}}
+
+Par construction, les polyn{\^o}mes d'Hermite sont orthogonaux entre eux, par
+rapport {\`a} la mesure $w^{[\sigma^2]}(x)$, en ce sens que : 
+
+\begin{equation}
+  \label{orth_relat-1D}
+  \left\langle \mathcal{H}_n^{[\sigma^2]} (x) \middle|
+    \mathcal{H}_m^{[\sigma^2]} (x) \right\rangle = \int_{- \infty}^{\infty}
+  \mathcal{H}_n^{[\sigma^2]}(x)\, \mathcal{H}_m^{[\sigma^2]}(x)\, w^{[\sigma^2]}(x)\, dx =
+  \frac{n!}{\sigma^{2 n}}\, \delta_{nm},
+\end{equation}
+
+o{\`u} $\delta_{nm}$ est le symbole de Kronecker et o{\`u} l'op{\'e}rateur $\langle |
+\rangle$ repr{\'e}sente le produit scalaire (ou Hermitien) par rapport {\`a}
+$w^{[\sigma^2]}(x)$.
+
+\subsubsection{Fonction g{\'e}n{\'e}ratrice}
+
+On appelle fonction g{\'e}n{\'e}ratrice des polyn{\^o}mes $\mathcal{H}_n^{[\sigma^2]}$ :
+
+\begin{equation}
+  \exp \left( \frac{x t}{\sigma^2} - \frac{t^2}{2 \sigma^2}
+  \right) = \sum_{n = 0}^{\infty} \mathcal{H}^{[\sigma^2]}_n (x) \frac{t^n}{n!}.
+\end{equation}
+
+Le second membre de cette expression est connu sous le nom de d{\'e}veloppement de
+Gram-Charlier. Cette s{\'e}rie est convergente si et seulement si $|t| < 1$.
+
+\subsubsection{Formules de r{\'e}currence}
+
+Les polyn{\^o}mes d'Hermite peuvent {\^e}tre construits r{\'e}cursivement
+gr{\^a}ce {\`a} la formule suivante :
+\begin{equation}
+  \mathcal{H}_{n + 1}^{[\sigma^2]} (x) = \frac{1}{\sigma^{2}} x\mathcal{H}_n^{[\sigma^2]} (x) - 
+ \frac{1}{\sigma^{2}} n\mathcal{H}_{n - 1}^{[\sigma^2]} (x)
+\end{equation}
+
+Avec $\mathcal{H}_{-1}^{[\sigma^2]} = 0$ et $\mathcal{H}_{0}^{[\sigma^2]} = 1$.
+
+
+\subsection{Liste des premiers polyn{\^o}mes d'Hermite g{\'e}n{\'e}ralis{\'e}s}
+
+En voici une liste pour $n=0, \ldots, 5$ :
+\begin{align*}
+\ch_0^{[\sigma^2]}(x) & = 1\\
+\ch_1^{[\sigma^2]}(x) & = {{x}\over{\sigma^2}}\\
+\ch_2^{[\sigma^2]}(x) & = {{x^2}\over{\sigma^4}}-{{1}\over{\sigma^2}} \\
+\ch_3^{[\sigma^2]}(x) & = {{x^3}\over{\sigma^6}}-{{3\,x}\over{\sigma^4}} \\
+\ch_4^{[\sigma^2]}(x) & =
+{{x^4}\over{\sigma^8}}-{{6\,x^2}\over{\sigma^6}}+{{3}\over{\sigma^4}} \\
+\ch_5^{[\sigma^2]}(x) & =
+{{x^5}\over{\sigma^{10}}}-{{10\,x^3}\over{\sigma^8}}+{{15\,x}\over{\sigma^6}}
+\end{align*}
+
+\subsection{Racines des polyn{\^o}mes d'Hermite g{\'e}n{\'e}ralis{\'e}s}
+
+Le tableau~\ref{tab:racines} donne les racines des cinq premiers polyn{\^o}mes
+d'Hermite g{\'e}n{\'e}ralis{\'e}s $\ch^{[\sigma^2]}_n$.
+
+\begin{table}[!h]
+  \centering
+  \begin{tabular}{|Sc|Sc|}
+    \hline 
+    $n$ & Racines de $\ch^{[\sigma^2]}_n$  \\
+    \hline \hline
+    $0$ & $\varnothing$ \\
+    \hline
+    $1$ & $0$ \\
+    \hline
+    $2$ & $-\sigma \,,\, \sigma$ \\
+    \hline
+    $3$ & $ -\sigma \sqrt{3}\,,\, 0\,,\, \sigma \sqrt{3}$ \\
+    \hline
+    $4$ & $- \sigma \sqrt{\sqrt{6} + 3}\,,\,
+    -\sigma \sqrt{3 - \sqrt{6}}\,,\,\sigma \sqrt{3 - \sqrt{6}} \,,\, \sigma \sqrt{\sqrt{6} + 3}$ \\
+    \hline
+    $5$ & $-\sigma \sqrt{\sqrt{10}
+      + 5}\,,\, - \sigma \sqrt{5 - \sqrt{10}}\,,\, 0 \,,\, \sigma\sqrt{5
+      - \sqrt{10}} \,,\, \sigma \sqrt{\sqrt{10} + 5}$ \\
+    \hline
+  \end{tabular}
+  \caption{Racines des 5 premiers polyn{\^o}mes $\ch^{[\sigma^2]}$.}
+  \label{tab:racines} 
+\end{table}
+
+\begin{rem} Si $x^{[\sigma^2]}_i$ et $x^{[1]}_i$ sont respectivement les
+  $i$-i{\`e}mes racines des polyn{\^o}mes d'Hermite g{\'e}n{\'e}ralis{\'e}s
+  $\mathcal{H}_n^{[\sigma^2]}$ et probabilistes $\mathcal{H}_n^{[1]}$, alors la
+  relation entre ces racines est simplement:
+  \begin{equation}
+  x^{[\sigma^2]}_i = \sigma x^{[1]}_i
+\end{equation}
+
+On a donc une affinit{\'e} de $\sigma$ entre les racines des $\Hn^{[\sigma^2]}$ et des
+$\mathcal{H}_n^{[1]}$.
+\end{rem}
+
+\section{Tenseurs de Grad-Hermite g{\'e}n{\'e}ralis{\'e}s}
+\label{sec:tenseurs-grad-hermite}
+
+\subsection{D{\'e}finition}
+
+En dimension $D > 1$, la variable $\vx$ est un vecteur, les polyn{\^o}mes d'Hermite
+prennent alors une forme tensorielle, que l'on appellera tenseur de
+Grad-Hermite~\cite{GradHermite1949}. Ils s'obtiennent de la m{\^e}me mani{\`e}re qu'en
+une dimension :
+
+\begin{equation}
+  \bm\ch_{n\alpha_{1}\ldots \alpha_{n} }^{[\sigma^2]}(\vx) =
+  \frac{(- 1)^n}{w^{[\sigma^2]}(\vx)} \frac{d}{d x_{\alpha_{1}}} \ldots
+  \frac{d}{d x_{\alpha_{n}}} w^{[\sigma^2]}(\vx)
+\end{equation}
+
+Avec maintenant :
+\begin{equation}
+  w^{[\sigma^2]}(\vx) =\frac{1}{(2 \pi\sigma^2)^{D/2}} \,
+  exp{\left( - \frac{\vx^2}{2\sigma^2} \right)}
+\end{equation}
+
+\subsection{Propri{\'e}t{\'e}s}
+
+\subsubsection{Orthogonalit{\'e}}
+
+La relation d'orthogonalit{\'e} est alors la suivante :
+\begin{eqnarray}
+  \label{orth_relat-multi}\nonumber
+  \left\langle \mathcal{H}_{n\alpha_{1}\ldots \alpha_{n}}^{[\sigma^2]} (\vx) \middle|
+    \mathcal{H}_{m\beta_{1}\ldots\beta_{m}}^{[\sigma^2]}(\vx) \right\rangle &=&
+  \int_{- \infty}^{\infty}
+  \mathcal{H}_{n\alpha_{1}\ldots \alpha_{n} }^{[\sigma^2]}(\vx)\,
+  \mathcal{H}_{m\beta_{1}\ldots\beta_{m}}^{[\sigma^2]}(\vx)\,
+  w^{[\sigma^2]}(\vx)\, dx \\
+  &=& \frac{1}{\sigma^{2 n}}\, \delta_{nm} \bm \delta_{n\V \alpha \V\beta},
+\end{eqnarray}
+
+o{\`u} $\bm \delta_{n\V\alpha \V\beta} = 1$ si $\V \alpha = (\alpha_{1},\ldots,
+\alpha_{n})$ est une permutation de $\V\beta = (\beta_{1},\ldots,\beta_{m=n})$
+et z{\'e}ro sinon. Le nombre de permutations pour lesquelles $\bm \delta_{n\V\alpha
+  \V\beta} = 1$ est $n!$.
+
+\subsubsection{Fonction g{\'e}n{\'e}ratrice}
+
+On appelle fonction g{\'e}n{\'e}ratrice des Tenseurs de Grad-Hermite
+$\bm\ch_n^{[\sigma^2]}$ :
+
+\begin{equation}
+  \exp \left( \frac{\vx \V t}{\sigma^2} - \frac{\V t^2}{2
+      \sigma^2} \right) = \sum_{n = 0}^{\infty} \frac{1}{n!}\bigotimes^{n} \V t
+  : \bm\ch_{n}^{[\sigma^2]} (\vx),
+\end{equation}
+
+o{\`u} $\displaystyle \bigotimes^{n} \V t = \underbrace{\V t \otimes \V t \otimes
+  \ldots \V t \otimes \V t}_{n \text{ fois}}$ et o{\`u} ``$:$'' est le produit
+tensoriel totalement contract{\'e}.
+
+Le second membre de cette expression est connu sous le nom de d{\'e}veloppement de
+Gram-Charlier. Cette s{\'e}rie est convergente si et seulement si $|\V t| < 1$.
+
+\subsubsection{Formules de r{\'e}currence}
+
+Les polyn{\^o}mes d'Hermite peuvent {\^e}tres construit r{\'e}cursivement
+gr{\^a}ce {\`a} la formule suivante :
+\begin{equation}
+  \bm\ch_{n+1\,\alpha_{0} \ldots \alpha_{n}}^{[\sigma^2]} (\vx) =
+  \frac{1}{\sigma^{2}} x_{\alpha_{0}}\bm\ch_{n\,\alpha_{1} \ldots
+    \alpha_{n}}^{[\sigma^2]} (\vx) - \frac{1}{\sigma^{2}}
+  \sum_{i=1}^{n}\delta_{\alpha_{0}\alpha_{i}}\bm\ch_{n-1\,\alpha_{0} \ldots
+    \alpha_{i-1}\alpha_{i+1} \ldots \alpha_{n}}^{[\sigma^2]} (\vx)
+\end{equation}
+
+Avec $\bm\ch_{-1}^{[\sigma^2]} = 0$ et $\bm\ch_{0}^{[\sigma^2]} = 1$.
+
+
+\subsection{Liste des premiers tenseurs d'Hermite g{\'e}n{\'e}ralis{\'e}s}
+
+En voici une liste pour $n=0 \ldots 4$ :
+\begin{eqnarray*}
+  \bm\ch_0^{[\sigma^2]}(\vx) & =& 1\\
+  \bm\ch_{1\alpha} ^{[\sigma^2]}(\vx) & =& {{x_\alpha}\over{\sigma^2}}\\
+  \bm\ch_{2\alpha\beta}^{[\sigma^2]}(x) & = &{{x_\alpha\,x_\beta}\over{\sigma^4}}-{{\delta_{\alpha\,\beta}}\over{\sigma^2}} \\
+  \bm\ch_{3\alpha\beta\gamma}^{[\sigma^2]}(\vx) & =&
+  {{x_\alpha\,x_\beta\,x_\gamma}\over{\sigma^6}}-{{x_\alpha\,
+      \delta_{\beta\gamma} + x_\beta\delta_{\alpha\gamma}+ x_\gamma\,
+      \delta_{\alpha\beta}}\over{\sigma^4}}\\
+  \bm\ch_{4\alpha\beta\gamma\varepsilon}^{[\sigma^2]}(\vx) & =&
+  {{x_\alpha\,x_\beta\,x_\gamma\,x_\epsilon}\over{\sigma^8}}\\
+  & & -{{x_\alpha \, x_\beta \,\delta_{\gamma\epsilon} + x_\alpha \,
+      x_\gamma \delta_{\beta\epsilon} + x_\alpha \, x_\epsilon \,
+      \delta_{\beta\gamma} + x_\beta \, x_\gamma \,
+      \delta_{\alpha\epsilon} + x_\beta \, x_\epsilon \,
+      \delta_{\alpha\gamma} + x_\gamma \, x_\epsilon \,
+      \delta_{\alpha\beta} }\over{\sigma^6}} \\
+  & & +{{ \delta_{\alpha\beta } \, \delta_{\gamma \epsilon} +
+      \delta_{\alpha\gamma} \, \delta_{\beta\epsilon } +\delta_{\alpha
+        \epsilon} \, \delta_{\beta\gamma}}\over{\sigma^4}}
+\end{eqnarray*}
+
+
+\section{Quadrature de Gauss-Hermite}
+\label{sec:quadrature-hermite}
+
+La quadrature de Gauss-Hermite est utilis{\'e}e, pour l'int{\'e}gration num{\'e}rique, soit
+de fonctions gaussiennes, soit pour int{\'e}grer des fonctions $f$ sur $\mathbb{R}$
+(pour pouvoir faire cela, il faut\footnote{Les polyn{\^o}mes $\mathcal{H}_{n}^{[\sigma^2]}$
+  forment une base de l'espace de Hilbert pour les fonctions $f$ telles que
+  $|f|^2 w^{[\sigma^2]}$ soit de carr{\'e} sommable, \ie telles que
+  \begin{equation}
+    f  \left(w^{[\sigma^2]}\right)^{-\frac{1}{2}}  \in \mathcal{L}^2
+    (\mathbb{R}) \Longleftrightarrow \int_{- \infty}^{\infty} \left| f (x)
+    \right|^2 e^{- \frac{x^2}{2\sigma^{2}}} d x < \infty.
+  \end{equation}
+  Dans cet espace, le produit scalaire (Hermitique) de deux fonctions $f$ et $g$
+  est d{\'e}fini par :
+  \begin{equation}
+    < f|g > = \int_{-\infty}^{\infty} f (x) \overline{g (x)} w
+    (x) d x.
+  \end{equation}
+} que $f \left( w^{[\sigma^2]} \right)^{- 1 / 2} \in \mathcal{L}^2
+(\mathbb{R})$, \ie que $f$ d{\'e}croisse plus rapidement que
+$e^{-x^{2}/4\sigma^{2}}$ lorsque $x \rightarrow \infty$).
+
+\subsection{D{\'e}finition}
+
+
+Soit $f$ une fonction de la variable $x$ de d{\'e}croissance plus rapide que
+$e^{-x^{2}/4\sigma^{2}}$ lorsque $x \rightarrow \infty$. La quadrature de
+Gauss-Hermite permet d'approximer l'int{\'e}grale de cette fonction sur $\mathbb{R}$
+de la fa{\c c}on suivante :
+
+\begin{equation}
+  \int_{\mathbb{R}} f (x) d x = \int_{\mathbb{R}} w^{[\sigma^2]} (x) \left(
+    \frac{f(x)}{w^{[\sigma^2]} (x)} \right) d x = \sum^N_{i = 1} \omega_i \left( \frac{f
+      (x_i)}{w^{[\sigma^2]} (x_i)} \right) + \co \left( x^{2 N} \right),
+\end{equation}
+
+avec $\displaystyle w^{[\sigma^2]} (x) = \frac{1}{\sqrt{2 \pi\sigma^2}} \, e^{-
+  x^2/2\sigma^2}$.
+
+Dans cette expression, les $\{x_{i}\}_{i=1,\ldots,N}$ sont les racines du polyn{\^o}me
+d'Hermite $\mathcal{H}_N^{[\sigma^2]}$ de degr{\'e} $N$ et les
+$\{\omega_{i}\}_{i=1,\ldots,N}$ les poids associ{\'e}s.
+
+Une propri{\'e}t{\'e} importante est que si la fonction $f/w^{[\sigma^2]}$ est un
+polyn{\^o}me de degr{\'e} $2 N$, alors cette quadrature est exacte avec seulement $N$
+points d'int{\'e}gration.
+
+\subsection{Poids associ{\'e}s {\`a} la Quadrature de Gauss-Hermite}
+
+Pour une quadrature d'Hermite {\`a} $N$ points le poids $\omega_i^{[\sigma^2]}$
+associ{\'e} {\`a} la $i$-i{\`e}me racine du polyn{\^o}me g{\'e}n{\'e}ralis{\'e} $\ch_N^{[\sigma^2]}(x)$, est
+donn{\'e} par :
+
+\begin{equation} \omega_i^{[\sigma^2]} = N! \; \left[ N \ch_{N-1}^{[\sigma^2]}
+    \left( x^{[\sigma^2]}_i \right) \right]^{-2} \; , \; i=1,\ldots,n
+\end{equation}
+
+O{\`u} $x^{[\sigma^2]}_i$ est la $i$-i{\`e}me racine du polyn{\^o}me d'Hermite g{\'e}n{\'e}ralis{\'e}
+$\ch_N^{[\sigma^2]}(x)$. Ces poids sont ind{\'e}pendants de $\sigma$.
+
+Les poids des quadratures jusqu'{\`a} l'ordre 5 sont donn{\'e}s dans le
+tableau~\ref{Poids}.
+
+\begin{table}[!h]
+  \centering
+  \begin{tabular}{|Sc|Sc|}
+    \hline 
+    $N$ & Poids $\omega_i$ \\
+    \hline \hline
+    $0$ & $\varnothing$ \\
+    \hline
+    $1$ & $ 1$ \\
+    \hline
+    $2$ & $1/2 \,,\,1/2$\\
+    \hline
+    $3$ &  $1/6 \,,\,2/3 \,,\, 1/6$\\
+    \hline
+    $4$ &
+    $ {{1}\over{4 \,\left(\sqrt{6}+3\right)}} \,,\,
+    {{1}\over{4 \,\left(3-\sqrt{6}\right)}} \,,\,
+    {{1}\over{4 \,\left(3-\sqrt{6}\right)}} \,,\,
+    {{1}\over{4 \,\left(\sqrt{6}+3\right)}} $\\
+    \hline 
+    $5$ &
+    $ {{3}\over{10 \,\left(\sqrt{10}+2\right)^{2}}} \,,\,
+    {{3}\over{10 \,\left(\sqrt{10}-2\right)^{2}}} \,,\,
+    8/15 \,,\,
+    {{3}\over{10 \,\left(\sqrt{10}-2\right)^{2}}} \,,\,
+    {{3}\over{10 \,\left(\sqrt{10}+2\right)^{2}}} $\\
+    \hline
+  \end{tabular}
+  \caption{Poids des quadratures de Gauss-Hermite de degr{\'e}s $N=0\ldots
+    5$. Les poids sont donn{\'e}s dans le m{\^e}me ordre que les racines du tableau~\ref{tab:racines}.}
+  \label{Poids} 
+\end{table}
+
+\subsection{Quadrature de Gauss-Hermite en dimension D > 1}
+
+En dimension D > 1, la quadrature de Gauss-Hermite n'est pas unique, en ce sens
+que pour construire une quadrature d'un ordre donn{\'e}, plusieurs ensembles de
+couples $\{\vx_{i}, \omega_{i}\}_{i=1,\ldots,N}$ sont admissibles (\cf Nie
+\andal~\cite{Nie2008}). N{\'e}anmoins, la voie la plus naturelle est de construire
+les quadratures en dimensions sup{\'e}rieures {\`a} partir de la quadrature en 1
+dimension. Consid{\'e}rons un polyn{\^o}me $p$ de degr{\'e} N tel que $p(\vx) =
+\prod_{\alpha = 1}^{D} x_{\alpha}^{n_{\alpha}}$, avec $\sum_{\alpha = 1}^{D}
+n_{\alpha} = N$. Nous avons alors :
+
+\begin{align}
+  \int \omega (\vx) p(\vx) d\vx &= \int \omega (\vx) \prod_{\alpha =
+    1}^{D} x_{\alpha}^{n_{\alpha}} d\vx \\
+  &= \prod_{\alpha = 1}^{D} \int \omega
+  (\vx)x_{\alpha}^{n_{\alpha}} d\vx
+\end{align}
+
+Calculons alors $\int \omega (\vx)x_{\alpha}^{n_{\alpha}} d\vx$ par une
+quadrature {\`a} $q_{\alpha}$ points tel que $n_{\alpha} \le q_{\alpha}/2$, de telle
+sorte {\`a} ce que celle-ci soit exacte, il vient :
+
+\begin{align}
+  \int \omega (\vx) p(\vx) d\vx &= \prod_{\alpha = 1}^{D} \sum_{i_{\alpha}}^{q_{\alpha}}
+  \omega_{i_{\alpha}}
+  x_{i_{\alpha}}^{n_{\alpha}}\\
+  &= \sum_{i_{1}}^{q_{1}} \ldots \sum_{i_{D}}^{q_{D}} \omega_{i_{1}}\ldots \omega_{i_{D}}\,
+  x_{i_{1}}^{n_{1}}\ldots x_{i_{D}}^{n_{D}}
+\end{align}
+
+On remarque alors qu'il s'agit d'une nouvelle quadrature, dont les poids sont
+les produits des poids associ{\'e}s aux $x_{i_{\alpha}}$ des diff{\'e}rentes quadratures
+1D. Les points d'int{\'e}gration en dimension $D$ sont :
+\begin{equation}
+  \{\vx_{i_{1}\ldots i_{D}}
+  =(x_{i_{1}},\ldots,x_{i_{D}}) \;|\; {{i_{1}=1,\ldots,q_{1}}\,;\ldots\,;{i_{D}=1,\ldots,q_{D}}}\},
+\end{equation}
+
+et les poids qui leur sont associ{\'e}s :
+\begin{equation}
+  \{\omega_{i_{1}\ldots i_{D}} =
+  \omega_{i_{1}}\ldots \omega_{i_{D}} \;|\; {{i_{1}=1,\ldots,q_{1}}\,;\ldots\,;{i_{D}=1,\ldots,q_{D}}}\}.
+\end{equation}
+
+Leur nombre est $\prod_{\alpha =1}^{D}q_{\alpha}$ et si le nombre de points par
+direction est le m{\^e}me, il y en aura simplement $q^{D}$.
+  
+\chapter{Nombres sans dimension et ordre de grandeur}
+\label{chap:nombres-sans-dimension}
+
+\section{\label{sec:Kn}Nombre de Knudsen}
+
+On d{\'e}finit le nombre de Knudsen, not{\'e} $K_n$, par:
+\begin{equation}
+  \label{eq:defKn}
+  K_n \equiv \frac{\text{Libre parcours moyen des particules du
+      fluide}}{\text{Dimension caract{\'e}ristique de l'{\'e}coulement}}  = \frac{\lambda}{L}.
+\end{equation}
+
+La valeur du nombre $K_n$ caract{\'e}rise la capacit{\'e} du fluide {\`a} s'{\'e}loigner de
+l'{\'e}quilibre thermodynamique local (ETL):\\
+
+\begin{itemize}
+\item[$\bullet$] Si $K_n \ll 1$, \ie si $\lambda \ll L$, alors les collisions
+  dominent le fluide qui ne peut s'{\'e}loigner de l'ETL.  L'{\'e}coulement est qualifi{\'e}
+  d'hydrodynamique.
+\item[$\bullet$] Si $K_n \gg 1$, \ie si $\lambda \gg L$, alors les collisions sont
+  n{\'e}gligeables et le fluide peut s'{\'e}loigner {\'e}norm{\'e}ment de l'ETL. L'{\'e}coulement est qualifi{\'e}
+  d'{\'e}coulement de particules libres.
+\item[$\bullet$] Si $K_n \sim 1$, \ie si $\lambda \sim L$ on parle de
+  r{\'e}gime interm{\'e}diaire. Le fluide peut s'{\'e}loigner de l'ETL, mais pas trop car
+  les collisions tendent {\`a} l'en emp{\^e}cher.\\
+\end{itemize}
+
+\subsection{Libre parcours moyen}
+
+Pour les gaz parfaits dilu{\'e}s, le libre parcours moyen $\lambda$ peut {\^e}tre
+calcul{\'e} par la relation :
+\begin{equation}
+  \label{eq:lpm1}
+  \lambda= \frac{1}{n\,\sigma},
+\end{equation}
+
+o{\`u} $n$ est la densit{\'e} num{\'e}rique de particules et $\sigma =\pi\,r^{2}$ leur
+section efficace de collision, avec $r$ le rayon mol{\'e}culaire
+classique\footnote{Le rayon classique des atomes est de l'ordre de l'Angstr{\"o}m
+  ($1\,\AA = 1.10^{-10}\, m$).}.
+
+La loi des gaz parfaits nous donne de plus :
+\begin{equation}
+  \label{eq:n1}
+  n =  \frac{p}{k_{B}T},
+\end{equation}
+
+o{\`u}  $p$ est la pression (Pa), $T$ est la temp{\'e}rature du fluide (K) et $k_B$ la
+constante de Boltzmann ($k_{B} = 1,38.10^{-23}$ J/K). Finalement, le libre
+parcours moyen pourra aussi {\^e}tre {\'e}valu{\'e} par :
+
+\begin{equation}
+  \label{eq:lpm2}
+  \lambda = \frac{k_{B}T}{\sigma p}.
+\end{equation}
+
+\subsection{Expression temporelle du nombre de Knudsen}
+
+De mani{\`e}re g{\'e}n{\'e}rale, le nombre de Knudsen repr{\'e}sente le degr{\'e} de s{\'e}paration
+entre les {\'e}chelles micro/macro. Dans la premi{\`e}re d{\'e}finition~\eqref{eq:defKn} du
+nombre de Knudsen, nous avons choisi de comparer deux {\'e}chelles de longueurs,
+$\lambda$ et $L$. Mais nous pourrions tout aussi bien utiliser deux {\'e}chelles de
+temps, sachant qu'une longueur caract{\'e}ristique $l_{c}$ est reli{\'e}e {\`a} un temps
+caract{\'e}ristique $t_{c}$ par l'interm{\'e}diaire d'une vitesse caract{\'e}ristique
+$v_{c}$ : $l_{c} = v_{c}\,t_{c}$. Donc, si nous trouvons une vitesse $v_{c}$
+ind{\'e}pendante de l'{\'e}chelle, nous pourrons alors exprimer le nombre de Knudsen
+sous la forme :
+
+\begin{equation}
+  \label{eq:defKntemps}
+  K_n = \frac{\lambda}{L} = \frac{v_{c}\,\tau_{m}}{v_{c}\,\tau_{M}} =  \frac{\tau_{m}}{\tau_{M}},
+\end{equation}
+
+o{\`u} $\tau_{m}$ et $\tau_{M}$ sont respectivement les temps caract{\'e}ristiques
+d'{\'e}volution microscopique et macroscopique. La vitesse du son $c_{s}$
+(cf. section suivante) constitue une telle vitesse caract{\'e}ristique.
+Dans ce cas :
+
+\begin{equation}
+\tau_{m} = \frac{\lambda}{c_{s}},
+\end{equation}
+repr{\'e}sente le temps moyen entre deux collisions particule-particule et
+
+\begin{equation}
+\tau_{M} = \frac{L}{c_{s}},
+\end{equation}
+
+le temps n{\'e}cessaire {\`a} une onde acoustique pour parcourir la longueur
+caract{\'e}ristique $L$ de l'{\'e}chelle macroscopique.
+
+En outre, l'inverse de $\tau_{m}$ repr{\'e}sente la fr{\'e}quence de collisions entre
+les particules du fluide, not{\'e}e $\omega_{coll} = c_{s}/ \lambda$. C'est aussi le temps
+de relaxation vers l'{\'e}quilibre de l'op{\'e}rateur de collision BGK. D'autre part,
+l'inverse de $\tau_{M}^{-1} = c_{s}/L$ correspondra {\`a} la fr{\'e}quence du mode de r{\'e}sonance
+fondamental de la ``cavit{\'e}'' de taille $L$.
+
+\subsection{Ordres de grandeur}
+
+Pour de l'air dans des conditions standards, $\lambda \approx 70\,
+\text{nm}$. Pour un tel gaz, un Knudsen de $10$ donne $L \approx 7\,nm$ et un
+Knudsen de 0,01, correspondant {\`a} la limite du r{\'e}gime hydrodynamique, donne $L
+\approx 7\,\mu m $.
+
+\section{\label{sec:Ma}Nombre de Mach}
+
+On d{\'e}finit le nombre de Mach, not{\'e} $M_a$, par :
+\begin{equation}
+  \label{eq:defMa1}
+  M_a \equiv \frac{\text{Vitesse caract{\'e}ristique de l'{\'e}coulement}}{\text{Vitesse du
+      son}} = \frac{u}{c_s},
+\end{equation}
+
+ou encore :
+\begin{equation}
+  \label{eq:defMa2}
+    M_a  \equiv \frac{\text{{\'E}nergie cin{\'e}tique}}{\text{{\'E}nergie interne}}
+    = \frac{1/2 \; \rho u^2}{D/2 \; \rho k_B T} =
+    \frac{u^2}{D\,k_B T},
+\end{equation}
+
+avec $\rho$ la masse volumique du fluide, $T$ sa temp{\'e}rature et $D$ la
+dimension de l'espace. 
+
+\subsection{Vitesse du son}
+
+La vitesse du son tient une place importante en th{\'e}orie cin{\'e}tique. Elle est la
+vitesse {\`a} laquelle se propage une perturbation de la pression.
+
+Elle est d{\'e}finie de la fa{\c c}on suivante :
+\begin{equation}
+  \label{eq:defCs1}
+  c_s = \sqrt{\frac{\gamma p}{\rho}},
+\end{equation}
+avec $p = \rho\, \theta$ est la pression thermodynamique, $\rho$ la densit{\'e}
+massique, $\theta = k_{B}T/m$ la ``temp{\'e}rature'', et $\gamma$ l'\emph{indice
+  adiabatique} du fluide.
+
+L'indice $\gamma$ est tel que si la transformation d'un gaz parfait est
+adiabatique, alors $\displaystyle p V^\gamma = C^{te}$. Il peut {\^e}tre calcul{\'e}
+par $\gamma = C_p/C_v$, o{\`u} $C_v\text{ et }C_p$ sont respectivement les
+capacit{\'e}s calorifiques {\`a} volume constant et {\`a} pression constante.
+
+Dans le cadre de la physique statistique, on montre (\cf \cite{landaumf,Diu} par
+exemple) que pour les gaz parfaits, $C_v = g/2$ et $C_p = (g+2)/2$, o{\`u} $g$ est
+le nombre de degr{\'e}s de libert{\'e} d'une particule du fluide. Nous avons donc
+$\gamma = (g+2)/g$. Si la gaz est monoatomique, alors $g = D$, la dimension de
+l'espace. D'o{\`u}, pour un gaz parfait monoatomique :
+\begin{equation}
+  c_s = \sqrt{\frac{D+2}{D}\theta}.
+\end{equation}
+
+
+La vitesse du son ne devra pas {\^e}tre confondue avec la vitesse quadratique
+moyenne $c_{0}$ des particules qui composent le fluide, qui est donn{\'e}e par :
+\begin{equation}
+  \label{eq:defCs2}
+  c_0 = \sqrt{\langle(v-\langle v \rangle)^{2}\rangle} =  \sqrt{D\,\theta},
+\end{equation}
+
+o{\`u} $v$ est la vitesse microscopique et $\langle \bullet \rangle$ est
+l'op{\'e}rateur~(\ref{eq:moy-observable}) d{\'e}fini aux
+section~\ref{sec:fonction-de-distribution-et-grandeurs-macroscopiques}. N{\'e}anmoins,
+ces deux vitesses s'{\'e}galent pour $D=2$.
+
+
+\subsubsection*{Ordres de grandeur}
+
+Pour de l'air dans des conditions standard, la vitesse du son $c_{s} \approx
+330\, ms^{-1}$. Pour les {\'e}coulements qui nous int{\'e}ressent, {\`a} savoir des
+{\'e}coulements de gaz dans des canaux de taille microm{\'e}trique ($10^{-6}\,m$) {\`a}
+nanom{\'e}trique ($10^{-9}\,m$), les vitesses d{\'e}bitantes sont au maximum de l'ordre
+du centim{\`e}tre par seconde ($10^{-2}\,m\,s^{-1}$). Pour ces {\'e}coulements, le nombre
+de Mach est donc au maximum de l'ordre de $M_{a} \sim 10^{-4}$.
+
+
+\section{\label{sec:Re}Nombre de Reynolds}
+
+On d{\'e}finit le nombre de Reynolds, not{\'e} $R_e$, par:
+\begin{equation}
+  \label{eq:defRe1}
+  R_e \equiv \frac{\text{Vitesse caract{\'e}ristique $\times$ Dimension caract{\'e}ristique
+      de l'{\'e}coulement}}{\text{Viscosit{\'e} (cin{\'e}matique) du fluide}} = \frac{u L}{\nu},
+\end{equation}
+
+ou encore :
+
+\begin{equation}
+  \label{eq:defRe2}
+  R_e \equiv \frac{\text{Forces d'inerties}}{\text{Forces visqueuses}} = \frac{\rho u^2/L }{\mu u/L^2},
+\end{equation}
+
+avec $\rho$ est la densit{\'e} massique, $\mu$ la viscosit{\'e} dynamique et $\nu =
+\mu/\rho$ la viscosit{\'e} cin{\'e}matique du fluide.
+
+\subsubsection*{Ordres de grandeur}
+
+Pour de l'air dans des conditions standard, la viscosit{\'e} cin{\'e}matique est
+$\nu_{air} = 15.6\,10^{-6}\, m^{2}\,s^{-1} \sim 10^{-5}\,m^{2}\,s^{-1}$. Et comme
+dit dans la section pr{\'e}c{\'e}dente, nous nous int{\'e}ressons {\`a} des {\'e}coulements de gaz,
+dans des canaux de taille microm{\'e}trique ($10^{-6}-10^{-4}\,m$) {\`a} manom{\'e}trique
+($10^{-9}\,m$), dont la vitesse d{\'e}bitante est au maximum de l'ordre du
+centim{\`e}tre par seconde ($10^{-2}\,m\,s^{-1}$). Dans ces conditions, le nombre de
+Reynolds est de l'ordre de $R_{e} \sim 10^{-1}$ {\`a} $R_{e} \sim  10^{-6}$, selon
+les cas. Dans tous les cas, nous aurons $R_{e} \lesssim 1$ caract{\'e}ristique des
+{\'e}coulements rampants.
+
+\section[Relation entre $K_n$, $M_a$ et
+$R_e$]{\label{sec:relat-kn-re-ma}Relation entre $\bm{K_n}$, $\bm{M_a}$ et $\bm{R_e}$}
+
+En utilisant l'expression de la viscosit{\'e} cin{\'e}matique obtenue par la m{\'e}thode du libre
+parcours moyen (\cf \cite{Kogan}), {\`a} savoir:
+\begin{equation}
+  %\label{eq:}
+  \nu =  \frac{1}{3} \lambda \bar{v},
+\end{equation}
+o{\`u}
+\begin{equation}
+  \label{eq:vbar}
+\bar{v} = \sqrt{\frac{8 k_B T}{\pi m}} = \sqrt{\frac{8}{\pi}
+}\, c_s
+\end{equation}
+est la vitesse thermique. On obtient l'expression suivante pour le
+nombre de Reynolds :
+
+\begin{equation}
+  %\label{eq:}
+  R_e = \frac{3 u L}{\lambda \bar{v}}= 3\, \left(
+    \frac{u}{\bar{v}}\right) \, \frac{L}{\lambda} = 3\, \left(
+    \frac{u}{\bar{v}}\right) \, \frac{1}{K_n}.
+\end{equation}
+
+En rempla{\c c}ant $\bar{v}$ par son expression~\eqref{eq:vbar}, on obtient :
+
+\begin{equation}
+  %\label{eq:}
+  R_e = 3\, \frac{1}{K_n} \, \sqrt{\frac{\pi}{8}} \frac{u}{c_s}.
+\end{equation}
+
+Finalement, on obtient la relation suivante entre $K_n$, $M_a$ et $R_e$:
+
+\begin{equation}
+  \label{eq:relat-kn-re-ma}
+  K_n = \sqrt{\frac{9\pi}{8}} \, \frac{M_a}{R_e}.
+\end{equation}
+
+Ce r{\'e}sultat montre que les {\'e}coulement hors d'{\'e}quilibre se rencontrent g{\'e}n{\'e}ralement
+pour de grands nombres de Mach et pour de petits nombres de Reynolds. 
+
+\section{\label{sec:Pr}Nombre de Prandtl}
+On d{\'e}finit le nombre de Prandtl, not{\'e} $P_r$, par:
+\begin{equation}
+  \label{eq:defPr}
+  P_{r} \equiv \frac{\text{Diffusion de quantit{\'e} de mouvement}}{\text{Diffusion de chaleur}} = \frac{\nu}{\alpha}.
+\end{equation}
+
+Pour les gaz, notamment pour l'air, le nombre de Prandtl est de l'ordre de 0,6 -
+0,7 et ne varie que tr{\`e}s peu avec la temp{\'e}rature. En outre, le d{\'e}veloppement de
+Chapman-Enskog pour des gaz monoatomiques avec l'op{\'e}rateur de collision de
+Boltzmann, donne $2/3 \sim 0,66$. Le mod{\`e}le BGK, {\`a} simple temps de relaxation,
+donne quant {\`a} lui, $P_{r} = 1$.
+
+\chapter{Codes}
+\label{chap:Codes}
+
+\section{Mise en \oe{}uvre de la m{\'e}thode en une dimension}
+\label{sec:Mise-en-oeuvre-1D}
+
+\subsection{Quadrature de Gauss-Hermite}
+\label{sec:code-QH}
+
+Le code suivant, {\'e}crit en langage scilab, permet de construire les quadratures
+de Gauss-Hermite. Le lecteur int{\'e}ress{\'e} pourra r{\'e}aliser les simulations discut{\'e}es
+dans le texte en se procurent de logiciel de calcul \emph{scilab},
+qui est libre et multiplateforme, sur le site : \url{http://www.scilab.org/}.\\
+
+\setstretch{.8} \scriptsize
+\input{code/GaussHermite.sci}
+
+\subsection{Gaz de Knudsen unidimensionnel}
+\label{sec:code-gKn}
+
+\setstretch{1}
+
+Le code \emph{Gaz\textunderscore Kn.sci}, {\'e}crit en scilab, simule la relaxation
+d'un gaz de Knudsen (sans collision) en une dimension. Le transport est ici
+r{\'e}alis{\'e} par m{\'e}thode spectrale, le syst{\`e}me est donc p{\'e}riodique. La condition
+initiale est une perturbation gaussienne de la densit{\'e}, une vitesse moyenne
+nulle et une temp{\'e}rature uniforme. Ce code permet de r{\'e}aliser les simulations
+pr{\'e}sent{\'e}es section~\ref{sec:gaz-kn-1D} o{\`u} l'importance du nombre de vitesses
+discr{\`e}tes, ainsi que l'am{\'e}lioration apport{\'e}e
+par les quadratures composites ont {\'e}t{\'e} montr{\'e}es.\\
+
+\setstretch{.8} \scriptsize
+\input{code/gazKn.sci}
+
+\subsection{Boltzmann-BGK unidimensionnel}
+\label{sec:code-B-BGK}
+
+\setstretch{1} Le code Le code \emph{boltzmannBGK.sci}, {\'e}crit en scilab, simule
+la diffusion de la chaleur et de la mati{\`e}re en une dimension. Le transport est
+r{\'e}alis{\'e} par m{\'e}thode spectrale, le syst{\`e}me est donc p{\'e}riodique. La condition
+initiale est une perturbation gaussienne de la densit{\'e}, une vitesse moyenne
+nulle et une temp{\'e}rature telle que la pression soit constante. Ce code permet de
+r{\'e}aliser les simulations pr{\'e}sent{\'e}es section~\ref{sec:conductivit{\'e}-thermique} o{\`u}
+la validation du coefficient de conductivit{\'e} thermique a {\'e}t{\'e} montr{\'e}e.\\
+
+\setstretch{.8} \scriptsize
+\input{code/boltzmannBGK.sci}
+
+\section{Mise en \oe{}uvre de la m{\'e}thode -- Code maBLB}
+\label{sec:maBLB}
+
+\setstretch{1}
+
+La m{\'e}thode num{\'e}rique pr{\'e}sent{\'e}e au chapitre~\ref{chap:boltzmann-sur-reseau} a {\'e}t{\'e}
+mise en \oe{}uvre sous forme d'une biblioth{\`e}que lors de cette th{\`e}se. Cette
+biblioth{\`e}que, nomm{\'e}e \emph{maBLB} (\textbf{ma}ny \textbf{B}eams \textbf{L}attice
+\textbf{B}oltzmann), est {\'e}crite en langage C++. Elle permet de r{\'e}aliser des
+simulations d'{\'e}coulements de gaz, dans des g{\'e}om{\'e}tries complexes, en 2 ou 3
+dimensions, et sur une large gamme de nombres de Knudsen.
+
+Cette librairie utilise la librairie C++
+Boost\footnote{\url{http://www.boost.org/}}, les objets de cette librairie
+commencent par \verb+boost::+, d{\'e}finissant leur espace de nom.
+
+\subsection{En-t{\^e}te de maBLB}
+\label{sec:maBLB-entete}
+
+Le fichier d'en-t{\^e}te de la librairie maBLB (\emph{maBLB.hpp}) devra {\^e}tre inclus
+dans chaque programme de simulation. Son contenu est le suivant :\\
+
+\setstretch{.8} \scriptsize
+\input{code/maBLB.hpp}
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=.8\linewidth]{code/main-incl.png}
+  \caption{Graphe d'inclusion des fichiers d'en-t{\^e}tes (.hpp).}
+  \label{fig:main-incl}
+\end{figure}
+
+\setstretch{1}
+La figure~\ref{fig:main-incl} montre le graphe d'inclusion des fichiers
+d'en-t{\^e}tes pour un programme \emph{main.cpp}, incluant la librairie maBLB, on y
+trouve :
+
+\begin{itemize}
+\item \emph{\textbf{maBLB.hpp}} le fichier d'en-t{\^e}te de la librairie.
+\item \emph{\textbf{geometry.hpp}} contient la d{\'e}finition de la \emph{classe Geom}. Cette
+  classe contient un ensemble de m{\'e}thodes qui permettent de pr{\'e}parer la
+  g{\'e}om{\'e}trie d'un probl{\`e}me, \ie d{\'e}tecter les bords, trouver les normales {\`a} ces
+  bords, etc. Le code en est donn{\'e} section~\ref{sec:maBLB-Geometrie}, avec un
+  exemple d'utilisation particulier, o{\`u} une g{\'e}om{\'e}trie est g{\'e}n{\'e}r{\'e}e {\`a} partir d'une
+  image au format png.
+\item \emph{\textbf{lattice.hpp}} contient la d{\'e}finition de la \emph{classe
+    Lattice}.
+  Le code en est donn{\'e} section~\ref{sec:maBLB-lattice}.
+\item \emph{\textbf{node.hpp}} contient la d{\'e}finition de la \emph{classe abstraite Node}
+  ainsi que celle de ses classes h{\'e}riti{\`e}res \emph{Fluid\textunderscore Node},
+  \emph{Bound\textunderscore Node} et \emph{Solid\textunderscore Node}. Le code
+  en est donn{\'e} section~\ref{sec:maBLB-nodes}.
+\item \emph{\textbf{vspace.hpp}} contient la d{\'e}finition de la \emph{classe Vspace}. Cette
+  classe contient l'espace des vitesses. 
+  Le code en est donn{\'e} section~\ref{sec:maBLB-vspace}.
+\item \emph{\textbf{globals.hpp}} contient des d{\'e}finitions globales, notamment les types
+  de n\oe{}uds et les inclusions d'en-t{\^e}tes de librairies install{\'e}es sur le
+  syst{\`e}me.
+  Le code en est donn{\'e} section~\ref{sec:maBLB-globals}.
+\end{itemize}
+
+
+\subsection{Exemples d'{\'e}coulements de Poiseuille}
+\label{sec:maBLB-pois}
+
+Deux exemples d'utilisation de maBLB sont donn{\'e}s ici. Il s'agit des deux
+{\'e}coulements de Poiseuille plans pr{\'e}sent{\'e}s sections~\ref{sec:paradoxe-de-knudsen}
+et~\ref{sec:ecoulements-sous-pression}, dont l'un est mis en mouvement par une
+force ext{\'e}rieure et l'autre par un gradient de densit{\'e}. Les programmes
+principaux de ces exemples sont donn{\'e}s ci-apr{\`e}s.
+
+\subsection{Poiseuille plan -- Force ext{\'e}rieure}
+\label{sec:maBLB-pois-fext}
+\setstretch{1} \normalsize
+
+Ce premier exemple est donc celui d'un {\'e}coulement de Poiseuille plan mis en
+mouvement par une force ext{\'e}rieure. La technique d'application de la force
+ext{\'e}rieure est {\'e}nonc{\'e}e section~\ref{sec:forces-exterieurs}. Le graphe des appels
+de fonctions pour cet exemple est donn{\'e} figure~\ref{fig:poi-fext-call-g}.
+
+La boucle principale de calcul consiste {\`a} it{\'e}rer la m{\'e}thode
+\verb+propagate_and_collide()+ de la classe \verb+L+ d{\'e}clar{\'e}e ligne 81. L'action
+de cette m{\'e}thode est de transporter puis faire collisionner la fonction de
+distribution.
+
+L'essentiel du programme consiste {\`a} construire et initialiser la simulation,
+comme on le voit sur la figure~\ref{fig:poi-fext-call-g}. La construction de la
+simulation est r{\'e}alis{\'e}e par la fonction \verb+Create_geometry()+ qui utilise la
+classe \verb+Geom+ d{\'e}crite section~\ref{sec:maBLB-Geometrie}. La g{\'e}om{\'e}trie est
+alors charg{\'e}e dans la ``lattice'' \verb+L+ par la m{\'e}thode \verb+load_geometry()+
+(ligne 87).  Il est important de noter que le domaine d'int{\'e}gration est par
+d{\'e}faut p{\'e}riodique, comme on peut le voir {\`a} la lecture de la m{\'e}thode
+\verb+propagate()+ (ligne 293) de la classe \verb+Lattice+ (\cf
+section~\ref{sec:maBLB-lattice}). Cette p{\'e}riodicit{\'e} peut {\^e}tre rompue en pla{\c c}ant
+des n\oe{}uds \verb+Solid+ aux extr{\'e}mit{\'e}s du domaine. Dans l'exemple de la
+section suivante, la m{\'e}thode \verb+box()+ de la classe \verb+Geom+ place des
+n\oe{}uds \verb+Solid+ tout autour du domaine et rompt ainsi la p{\'e}riodicit{\'e} dans
+les deux directions de l'espace.
+
+De m{\^e}me que pour l'espace des configurations, l'espace des vitesses est charg{\'e}
+par la m{\'e}thode \verb+load_velocity_space()+ (ligne 90), alias dans la classe
+\verb+Lattice<TD,TN>+ de la m{\'e}thode \verb+load()+, membre de la classe
+\verb+Vspace<TD,TN>+.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=.8\linewidth]{code/poiseuille-fext-cgraph.png}
+  \caption{Graphe des appels aux fonctions pour l'exemple du Poiseuille plan
+    soumis {\`a} une force ext{\'e}rieure (fichier poiseuille\textunderscore fext.cpp).}
+  \label{fig:poi-fext-call-g}
+\end{figure}
+\clearpage
+
+S'ensuit l'initialisation de \verb+L+, r{\'e}alis{\'e}e dans la fonction\\
+\verb+Init (Lattice<TD,TN> & Lattice, double Kn, double Ma)+ (ligne 30).\\ Cette
+fonction prend en argument une r{\'e}f{\'e}rence sur un objet de type
+\verb+Lattice<TD,TN>+ (nous lui passerons \verb+L+) et les nombres de Knudsen et
+de Mach. Ces deux nombres permettent alors de calculer le temps de relaxation et
+la force ext{\'e}rieure {\`a} appliquer au fluide. En effet, pour un {\'e}coulement de
+Poiseuille, de vitesse maximale \verb+uMax+ et {\`a} la temp{\'e}rature \verb+theta0+,
+le nombre de Mach est tel que :
+\verb+Ma+~=~\verb+uMax+~/~$\sqrt{\verb+theta0+}$, d'o{\`u} la d{\'e}finition de la ligne
+33. D'autre part, la relation~(\ref{eq:kn-tau}) entre viscosit{\'e} et nombre de
+Knudsen discut{\'e}e~\ref{sec:temps-relaxation-knudsen} nous permet d'{\'e}crire
+\verb+nu0+ ligne 34, utilis{\'e} ligne 39 pour d{\'e}finir la fr{\'e}quence de collision
+gr{\^a}ce {\`a} la m{\'e}thode \verb+set_omega()+. La force ext{\'e}rieure (discut{\'e}e
+section~\ref{sec:profil-de-vitesse}) est ensuite initialis{\'e}e gr{\^a}ce {\`a} la m{\'e}thode
+\verb+set_Fext()+ (ligne 40).
+
+Finalement, avant d'imposer l'{\'e}quilibre comme condition initiale partout dans le
+domaine, gr{\^a}ce {\`a} la m{\'e}thode \verb+set_f2feq()+ (ligne 51), les champs de
+densit{\'e}, densit{\'e} de r{\'e}f{\'e}rence, de vitesse et de temp{\'e}rature sont initialis{\'e}s
+respectivement {\`a} $1.$, $1.$, $0.$ et \verb+theta0+.
+
+La fonction \verb+Save()+ (ligne 57) {\'e}crit du r{\'e}sultat dans des fichiers. Cette
+fonction fait appel aux m{\'e}thodes d'acc{\`e}s aux champs \verb+rho()+, etc. Signalons
+qu'avant d'appeler une de ces m{\'e}thodes d'acc{\`e}s, les champs doivent {\^e}tre calcul{\'e}s
+par appel {\`a} la m{\'e}thode \verb+compute_macros()+, ce qui est fait ligne 66.\\
+
+\setstretch{.8} \scriptsize
+\input{code/poiseuille_fext.cpp}
+
+\subsection{Poiseuille plan -- Pression -- Gradient de densit{\'e}}
+\label{sec:maBLB-pois-pr}
+\setstretch{1} \normalsize
+
+Ce second et dernier exemple, dont le graphe des appels aux fonctions est donn{\'e}
+figure~\ref{fig:poi-pr-call-g}, est tr{\`e}s similaire au pr{\'e}c{\'e}dent, cependant, le
+fluide n'est plus mis en mouvement par une force ext{\'e}rieure, mais par un
+\emph{gradient de densit{\'e}}.
+
+La diff{\'e}rence majeure avec l'exemple pr{\'e}c{\'e}dent r{\'e}side dans l'emploi des
+conditions aux bords pr{\'e}sent{\'e}es section~\ref{sec:conditions-bords-pression} en
+entr{\'e}e et en sortie du canal. Ces conditions aux bords sont mises en \oe{}uvre dans
+la fonction \verb+PrBounds()+, ligne 66 du programme. La proc{\'e}dure consiste {\`a}
+imposer la valeur de la densit{\'e} {\`a} l'entr{\'e}e et {\`a} la sortie du canal gr{\^a}ce {\`a} la
+m{\'e}thode \verb+set_rho()+ (lignes 75 et 89), puis {\`a} extrapoler les champs de
+vitesse et de temp{\'e}rature, par une extrapolation de Richardson au second ordre,
+depuis le fluide vers la paroi. Cette extrapolation impose que la variation de
+ces champs soit nulle au voisinage de la paroi. Finalement, la partie hors
+{\'e}quilibre de la fonction de distribution est elle-m{\^e}me extrapol{\'e}e du fluide vers
+la paroi, ceci gr{\^a}ce aux deux m{\'e}thodes \verb+set_fInPrX()+ et
+\verb+set_fOutPrX()+ de la classe \verb+Lattice+ (\cf lignes 133 et 143 du
+ficher \emph{lattice.hpp}, section~\ref{sec:maBLB-lattice}). La fonction
+\verb+PrBounds()+ est alors appliqu{\'e}e avant chaque it{\'e}ration de la m{\'e}thode
+\verb+propagate_and_collide()+, ligne 206.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=.8\linewidth]{code/poiseuille-pr-cgraph.png}
+  \caption{Graphe des appels aux fonctions pour l'exemple du Poiseuille plan
+    soumis {\`a} un gradient de pression (fichier poiseuille\textunderscore
+    pr.cpp).}
+  \label{fig:poi-pr-call-g}
+\end{figure}
+\clearpage
+
+\setstretch{.8} \scriptsize
+\input{code/poiseuille_pr.cpp}
+
+\subsection{G{\'e}om{\'e}trie }
+\label{sec:maBLB-Geometrie}
+\setstretch{1} \normalsize
+
+Cette section porte sur les outils de cr{\'e}ation des g{\'e}om{\'e}tries donn{\'e}es en entr{\'e}e
+au noyau de calcul de maBLB. Ces outils sont une classe nomm{\'e}e \verb=Geom= et un
+script shell\footnote{Ce script n'a {\'e}t{\'e} test{\'e} que sur un syst{\`e}me GNU/Linux. Son
+  emploi n{\'e}cessite qu'un shell Bash -- ou compatible --, Imagemagick et Awk
+  soient install{\'e}s sur le syst{\`e}me.}. Ce script est optionnel et constitue une
+solution rapide {\`a} la g{\'e}n{\'e}ration de g{\'e}om{\'e}tries {\`a} partir d'images. Une autre fa{\c c}on
+de proc{\'e}der est utilis{\'e}e dans les deux exemples donn{\'e}s pr{\'e}c{\'e}demment (\cf
+fonctions \verb=Create_geometry()= des programmes d'exemples). Elle consiste {\`a}
+instancier la classe \verb=Geom=, donn{\'e}e ci-apr{\`e}s, gr{\^a}ce {\`a} son constructeur
+\verb=Geom(Lx,Ly,Lz)= (\cf ligne 45), o{\`u} \verb=(Lx,Ly,Lz)= sont les tailles du
+domaine d'int{\'e}gration selon les diff{\'e}rentes directions de l'espace. Dans le cas
+particulier o{\`u} \verb+Lz=1+, le probl{\`e}me sera 2D et si \verb+Ly=Lz=1+, il sera
+1D. Le param{\`e}tre \emph{Template} \verb+T_N+ de toutes les classes devra {\^e}tre en
+coh{\'e}rence avec la d{\'e}finition de ces tailles. Cette remarque est importante et
+s'explique par le fait qu'il a {\'e}t{\'e} choisi, pour rendre le code quasi ind{\'e}pendant
+de la dimension du probl{\`e}me, d'utiliser partout des tableaux {\`a} trois dimensions
+et d'imposer, pour les probl{\`e}mes en dimensions inf{\'e}rieures, la taille des
+tableaux {\`a} 1 selon les directions ``inexistantes''. En outre, beaucoup de
+m{\'e}thodes et op{\'e}rateurs sont d{\'e}pendants de la dimension, comme le calcul de la
+fonction d'{\'e}quilibre ; cette information est pass{\'e}e au compilateur via le
+param{\`e}tre \emph{Template} \verb+T_N+. Les patrons de classe (\verb+Template+) ne
+sont donc pas utilis{\'e}s ici dans le but de rendre le code g{\'e}n{\'e}rique (au sens
+ind{\'e}pendant des types de donn{\'e}es), mais plut{\^o}t comme un \emph{pr{\'e}processeur}, un
+\emph{m{\'e}talangage}.
+
+{\`A} l'instanciation, la classe \verb=Geom(Lx,Ly,Lz)= ne contient que des n\oe{}uds
+de type fluide (\verb+Fluid+). Construire une g{\'e}om{\'e}trie consiste {\`a} poser
+des n\oe{}uds de type solide (\verb+Solid+) {\`a} l'int{\'e}rieur du domaine
+d'int{\'e}gration, op{\'e}ration r{\'e}alis{\'e}e gr{\^a}ce {\`a} la m{\'e}thode
+\verb+set_node_type(x,y,z,Solid)+ de la classe \verb=Geom= (ligne 55). Une fois
+la g{\'e}om{\'e}trie d{\'e}crite par placement d'un ensemble de n\oe{}uds \verb+Solid+, les
+bords doivent {\^e}tre d{\'e}tect{\'e}s et leur normale construite, ce que permet la m{\'e}thode
+\verb+creat_boundary()+ de la classe \verb=Geom= (ligne 59). 
+
+
+\subsubsection{Class Geom}
+\label{sec:maBLB-class-geom}
+\setstretch{1} \normalsize
+
+\setstretch{.8} \scriptsize
+\input{code/geometry.hpp}
+
+\subsubsection{Convertisseur png vers ascii}
+\label{sec:maBLB-png2txt}
+
+\setstretch{1}
+Le script suivant permet de transformer des images au format \emph{png} cod{\'e}es
+en \emph{RVB 24 bits}, le blanc\footnote{(255,255,255) en RVB.}
+correspondant {\`a} du fluide et le noir\footnote{( 0, 0, 0) en RVB.} {\`a} du
+solide. Il permet de traiter des images 2D et 3D.\\
+
+\setstretch{.6} \scriptsize
+\input{code/png2txt.sh}
+
+Exemple d'utilisation en 2D, sous UNIX :
+
+\setstretch{1} \scriptsize
+\begin{verbatim}
+$ png2txt.sh test.png >| test.txt
+$ geoforge test.txt in_test.txt coord_test.txt
+\end{verbatim}
+
+\normalsize
+O{\`u} \emph{geoforge} est le programme dont le code est donn{\'e} ci-apr{\`e}s :\\
+
+\setstretch{.8} \scriptsize
+\input{code/geoforge.cpp}
+
+\subsection{Le r{\'e}seau -- Class Lattice}
+\label{sec:maBLB-lattice}
+\setstretch{1} \normalsize
+
+La classe Lattice est l'objet principal de la librairie. Elle est constitu{\'e}e de
+deux \emph{buffers} contenant chacun un exemplaire de la simulation. Ces deux
+buffers sont n{\'e}cessaires pour r{\'e}aliser l'{\'e}tape de transport de la fonction de
+distribution, pratiqu{\'e}e par la technique du double buffering (\cf lignes
+274-405).
+
+Ces buffers sont d{\'e}finis ligne 412 par :
+\begin{verbatim}
+boost::array<boost::multi_array<Node<T_D, T_N>*,3>,2> m_buffer;
+\end{verbatim}
+Ce sont donc deux tableaux 3D \verb+boost::multi_array+ de pointeurs sur des\\
+\verb+Node<T_D, T_N>+ (\cf section~\ref{sec:maBLB-nodes}) contenus dans un
+tableau de deux {\'e}l{\'e}ments \verb+boost::array<T,2>+.
+
+
+Une particularit{\'e} de la technique utilis{\'e}e ici vient de l'abstraction qui est
+faite initialement sur les {\'e}l{\'e}ments \verb=Node<T_D, T_N>*= que contiennent les
+deux buffers. En effet, il n'est pas possible d'instancier d'objet de type
+\verb=Node<T_D, T_N>=, mais uniquement des pointeurs sur ces objets, on parle
+alors de classe abstraite. Cependant, il est possible de les faire pointer vers
+les ``concr{\'e}tisations'' de la classe abstraite \verb=Node<T_D, T_N>= que sont
+les classes \verb=Fluid_Node<T_D, T_N>=, \verb=Bound_Node<T_D, T_N>= et
+\verb=Solid_Node<T_D, T_N>= gr{\^a}ce {\`a} l'instruction \verb=new=, par exemple :
+\begin{verbatim}
+m_buffer[0][x][y][z] = new Fluid_Node<T_D,T_N>;
+\end{verbatim}
+Cette technique est utilis{\'e}e pour construire la simulation {\`a} partir du fichier
+qui en d{\'e}crit la g{\'e}om{\'e}trie, comme cela est fait dans la m{\'e}thode
+\verb=load_geometry()= de la classe Lattice (\cf ligne 73). Ainsi, une fois la
+g{\'e}om{\'e}trie construite, chaque fonction membre de \verb=Node<T_D, T_N>= appel{\'e}e
+sera celle de la classe fille de \verb=Node<T_D, T_N>= qui aura {\'e}t{\'e} instanci{\'e}e
+dans \verb=m_buffer[nbuf][x][y][z]=. En particulier, la fonction
+\verb=collide()= sera celle du fluide, du bord ou du solide (\cf
+section~\ref{sec:maBLB-nodes}).\\
+
+\setstretch{.8} \scriptsize
+\input{code/lattice.hpp}
+
+\subsection{N\oe{}uds du r{\'e}seau -- Class Node}
+\label{sec:maBLB-nodes}
+\setstretch{1} \normalsize
+
+Comme {\'e}nonc{\'e} dans la section pr{\'e}c{\'e}dente, les {\'e}l{\'e}ments (ou n\oe{}uds) du r{\'e}seau
+sont des classes filles d'une classe abstraite \verb=Node<T_D,T_N>= param{\'e}tr{\'e}e
+par la dimension du probl{\`e}me \verb=T_D= et le nombre de vitesses discr{\`e}tes
+\verb=T_N=. Cette classe abstraite est la classe m{\`e}re des diff{\'e}rents types de
+n\oe{}uds utilis{\'e}s pour construire des simulations. Trois types de n\oe{}uds sont
+impl{\'e}ment{\'e}s ici. Les deux premiers types sont tr{\`e}s similaires ; ce sont les
+n\oe{}uds de type \verb=Fluid_Node<T_D,T_N>= (ligne 87) et
+\verb=Bound_Node<T_D,T_N>= (ligne 286), d{\'e}crivant respectivement le fluide et les
+bords (interfaces fluide-solide). La diff{\'e}rence principale entre ces deux types
+de n\oe{}uds est leur m{\'e}thode \emph{collide()}, qui pour le n\oe{}ud
+\verb=Fluid_Node<T_D,T_N>= est l'op{\'e}rateur de collisions BGK et pour le n\oe{}ud
+\verb=Bound_Node<T_D,T_N>= est l'op{\'e}rateur de collisions aux bords de Maxwell
+avec accommodation totale. Le n\oe{}ud \verb=Bound_Node<T_D,T_N>= comporte en
+outre l'information sur la normale aux bords. Le dernier type de n\oe{}ud
+\verb=Solid_Node<T_D,T_N>= (ligne 476), d{\'e}crit quant {\`a} lui le comportement du
+solide. Ses m{\'e}thodes sont vides ; seuls les assesseurs aux champs macroscopiques
+retournent des valeurs constantes et cod{\'e}es en dur.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=.4\linewidth]{code/nodes-herit-graph.png}
+  \caption{Graph d'h{\'e}ritage des n\oe{}uds.}
+\end{figure}
+
+\setstretch{.8} \scriptsize
+\input{code/node.hpp}
+
+\subsection{Espace des vitesses -- Class Vspace}
+\label{sec:maBLB-vspace}
+
+\setstretch{1} 
+Dans les programmes donn{\'e}s en exemple, la dimension de l'espace est 2 (TD=2) et
+le nombre de vitesses discr{\`e}tes est 16 (TN=16), il s'agit donc d'un sch{\'e}ma bas{\'e}
+sur $\ch_{4}$. Dans ces exemples, le syst{\`e}me de vitesses (vitesses discr{\`e}tes et
+poids associ{\'e}s) sont charg{\'e}s par la m{\'e}thode \emph{load\textunderscore
+  velocity\textunderscore space()} qui
+n'est qu'un lien vers la m{\'e}thode \emph{load()} de la classe Vspace dans la
+classe Lattice ; la commande est la suivante :
+
+\begin{verbatim}
+L.load_velocity_space("vspace.txt");
+\end{verbatim}
+
+\normalsize La lecture de cette m{\'e}thode de Vspace (ligne 18) permet de d{\'e}duire
+l'organisation (le format) que doit avoir le fichier \emph{vspace.txt}. Ce
+fichier doit contenir comme premier {\'e}l{\'e}ment la norme de la vitesse maximale,
+puis les coordonn{\'e}es de chacune des vitesses discr{\`e}tes \textbf{normalis{\'e}es}
+suivies de leur poids.
+
+Soit, en 2D :\\
+$v_{max}$ \\
+$v_{0\,x}/v_{max}$\quad $v_{0\,y}/v_{max}$\quad $\omega_{0}$\\
+$\ldots$\\
+$v_{q\,x}/v_{max}$\quad $v_{q\,y}/v_{max}$\quad $\omega_{q}$\\
+
+\normalsize
+Exemple pour un sch{\'e}ma bas{\'e} sur $\ch_{4}$ en dimension 2 :
+
+%% \setstretch{.8}
+\scriptsize
+2.33441421833898 \\
+-1 -1 0.00210459405070091 \\
+-1 -0.317837245195782 0.0208333333333333 \\
+-1 0.317837245195782 0.0208333333333333 \\
+-1 1 0.00210459405070091 \\
+-0.317837245195782 -1 0.0208333333333333 \\
+-0.317837245195782 -0.317837245195782 0.206228739282632 \\
+-0.317837245195782 0.317837245195782 0.206228739282632 \\
+-0.317837245195782 1 0.0208333333333333 \\
+0.317837245195782 -1 0.0208333333333333 \\
+0.317837245195782 -0.317837245195782 0.206228739282632 \\
+0.317837245195782 0.317837245195782 0.206228739282632 \\
+0.317837245195782 1 0.0208333333333333 \\
+1 -1 0.00210459405070091 \\
+1 -0.317837245195782 0.0208333333333333 \\
+1 0.317837245195782 0.0208333333333333 \\
+1 1 0.00210459405070091 \\
+
+\setstretch{.8} \scriptsize
+\input{code/vspace.hpp}
+
+\subsection{Variables globales}
+\label{sec:maBLB-globals}
+\setstretch{1} \normalsize
+
+Le fichier suivant, \emph{globals.hpp}, contient les inclusions de fichiers
+d'en-t{\^e}tes utiles ainsi qu'une {\'e}num{\'e}ration des types de n\oe{}uds (ligne 21)
+impl{\'e}ment{\'e}s dans le code maBLB.
+
+\setstretch{.8} \scriptsize
+\input{code/globals.hpp}
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "these"
+%%% End: 

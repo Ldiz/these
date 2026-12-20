@@ -1,0 +1,7 @@
+splot 'vec_H2' w vec title "H2"
+splot 'vec_H3' w vec title "H3"
+splot 'vec_H4' w vec title "H4",'vec_H5' w vec title "H5"
+# splot 'vec_H5' w vec title "H5"
+# splot 'vec_H6' w vec title "H6"
+# splot 'vec_H10' w vec title "H10"
+# splot 'vec_H20' w vec title "H20"

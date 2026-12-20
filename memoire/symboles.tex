@@ -1,0 +1,255 @@
+%************ Tables des symboles *****************%
+
+\newcommand{\vx}{{\bm{x}}}
+
+\newcommand{\vv}{{\bm{v}}}
+\newcommand{\vvi}{{\bm{v}_{i}}}
+\newcommand{\vxi}{{\bm{\xi}}}
+\newcommand{\vxii}{{\bm{\xi}_{i}}}
+\newcommand{\vu}{{\bm{u}}}
+
+\newcommand{\nablax}{{\bm{\nabla}_{\bm{x}}}}
+\newcommand{\nablav}{{\bm{\nabla}_{\bm{\vv}}}}
+\newcommand{\dr}[1][]{{\partial_{{#1}}}}
+\newcommand{\drt}{\partial_{t}}
+\newcommand{\Dt}{D_{t}}
+
+\newcommand{\fI}{f_{i}}
+\newcommand{\feq}{f^{eq}}
+\newcommand{\feqi}{f^{eq}_{i}}
+
+\newcommand{\an}[1][n]{\bm{a}_{#1}}
+\newcommand{\anind}[1][0]{a_{#1}}
+
+\newcommand{\aneq}{\bm{a}_{n}^{eq}}
+\newcommand{\aneqind}[1][0]{a_{#1}^{eq}}
+
+\newcommand{\QH}[1][n]{{\mathcal H}_{#1}}
+\newcommand{\Hn}[1][n]{{\mathcal H}_{#1}}
+\newcommand{\Hgn}[1][n]{{\mathcal H}^{[\theta_{0}]}_{#1}}
+\newcommand{\THn}[1][n]{\bm{{\mathcal H}}_{#1}}
+\newcommand{\THgn}[1][n]{\bm{{\mathcal H}}^{[\theta_{0}]}_{#1}}
+
+\def\bch{{\bm{\mathcal H}}}
+\def\bcm{{\bm{\mathcal M}}}
+
+\chapter*{Liste des symboles et notations\markboth{Liste des symboles et notations}{}}
+\addcontentsline{toc}{chapter}{Liste des symboles et notations}
+
+\noindent \textbf{\large Acronymes et abr{\'e}viations}
+\begin{center}
+  \begin{longtable}{p{0.3\textwidth} | p{0.59\textwidth}}
+    \hline
+    \multicolumn{1}{l|}{\textbf{Acronymes/abr{\'e}viations}} &
+    \multicolumn{1}{c}{\textbf{Significations}} \\
+    \hline \hline
+    \endhead
+    \hline \hline
+
+    \caption{Acronymes et abr{\'e}viations \label{tab:acronymes}}
+    \endfoot
+
+    BC   & Boundary Conditions -- Conditions aux bords \\
+    BGK  & Bhatnagar-Gross-Krook (Op{\'e}rateur de collision) \\
+    Boltzmann-BGK & {\'E}quation de Boltzmann munie de l'op{\'e}rateur BGK \\
+    CFD  & Computational Fluid Dynamics -- M{\'e}canique des fluides sur ordinateur
+    \\
+    DSMC & Direct Simulation Monte Carlo (M{\'e}thode de r{\'e}solution de l'{\'e}quation de
+    Boltzmann bas{\'e}e sur le tirage de nombres al{\'e}atoires) \\
+    LBM  & Lattice Boltzmann Method -- M{\'e}thode de Boltzmann sur r{\'e}seau \\
+    MMC  & M{\'e}canique des Milieux Continus \\
+    
+  \end{longtable}
+\end{center}
+
+\noindent \textbf{\large Nombres sans dimension}
+\begin{center}
+  \begin{longtable}{p{0.14\linewidth} | p{0.80\linewidth}}
+    \hline
+    \multicolumn{1}{l|}{\textbf{Symboles}} &
+    \multicolumn{1}{c}{\textbf{Significations}} \\
+    \hline \hline
+    \endhead
+    
+    \hline \hline
+    \caption{Nombres sans dimension (\cf
+      annexe~\ref{chap:nombres-sans-dimension})\label{tab:NombresSansDim}}
+    \endfoot
+
+    $E_{c}$ & Nombre de Eckert \\
+    $K_{n}$ & Nombre de Knudsen \\
+    $M_{a}$ & Nombre de Mach \\
+    $P_{r}$ & Nombre de Prandt \\
+    $R_{e}$ & Nombre de Reynolds \\
+  \end{longtable}
+\end{center}
+
+
+
+\newpage
+\noindent\textbf{\large Lettres grecques}
+\begin{center}
+  \begin{longtable}{p{0.14\linewidth} | p{0.80\linewidth}}
+    \hline
+    \multicolumn{1}{l|}{\textbf{Symboles}} &
+    \multicolumn{1}{c}{\textbf{Significations}} \\
+    \hline \hline
+    \endfirsthead
+    
+    \multicolumn{2}{l}{{\bfseries \textit{Suite de la page pr{\'e}c{\'e}dente}}} \\ \hline
+    \multicolumn{1}{l|}{\textbf{Symboles}} &
+    \multicolumn{1}{c}{\textbf{Significations}} \\
+    \hline \hline
+    \endhead
+
+    \hline \multicolumn{2}{r}{{\bfseries \textit{Suite page suivante}}} \\
+    \endfoot
+
+    \hline \hline 
+    \caption{Lettres grecques \label{tab:lettresGreques}} 
+    \endlastfoot
+    
+    $\alpha$ & Diffusivit{\'e} thermique \\
+    $\beta$ & Coefficient d'accommodation en impulsion \\
+    $\beta_{T}$ & Coefficient d'accommodation en {\'e}nergie \\
+    $\gamma$ & Indice adiabatique \\
+    $\delta t$ & Pas de temps \\
+    $\delta x$ & Pas d'espace \\
+    $\epsilon$ & Param{\`e}tre du d{\'e}veloppement de Chapman-Enskog\\
+    $\kappa$ & Conductivit{\'e} thermique \\
+    $\lambda$ & Libre parcours moyen \\
+    $\V \Lambda$ & Tenseur des contraintes visqueuses \\
+    $\mu$ & Viscosit{\'e} dynamique \\
+    $\nu$ & Viscosit{\'e} cin{\'e}matique \\
+    $\omega_{i}$ & Poids de la quadrature de Gauss-Hermite \\
+    $\psi(r)$ & Limiteur de flux \\
+    $\rho$ & Densit{\'e} massique \\
+    $\rho\varepsilon$ & Densit{\'e} d'{\'e}nergie interne \\
+    $\tau$ & Temps de relaxation vers l'{\'e}quilibre \\
+    $\tau_{M}$ & Temps caract{\'e}ristique d'{\'e}volution {\`a} l'{\'e}chelle macroscopique \\
+    $\tau_{m}$ & Temps caract{\'e}ristique d'{\'e}volution {\`a} l'{\'e}chelle microscopique \\
+    $\theta$  & $k_{B}T/m$  \\
+    $\theta_{0}$ & $k_{B}T_{0}/m$  \\
+    $\vxi$ & Vitesse particulaire exprim{\'e}e dans le r{\'e}f{\'e}rentiel du fluide \\
+    $\vxii$ & Vitesse particulaire discr{\`e}te, dans le r{\'e}f{\'e}rentiel du fluide \\
+ 
+  \end{longtable}
+\end{center}
+
+\newpage
+\noindent \textbf{\large Lettres latines}
+\begin{center}
+  \begin{longtable}{p{0.14\linewidth} | p{0.80\linewidth}}
+    \hline
+    \multicolumn{1}{l|}{\textbf{Symboles}} &
+    \multicolumn{1}{c}{\textbf{Significations}} \\
+    \hline \hline
+    \endfirsthead
+    
+    \multicolumn{2}{l}{{\bfseries \textit{Suite de la page pr{\'e}c{\'e}dente}}} \\ \hline 
+    \multicolumn{1}{l|}{\textbf{Symboles}} &
+    \multicolumn{1}{c}{\textbf{Significations}} \\
+    \hline \hline
+    \endhead
+
+    \hline \multicolumn{2}{r}{{\bfseries\textit{Suite page suivante}}} \\
+    \endfoot
+
+    \hline \hline 
+    \caption{Lettres latines \label{tab:lettresLatines}} 
+    \endlastfoot
+
+    $\an,\,\anind[n\alpha_{1}\ldots\alpha_{n}]$ & Coefficient d'ordre $n$ du d{\'e}veloppement d'Hermite de $f$ \\
+    $\aneq,\,\aneqind[n\alpha_{1}\ldots\alpha_{n}]$ & Coefficient d'ordre $n$ du  d{\'e}veloppement d'Hermite de $\feq$\\
+    $c_{0}$ & Vitesse quadratique moyenne {\`a} la temp{\'e}rature de r{\'e}f{\'e}rence $T_{0}$ \\
+    $c_{max}$ & Vitesse discr{\`e}te de plus grande valeur \\
+    $c_{s}$ & Vitesse du son \\
+    $C_{p}$ & Capacit{\'e} calorifique {\`a} pression constante \\
+    $C_{v}$ & Capacit{\'e} calorifique {\`a} volume constant \\
+    $f$ & Fonction de distribution dans l'espace des vitesses \\
+    $\fI$ & Fonction de distribution discr{\'e}tis{\'e}e \\
+    $D$ & Dimension de l'espace physique \\
+    $\feq$  & Fonction de distribution d'{\'e}quilibre \\
+    $\feqi$  & Fonction de distribution d'{\'e}quilibre discr{\'e}tis{\'e}e \\
+    $f^{neq}$  & Partie hors {\'e}quilibre de la fonction de distribution \\
+    $\V F$ & Force ext{\'e}rieure \\
+    $\V g$ & $\V F/m$ \\
+    $H$ & Fonction de Hamilton ou entropie de Boltzmann \\
+    $\Hgn(v)$ & Polyn{\^o}me d'Hermite de degr{\'e} $n$ g{\'e}n{\'e}ralis{\'e} {\`a} la temp{\'e}rature $\theta_{0}$ \\
+    $\Hn(v)$ & Polyn{\^o}me d'Hermite de degr{\'e} $n$ \\
+    $\THgn(\vv),$ $\Hgn[n\alpha_{1}\ldots\alpha_{n}](\vv)$  & Polyn{\^o}me tensoriel d'Hermite de degr{\'e} $n$ g{\'e}n{\'e}ralis{\'e} {\`a} la temp{\'e}rature $\theta_{0}$ \\
+    $\THn(\vv),$ $\Hn[n\alpha_{1}\ldots\alpha_{n}](\vv)$ & Polyn{\^o}me tensoriel d'Hermite de degr{\'e} $n$ \\
+    $k_{B}$ & Constante de Boltzmann \\
+    $L$ & Longueur macroscopique caract{\'e}ristique \\
+    $\cl$ & Op{\'e}rateur de Liouville \\
+    $m$ & Masse d'une particule \\
+    $\bcm_{k}$ & Moment d'ordre $k$ de $f$ \\
+    $n$ & Densit{\'e} num{\'e}rique de particules $\rho/m$\\
+    $\V n$ & Vecteur normale {\`a} une paroi \\
+    $\cn_{A}$ & Nombre d'Avogadro \\
+    $p$ & Pression cin{\'e}tique \\
+    $\V P$ & Tenseur des pressions \\
+    $\V q$ & Flux d'{\'e}nergie interne \\
+    $\V Q$ & Tenseur des flux d'{\'e}nergie interne \\
+    $\V t$ & Vecteur tangente {\`a} une paroi \\
+    $T$ & Temp{\'e}rature \\
+    $T_{0}$ & Temp{\'e}rature de r{\'e}f{\'e}rence \\
+    $T_{W}$ & Temp{\'e}rature de la paroi \\
+    $t$ & Temps \\
+    $\V u$ & Vitesse macroscopique (ou moyenne) \\
+    $u_{slip}$ & vitesse de glissement \\
+    $\V U_{W}$ & Vitesse de la paroi \\
+    $\vvi$ & Vitesse particulaire discr{\`e}te, exprim{\'e}e dans le r{\'e}f{\'e}rentiel du laboratoire \\
+    $\vv$ & Vitesse particulaire exprim{\'e}e dans le r{\'e}f{\'e}rentiel du laboratoire \\
+    $w^{[\theta]}(\vxi)$ & Fonction de pond{\'e}ration pour les polyn{\^o}mes d'Hermite g{\'e}n{\'e}ralis{\'e}s {\`a} la temp{\'e}rature $\theta$ \\
+    $w(\vxi)$ & Fonction de pond{\'e}ration pour les polyn{\^o}mes d'Hermite \\
+    $\vx$ & Position \\
+    $\vx_{W}$ & Position de la paroi \\
+    
+  \end{longtable}
+\end{center}
+
+\noindent \textbf{\large Objets et op{\'e}rateurs}
+\begin{center}
+  \begin{longtable}{p{0.24\textwidth} | p{0.7\textwidth}}
+     \hline
+    \multicolumn{1}{c|}{\textbf{Notations}} &
+    \multicolumn{1}{c}{\textbf{Significations}} \\
+    \hline \hline
+    \endfirsthead
+    
+    \multicolumn{2}{l}{{\bfseries \textit{Suite de la page pr{\'e}c{\'e}dente}}} \\
+    \hline
+    \multicolumn{1}{c|}{\textbf{Notations}} &
+    \multicolumn{1}{c}{\textbf{Significations}} \\
+    \hline \hline
+    \endhead
+
+    \hline \multicolumn{2}{r}{{\bfseries\textit{Suite page suivante}}} \\
+    \endfoot
+
+    \hline \hline 
+    \caption{Objets et op{\'e}rateurs \label{tab:notations}} 
+    \endlastfoot
+
+    $s$ & Scalaire \\
+    $\V v$, $v_{\alpha}$ & Vecteur  \\
+    $\V T$, $T_{\alpha\beta\gamma...}$ & Tenseur  \\ \hline
+    $\V u \cdot \V v$, $u_{\alpha}v_{\alpha}$ & Produit scalaire \\
+    $\V S : \V T$, $S_{\alpha\beta}T_{\alpha\beta}$ & Produit tensoriel totalement contract{\'e} \\
+    $\V u \V v$,$\V u \otimes \V v$,$u_{\alpha}v_{\beta}$ & Produit tensoriel \\
+    \hline
+    $\drt$ & D{\'e}riv{\'e} par rapport au temps \\
+    $\nablax$, $\partial_{x\alpha}, \partial_{\alpha}$ &  Nabla - Gradient ou divergence dans l'espace des positions \\
+    $\nablav$, $\partial_{v\alpha}$ & Gradient ou divergence dans l'espace des
+    vitesses \\
+    $\Dt$ & D{\'e}riv{\'e} particulaire\\
+    $\Mid$ & Matrice identit{\'e} \\
+  \end{longtable}
+\end{center}
+
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "these"
+%%% End: 

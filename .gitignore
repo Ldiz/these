@@ -1,0 +1,23 @@
+# LaTeX : fichiers générés
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.toc
+*.out
+*.synctex.gz
+memoire/build/
+memoire/build-latexmk.txt
+memoire/texmf-var/
+memoire/these.log
+memoire/these.pdf
+memoire/these.ps
+
+# Compilation C++
+*.o
+
+# Articles de tiers (non diffusés)
+memoire/docs/

@@ -1,0 +1,58 @@
+/**************************************************************/
+/*    _-_ Integration par Quadrature de Gauss-Hermite _-_     */
+/*                                                            */
+/*    N        : ordre d'integration.                         */
+/*                                                            */
+/**************************************************************/
+kill (all)$
+
+s:1$  /* Vitesse du son */  
+
+
+load(orthopoly)$ /* On utilise la biblio. othopoly de Maxima  */
+/* Rmq: Les polynomes définit dans cette biblio. sont sous la */
+/* forme Physique, nous les transformerons donc en forme      */
+/* probabiliste Hn(x), puis généralisée Hg(x).                */
+
+/*** Empeche orthopoly de retourner des intervalles         ***/
+/***/
+orthopoly_returns_intervals : false$
+
+/*** Definition des polynomes d'hermite probabilistes Hn(x) ***/
+/***/
+H(n,x) := (2^(-n/2))*hermite(n,x/sqrt(2))$
+
+/*** Definition des polynomes d'hermite generalisés Hg(x)   ***/
+/***/
+Hg(n,s,x) := (s^(-n/2))*H(n,x/sqrt(s))$
+
+/*** Routine d'integration par quadrature de Gauss-Hermite   ***/
+/***/
+GH(N) := block ( 
+  array(A,N+1),  /* Contient les racines de Hn(x) sous               */
+  /* la forme [x = racine_1 , ... , x = racine_n].    */
+  /* Ces racines ne sont pas dans l'ordre             */
+  
+  array(xi,N+1), /* Contient les racines de Hn(x) sous               */
+  /* la forme [racine_1, ... , racine_n]              */
+  /* Dans l'ordre croisant grace a 'sort()'           */
+  
+  array(wi,N+1), /* Contient les poids de la quadrature de G-H       */
+  
+  A : allroots (H(N,x)),
+  
+  for i:1 while i<=N do xi[i] : rhs (sort(float(A))[i]),
+  
+  for i:1 while i<=N do wi[i] : ((sqrt(2*%pi*s^2)/((s^2)^(N-1)))*N!)/((N*Hg((N-1) ,s^2 ,xi[i]))^2)
+  )$
+
+Pr(i) := block (
+  GH(i),
+  printf(true,"["),
+  for j:1 while j <=i do printf(true,"~g,",xi[j]),
+  printf(true,";"),
+  for j:1 while j <=i do printf(true,"~g,",wi[j]),
+  printf(true,"]")
+  )$
+
+Pr(3)

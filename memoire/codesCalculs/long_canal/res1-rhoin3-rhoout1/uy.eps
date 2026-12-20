@@ -1,0 +1,2475 @@
+%!PS-Adobe-2.0 EPSF-2.0
+%%Title: uy.eps
+%%Creator: gnuplot 4.4 patchlevel 3
+%%CreationDate: Sun Jul 31 19:02:25 2011
+%%DocumentFonts: (atend)
+%%BoundingBox: 50 50 410 302
+%%EndComments
+%%BeginProlog
+/gnudict 256 dict def
+gnudict begin
+%
+% The following true/false flags may be edited by hand if desired.
+% The unit line width and grayscale image gamma correction may also be changed.
+%
+/Color true def
+/Blacktext false def
+/Solid false def
+/Dashlength 1 def
+/Landscape false def
+/Level1 false def
+/Rounded false def
+/ClipToBoundingBox false def
+/TransparentPatterns false def
+/gnulinewidth 5.000 def
+/userlinewidth gnulinewidth def
+/Gamma 1.0 def
+%
+/vshift -56 def
+/dl1 {
+  10.0 Dashlength mul mul
+  Rounded { currentlinewidth 0.75 mul sub dup 0 le { pop 0.01 } if } if
+} def
+/dl2 {
+  10.0 Dashlength mul mul
+  Rounded { currentlinewidth 0.75 mul add } if
+} def
+/hpt_ 31.5 def
+/vpt_ 31.5 def
+/hpt hpt_ def
+/vpt vpt_ def
+Level1 {} {
+/SDict 10 dict def
+systemdict /pdfmark known not {
+  userdict /pdfmark systemdict /cleartomark get put
+} if
+SDict begin [
+  /Title (uy.eps)
+  /Subject (gnuplot plot)
+  /Creator (gnuplot 4.4 patchlevel 3)
+  /Author (leonard)
+%  /Producer (gnuplot)
+%  /Keywords ()
+  /CreationDate (Sun Jul 31 19:02:25 2011)
+  /DOCINFO pdfmark
+end
+} ifelse
+/doclip {
+  ClipToBoundingBox {
+    newpath 50 50 moveto 410 50 lineto 410 302 lineto 50 302 lineto closepath
+    clip
+  } if
+} def
+%
+% Gnuplot Prolog Version 4.4 (August 2010)
+%
+%/SuppressPDFMark true def
+%
+/M {moveto} bind def
+/L {lineto} bind def
+/R {rmoveto} bind def
+/V {rlineto} bind def
+/N {newpath moveto} bind def
+/Z {closepath} bind def
+/C {setrgbcolor} bind def
+/f {rlineto fill} bind def
+/g {setgray} bind def
+/Gshow {show} def   % May be redefined later in the file to support UTF-8
+/vpt2 vpt 2 mul def
+/hpt2 hpt 2 mul def
+/Lshow {currentpoint stroke M 0 vshift R 
+	Blacktext {gsave 0 setgray show grestore} {show} ifelse} def
+/Rshow {currentpoint stroke M dup stringwidth pop neg vshift R
+	Blacktext {gsave 0 setgray show grestore} {show} ifelse} def
+/Cshow {currentpoint stroke M dup stringwidth pop -2 div vshift R 
+	Blacktext {gsave 0 setgray show grestore} {show} ifelse} def
+/UP {dup vpt_ mul /vpt exch def hpt_ mul /hpt exch def
+  /hpt2 hpt 2 mul def /vpt2 vpt 2 mul def} def
+/DL {Color {setrgbcolor Solid {pop []} if 0 setdash}
+ {pop pop pop 0 setgray Solid {pop []} if 0 setdash} ifelse} def
+/BL {stroke userlinewidth 2 mul setlinewidth
+	Rounded {1 setlinejoin 1 setlinecap} if} def
+/AL {stroke userlinewidth 2 div setlinewidth
+	Rounded {1 setlinejoin 1 setlinecap} if} def
+/UL {dup gnulinewidth mul /userlinewidth exch def
+	dup 1 lt {pop 1} if 10 mul /udl exch def} def
+/PL {stroke userlinewidth setlinewidth
+	Rounded {1 setlinejoin 1 setlinecap} if} def
+3.8 setmiterlimit
+% Default Line colors
+/LCw {1 1 1} def
+/LCb {0 0 0} def
+/LCa {0 0 0} def
+/LC0 {1 0 0} def
+/LC1 {0 1 0} def
+/LC2 {0 0 1} def
+/LC3 {1 0 1} def
+/LC4 {0 1 1} def
+/LC5 {1 1 0} def
+/LC6 {0 0 0} def
+/LC7 {1 0.3 0} def
+/LC8 {0.5 0.5 0.5} def
+% Default Line Types
+/LTw {PL [] 1 setgray} def
+/LTb {BL [] LCb DL} def
+/LTa {AL [1 udl mul 2 udl mul] 0 setdash LCa setrgbcolor} def
+/LT0 {PL [] LC0 DL} def
+/LT1 {PL [4 dl1 2 dl2] LC1 DL} def
+/LT2 {PL [2 dl1 3 dl2] LC2 DL} def
+/LT3 {PL [1 dl1 1.5 dl2] LC3 DL} def
+/LT4 {PL [6 dl1 2 dl2 1 dl1 2 dl2] LC4 DL} def
+/LT5 {PL [3 dl1 3 dl2 1 dl1 3 dl2] LC5 DL} def
+/LT6 {PL [2 dl1 2 dl2 2 dl1 6 dl2] LC6 DL} def
+/LT7 {PL [1 dl1 2 dl2 6 dl1 2 dl2 1 dl1 2 dl2] LC7 DL} def
+/LT8 {PL [2 dl1 2 dl2 2 dl1 2 dl2 2 dl1 2 dl2 2 dl1 4 dl2] LC8 DL} def
+/Pnt {stroke [] 0 setdash gsave 1 setlinecap M 0 0 V stroke grestore} def
+/Dia {stroke [] 0 setdash 2 copy vpt add M
+  hpt neg vpt neg V hpt vpt neg V
+  hpt vpt V hpt neg vpt V closepath stroke
+  Pnt} def
+/Pls {stroke [] 0 setdash vpt sub M 0 vpt2 V
+  currentpoint stroke M
+  hpt neg vpt neg R hpt2 0 V stroke
+ } def
+/Box {stroke [] 0 setdash 2 copy exch hpt sub exch vpt add M
+  0 vpt2 neg V hpt2 0 V 0 vpt2 V
+  hpt2 neg 0 V closepath stroke
+  Pnt} def
+/Crs {stroke [] 0 setdash exch hpt sub exch vpt add M
+  hpt2 vpt2 neg V currentpoint stroke M
+  hpt2 neg 0 R hpt2 vpt2 V stroke} def
+/TriU {stroke [] 0 setdash 2 copy vpt 1.12 mul add M
+  hpt neg vpt -1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt 1.62 mul V closepath stroke
+  Pnt} def
+/Star {2 copy Pls Crs} def
+/BoxF {stroke [] 0 setdash exch hpt sub exch vpt add M
+  0 vpt2 neg V hpt2 0 V 0 vpt2 V
+  hpt2 neg 0 V closepath fill} def
+/TriUF {stroke [] 0 setdash vpt 1.12 mul add M
+  hpt neg vpt -1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt 1.62 mul V closepath fill} def
+/TriD {stroke [] 0 setdash 2 copy vpt 1.12 mul sub M
+  hpt neg vpt 1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt -1.62 mul V closepath stroke
+  Pnt} def
+/TriDF {stroke [] 0 setdash vpt 1.12 mul sub M
+  hpt neg vpt 1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt -1.62 mul V closepath fill} def
+/DiaF {stroke [] 0 setdash vpt add M
+  hpt neg vpt neg V hpt vpt neg V
+  hpt vpt V hpt neg vpt V closepath fill} def
+/Pent {stroke [] 0 setdash 2 copy gsave
+  translate 0 hpt M 4 {72 rotate 0 hpt L} repeat
+  closepath stroke grestore Pnt} def
+/PentF {stroke [] 0 setdash gsave
+  translate 0 hpt M 4 {72 rotate 0 hpt L} repeat
+  closepath fill grestore} def
+/Circle {stroke [] 0 setdash 2 copy
+  hpt 0 360 arc stroke Pnt} def
+/CircleF {stroke [] 0 setdash hpt 0 360 arc fill} def
+/C0 {BL [] 0 setdash 2 copy moveto vpt 90 450 arc} bind def
+/C1 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 0 90 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/C2 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 90 180 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/C3 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 0 180 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/C4 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 180 270 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/C5 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 0 90 arc
+	2 copy moveto
+	2 copy vpt 180 270 arc closepath fill
+	vpt 0 360 arc} bind def
+/C6 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 90 270 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/C7 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 0 270 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/C8 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 270 360 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/C9 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 270 450 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/C10 {BL [] 0 setdash 2 copy 2 copy moveto vpt 270 360 arc closepath fill
+	2 copy moveto
+	2 copy vpt 90 180 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/C11 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 0 180 arc closepath fill
+	2 copy moveto
+	2 copy vpt 270 360 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/C12 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 180 360 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/C13 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 0 90 arc closepath fill
+	2 copy moveto
+	2 copy vpt 180 360 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/C14 {BL [] 0 setdash 2 copy moveto
+	2 copy vpt 90 360 arc closepath fill
+	vpt 0 360 arc} bind def
+/C15 {BL [] 0 setdash 2 copy vpt 0 360 arc closepath fill
+	vpt 0 360 arc closepath} bind def
+/Rec {newpath 4 2 roll moveto 1 index 0 rlineto 0 exch rlineto
+	neg 0 rlineto closepath} bind def
+/Square {dup Rec} bind def
+/Bsquare {vpt sub exch vpt sub exch vpt2 Square} bind def
+/S0 {BL [] 0 setdash 2 copy moveto 0 vpt rlineto BL Bsquare} bind def
+/S1 {BL [] 0 setdash 2 copy vpt Square fill Bsquare} bind def
+/S2 {BL [] 0 setdash 2 copy exch vpt sub exch vpt Square fill Bsquare} bind def
+/S3 {BL [] 0 setdash 2 copy exch vpt sub exch vpt2 vpt Rec fill Bsquare} bind def
+/S4 {BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt Square fill Bsquare} bind def
+/S5 {BL [] 0 setdash 2 copy 2 copy vpt Square fill
+	exch vpt sub exch vpt sub vpt Square fill Bsquare} bind def
+/S6 {BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt vpt2 Rec fill Bsquare} bind def
+/S7 {BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt vpt2 Rec fill
+	2 copy vpt Square fill Bsquare} bind def
+/S8 {BL [] 0 setdash 2 copy vpt sub vpt Square fill Bsquare} bind def
+/S9 {BL [] 0 setdash 2 copy vpt sub vpt vpt2 Rec fill Bsquare} bind def
+/S10 {BL [] 0 setdash 2 copy vpt sub vpt Square fill 2 copy exch vpt sub exch vpt Square fill
+	Bsquare} bind def
+/S11 {BL [] 0 setdash 2 copy vpt sub vpt Square fill 2 copy exch vpt sub exch vpt2 vpt Rec fill
+	Bsquare} bind def
+/S12 {BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt2 vpt Rec fill Bsquare} bind def
+/S13 {BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt2 vpt Rec fill
+	2 copy vpt Square fill Bsquare} bind def
+/S14 {BL [] 0 setdash 2 copy exch vpt sub exch vpt sub vpt2 vpt Rec fill
+	2 copy exch vpt sub exch vpt Square fill Bsquare} bind def
+/S15 {BL [] 0 setdash 2 copy Bsquare fill Bsquare} bind def
+/D0 {gsave translate 45 rotate 0 0 S0 stroke grestore} bind def
+/D1 {gsave translate 45 rotate 0 0 S1 stroke grestore} bind def
+/D2 {gsave translate 45 rotate 0 0 S2 stroke grestore} bind def
+/D3 {gsave translate 45 rotate 0 0 S3 stroke grestore} bind def
+/D4 {gsave translate 45 rotate 0 0 S4 stroke grestore} bind def
+/D5 {gsave translate 45 rotate 0 0 S5 stroke grestore} bind def
+/D6 {gsave translate 45 rotate 0 0 S6 stroke grestore} bind def
+/D7 {gsave translate 45 rotate 0 0 S7 stroke grestore} bind def
+/D8 {gsave translate 45 rotate 0 0 S8 stroke grestore} bind def
+/D9 {gsave translate 45 rotate 0 0 S9 stroke grestore} bind def
+/D10 {gsave translate 45 rotate 0 0 S10 stroke grestore} bind def
+/D11 {gsave translate 45 rotate 0 0 S11 stroke grestore} bind def
+/D12 {gsave translate 45 rotate 0 0 S12 stroke grestore} bind def
+/D13 {gsave translate 45 rotate 0 0 S13 stroke grestore} bind def
+/D14 {gsave translate 45 rotate 0 0 S14 stroke grestore} bind def
+/D15 {gsave translate 45 rotate 0 0 S15 stroke grestore} bind def
+/DiaE {stroke [] 0 setdash vpt add M
+  hpt neg vpt neg V hpt vpt neg V
+  hpt vpt V hpt neg vpt V closepath stroke} def
+/BoxE {stroke [] 0 setdash exch hpt sub exch vpt add M
+  0 vpt2 neg V hpt2 0 V 0 vpt2 V
+  hpt2 neg 0 V closepath stroke} def
+/TriUE {stroke [] 0 setdash vpt 1.12 mul add M
+  hpt neg vpt -1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt 1.62 mul V closepath stroke} def
+/TriDE {stroke [] 0 setdash vpt 1.12 mul sub M
+  hpt neg vpt 1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt -1.62 mul V closepath stroke} def
+/PentE {stroke [] 0 setdash gsave
+  translate 0 hpt M 4 {72 rotate 0 hpt L} repeat
+  closepath stroke grestore} def
+/CircE {stroke [] 0 setdash 
+  hpt 0 360 arc stroke} def
+/Opaque {gsave closepath 1 setgray fill grestore 0 setgray closepath} def
+/DiaW {stroke [] 0 setdash vpt add M
+  hpt neg vpt neg V hpt vpt neg V
+  hpt vpt V hpt neg vpt V Opaque stroke} def
+/BoxW {stroke [] 0 setdash exch hpt sub exch vpt add M
+  0 vpt2 neg V hpt2 0 V 0 vpt2 V
+  hpt2 neg 0 V Opaque stroke} def
+/TriUW {stroke [] 0 setdash vpt 1.12 mul add M
+  hpt neg vpt -1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt 1.62 mul V Opaque stroke} def
+/TriDW {stroke [] 0 setdash vpt 1.12 mul sub M
+  hpt neg vpt 1.62 mul V
+  hpt 2 mul 0 V
+  hpt neg vpt -1.62 mul V Opaque stroke} def
+/PentW {stroke [] 0 setdash gsave
+  translate 0 hpt M 4 {72 rotate 0 hpt L} repeat
+  Opaque stroke grestore} def
+/CircW {stroke [] 0 setdash 
+  hpt 0 360 arc Opaque stroke} def
+/BoxFill {gsave Rec 1 setgray fill grestore} def
+/Density {
+  /Fillden exch def
+  currentrgbcolor
+  /ColB exch def /ColG exch def /ColR exch def
+  /ColR ColR Fillden mul Fillden sub 1 add def
+  /ColG ColG Fillden mul Fillden sub 1 add def
+  /ColB ColB Fillden mul Fillden sub 1 add def
+  ColR ColG ColB setrgbcolor} def
+/BoxColFill {gsave Rec PolyFill} def
+/PolyFill {gsave Density fill grestore grestore} def
+/h {rlineto rlineto rlineto gsave closepath fill grestore} bind def
+%
+% PostScript Level 1 Pattern Fill routine for rectangles
+% Usage: x y w h s a XX PatternFill
+%	x,y = lower left corner of box to be filled
+%	w,h = width and height of box
+%	  a = angle in degrees between lines and x-axis
+%	 XX = 0/1 for no/yes cross-hatch
+%
+/PatternFill {gsave /PFa [ 9 2 roll ] def
+  PFa 0 get PFa 2 get 2 div add PFa 1 get PFa 3 get 2 div add translate
+  PFa 2 get -2 div PFa 3 get -2 div PFa 2 get PFa 3 get Rec
+  gsave 1 setgray fill grestore clip
+  currentlinewidth 0.5 mul setlinewidth
+  /PFs PFa 2 get dup mul PFa 3 get dup mul add sqrt def
+  0 0 M PFa 5 get rotate PFs -2 div dup translate
+  0 1 PFs PFa 4 get div 1 add floor cvi
+	{PFa 4 get mul 0 M 0 PFs V} for
+  0 PFa 6 get ne {
+	0 1 PFs PFa 4 get div 1 add floor cvi
+	{PFa 4 get mul 0 2 1 roll M PFs 0 V} for
+ } if
+  stroke grestore} def
+%
+/languagelevel where
+ {pop languagelevel} {1} ifelse
+ 2 lt
+	{/InterpretLevel1 true def}
+	{/InterpretLevel1 Level1 def}
+ ifelse
+%
+% PostScript level 2 pattern fill definitions
+%
+/Level2PatternFill {
+/Tile8x8 {/PaintType 2 /PatternType 1 /TilingType 1 /BBox [0 0 8 8] /XStep 8 /YStep 8}
+	bind def
+/KeepColor {currentrgbcolor [/Pattern /DeviceRGB] setcolorspace} bind def
+<< Tile8x8
+ /PaintProc {0.5 setlinewidth pop 0 0 M 8 8 L 0 8 M 8 0 L stroke} 
+>> matrix makepattern
+/Pat1 exch def
+<< Tile8x8
+ /PaintProc {0.5 setlinewidth pop 0 0 M 8 8 L 0 8 M 8 0 L stroke
+	0 4 M 4 8 L 8 4 L 4 0 L 0 4 L stroke}
+>> matrix makepattern
+/Pat2 exch def
+<< Tile8x8
+ /PaintProc {0.5 setlinewidth pop 0 0 M 0 8 L
+	8 8 L 8 0 L 0 0 L fill}
+>> matrix makepattern
+/Pat3 exch def
+<< Tile8x8
+ /PaintProc {0.5 setlinewidth pop -4 8 M 8 -4 L
+	0 12 M 12 0 L stroke}
+>> matrix makepattern
+/Pat4 exch def
+<< Tile8x8
+ /PaintProc {0.5 setlinewidth pop -4 0 M 8 12 L
+	0 -4 M 12 8 L stroke}
+>> matrix makepattern
+/Pat5 exch def
+<< Tile8x8
+ /PaintProc {0.5 setlinewidth pop -2 8 M 4 -4 L
+	0 12 M 8 -4 L 4 12 M 10 0 L stroke}
+>> matrix makepattern
+/Pat6 exch def
+<< Tile8x8
+ /PaintProc {0.5 setlinewidth pop -2 0 M 4 12 L
+	0 -4 M 8 12 L 4 -4 M 10 8 L stroke}
+>> matrix makepattern
+/Pat7 exch def
+<< Tile8x8
+ /PaintProc {0.5 setlinewidth pop 8 -2 M -4 4 L
+	12 0 M -4 8 L 12 4 M 0 10 L stroke}
+>> matrix makepattern
+/Pat8 exch def
+<< Tile8x8
+ /PaintProc {0.5 setlinewidth pop 0 -2 M 12 4 L
+	-4 0 M 12 8 L -4 4 M 8 10 L stroke}
+>> matrix makepattern
+/Pat9 exch def
+/Pattern1 {PatternBgnd KeepColor Pat1 setpattern} bind def
+/Pattern2 {PatternBgnd KeepColor Pat2 setpattern} bind def
+/Pattern3 {PatternBgnd KeepColor Pat3 setpattern} bind def
+/Pattern4 {PatternBgnd KeepColor Landscape {Pat5} {Pat4} ifelse setpattern} bind def
+/Pattern5 {PatternBgnd KeepColor Landscape {Pat4} {Pat5} ifelse setpattern} bind def
+/Pattern6 {PatternBgnd KeepColor Landscape {Pat9} {Pat6} ifelse setpattern} bind def
+/Pattern7 {PatternBgnd KeepColor Landscape {Pat8} {Pat7} ifelse setpattern} bind def
+} def
+%
+%
+%End of PostScript Level 2 code
+%
+/PatternBgnd {
+  TransparentPatterns {} {gsave 1 setgray fill grestore} ifelse
+} def
+%
+% Substitute for Level 2 pattern fill codes with
+% grayscale if Level 2 support is not selected.
+%
+/Level1PatternFill {
+/Pattern1 {0.250 Density} bind def
+/Pattern2 {0.500 Density} bind def
+/Pattern3 {0.750 Density} bind def
+/Pattern4 {0.125 Density} bind def
+/Pattern5 {0.375 Density} bind def
+/Pattern6 {0.625 Density} bind def
+/Pattern7 {0.875 Density} bind def
+} def
+%
+% Now test for support of Level 2 code
+%
+Level1 {Level1PatternFill} {Level2PatternFill} ifelse
+%
+/Symbol-Oblique /Symbol findfont [1 0 .167 1 0 0] makefont
+dup length dict begin {1 index /FID eq {pop pop} {def} ifelse} forall
+currentdict end definefont pop
+/MFshow {
+   { dup 5 get 3 ge
+     { 5 get 3 eq {gsave} {grestore} ifelse }
+     {dup dup 0 get findfont exch 1 get scalefont setfont
+     [ currentpoint ] exch dup 2 get 0 exch R dup 5 get 2 ne {dup dup 6
+     get exch 4 get {Gshow} {stringwidth pop 0 R} ifelse }if dup 5 get 0 eq
+     {dup 3 get {2 get neg 0 exch R pop} {pop aload pop M} ifelse} {dup 5
+     get 1 eq {dup 2 get exch dup 3 get exch 6 get stringwidth pop -2 div
+     dup 0 R} {dup 6 get stringwidth pop -2 div 0 R 6 get
+     show 2 index {aload pop M neg 3 -1 roll neg R pop pop} {pop pop pop
+     pop aload pop M} ifelse }ifelse }ifelse }
+     ifelse }
+   forall} def
+/Gswidth {dup type /stringtype eq {stringwidth} {pop (n) stringwidth} ifelse} def
+/MFwidth {0 exch { dup 5 get 3 ge { 5 get 3 eq { 0 } { pop } ifelse }
+ {dup 3 get{dup dup 0 get findfont exch 1 get scalefont setfont
+     6 get Gswidth pop add} {pop} ifelse} ifelse} forall} def
+/MLshow { currentpoint stroke M
+  0 exch R
+  Blacktext {gsave 0 setgray MFshow grestore} {MFshow} ifelse } bind def
+/MRshow { currentpoint stroke M
+  exch dup MFwidth neg 3 -1 roll R
+  Blacktext {gsave 0 setgray MFshow grestore} {MFshow} ifelse } bind def
+/MCshow { currentpoint stroke M
+  exch dup MFwidth -2 div 3 -1 roll R
+  Blacktext {gsave 0 setgray MFshow grestore} {MFshow} ifelse } bind def
+/XYsave    { [( ) 1 2 true false 3 ()] } bind def
+/XYrestore { [( ) 1 2 true false 4 ()] } bind def
+end
+%%EndProlog
+gnudict begin
+gsave
+doclip
+50 50 translate
+0.050 0.050 scale
+0 setgray
+newpath
+(Helvetica) findfont 170 scalefont setfont
+gsave % colour palette begin
+/maxcolors 0 def
+/HSV2RGB {  exch dup 0.0 eq {pop exch pop dup dup} % achromatic gray
+  { /HSVs exch def /HSVv exch def 6.0 mul dup floor dup 3 1 roll sub
+     /HSVf exch def /HSVi exch cvi def /HSVp HSVv 1.0 HSVs sub mul def
+	 /HSVq HSVv 1.0 HSVs HSVf mul sub mul def 
+	 /HSVt HSVv 1.0 HSVs 1.0 HSVf sub mul sub mul def
+	 /HSVi HSVi 6 mod def 0 HSVi eq {HSVv HSVt HSVp}
+	 {1 HSVi eq {HSVq HSVv HSVp}{2 HSVi eq {HSVp HSVv HSVt}
+	 {3 HSVi eq {HSVp HSVq HSVv}{4 HSVi eq {HSVt HSVp HSVv}
+	 {HSVv HSVp HSVq} ifelse} ifelse} ifelse} ifelse} ifelse
+  } ifelse} def
+/Constrain {
+  dup 0 lt {0 exch pop}{dup 1 gt {1 exch pop} if} ifelse} def
+/YIQ2RGB {
+  3 copy -1.702 mul exch -1.105 mul add add Constrain 4 1 roll
+  3 copy -0.647 mul exch -0.272 mul add add Constrain 5 1 roll
+  0.621 mul exch -0.956 mul add add Constrain 3 1 roll } def
+/CMY2RGB {  1 exch sub exch 1 exch sub 3 2 roll 1 exch sub 3 1 roll exch } def
+/XYZ2RGB {  3 copy -0.9017 mul exch -0.1187 mul add exch 0.0585 mul exch add
+  Constrain 4 1 roll 3 copy -0.0279 mul exch 1.999 mul add exch
+  -0.9844 mul add Constrain 5 1 roll -0.2891 mul exch -0.5338 mul add
+  exch 1.91 mul exch add Constrain 3 1 roll} def
+/SelectSpace {ColorSpace (HSV) eq {HSV2RGB}{ColorSpace (XYZ) eq {
+  XYZ2RGB}{ColorSpace (CMY) eq {CMY2RGB}{ColorSpace (YIQ) eq {YIQ2RGB}
+  if} ifelse} ifelse} ifelse} def
+/InterpolatedColor false def
+/cF7 {sqrt} bind def	% sqrt(x)
+/cF5 {dup dup mul mul} bind def	% x^3
+/cF15 {360 mul sin} bind def	% sin(360x)
+/pm3dround {maxcolors 0 gt {dup 1 ge
+	{pop 1} {maxcolors mul floor maxcolors 1 sub div} ifelse} if} def
+/pm3dGamma 1.0 1.5 Gamma mul div def
+/ColorSpace (RGB) def
+Color InterpolatedColor or { % COLOUR vs. GRAY map
+  InterpolatedColor { %% Interpolation vs. RGB-Formula
+    /g {stroke pm3dround /grayv exch def interpolate
+        SelectSpace setrgbcolor} bind def
+  }{
+  /g {stroke pm3dround dup cF7 Constrain exch dup cF5 Constrain exch cF15 Constrain 
+       SelectSpace setrgbcolor} bind def
+  } ifelse
+}{
+  /g {stroke pm3dround pm3dGamma exp setgray} bind def
+} ifelse
+1.000 UL
+LTb
+1.000 UL
+LTb
+976 1316 M
+2995 2451 L
+6224 1741 M
+2995 2451 L
+976 1316 M
+0 1983 V
+6224 1741 M
+-85 19 V
+stroke
+6362 1691 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 0)]
+] -56.7 MLshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+2995 2451 M
+85 -19 V
+5820 1514 M
+-85 19 V
+stroke
+5958 1464 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 5)]
+] -56.7 MLshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+2591 2224 M
+85 -19 V
+5416 1287 M
+-85 19 V
+stroke
+5554 1237 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 10)]
+] -56.7 MLshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+2187 1997 M
+85 -19 V
+5013 1061 M
+-85 18 V
+stroke
+5150 1010 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 15)]
+] -56.7 MLshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+1784 1770 M
+85 -19 V
+4609 834 M
+-85 18 V
+stroke
+4747 783 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 20)]
+] -56.7 MLshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+1380 1543 M
+85 -19 V
+4205 607 M
+-85 18 V
+stroke
+4343 556 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 25)]
+] -56.7 MLshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+976 1316 M
+85 -19 V
+-85 19 R
+34 18 V
+stroke
+922 1265 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 210)]
+] -56.7 MCshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+2995 2451 M
+-34 -19 V
+1380 1227 M
+33 19 V
+stroke
+1326 1176 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 215)]
+] -56.7 MCshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+3398 2362 M
+-33 -19 V
+1784 1138 M
+33 19 V
+stroke
+1730 1088 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 220)]
+] -56.7 MCshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+3801 2273 M
+-33 -19 V
+2187 1050 M
+34 19 V
+stroke
+2133 999 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 225)]
+] -56.7 MCshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+4205 2185 M
+-33 -19 V
+2591 961 M
+34 19 V
+stroke
+2537 911 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 230)]
+] -56.7 MCshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+4609 2096 M
+-34 -19 V
+2995 873 M
+33 18 V
+stroke
+2941 822 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 235)]
+] -56.7 MCshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+5013 2007 M
+-34 -18 V
+3399 784 M
+33 19 V
+stroke
+3345 733 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 240)]
+] -56.7 MCshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+5416 1919 M
+-33 -19 V
+3802 695 M
+33 19 V
+stroke
+3748 645 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 245)]
+] -56.7 MCshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+5820 1830 M
+-33 -19 V
+4205 607 M
+34 18 V
+stroke
+4151 556 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 250)]
+] -56.7 MCshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+6224 1741 M
+-34 -18 V
+976 1977 M
+63 0 V
+stroke
+850 1977 M
+[ [(Helvetica) 170.0 0.0 true true 0 (-1)]
+] -56.7 MRshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+976 2109 M
+63 0 V
+stroke
+850 2109 M
+[ [(Helvetica) 170.0 0.0 true true 0 (-0.8)]
+] -56.7 MRshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+976 2242 M
+63 0 V
+stroke
+850 2242 M
+[ [(Helvetica) 170.0 0.0 true true 0 (-0.6)]
+] -56.7 MRshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+976 2374 M
+63 0 V
+stroke
+850 2374 M
+[ [(Helvetica) 170.0 0.0 true true 0 (-0.4)]
+] -56.7 MRshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+976 2506 M
+63 0 V
+stroke
+850 2506 M
+[ [(Helvetica) 170.0 0.0 true true 0 (-0.2)]
+] -56.7 MRshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+976 2637 M
+63 0 V
+stroke
+850 2637 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 0)]
+] -56.7 MRshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+976 2770 M
+63 0 V
+stroke
+850 2770 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 0.2)]
+] -56.7 MRshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+976 2902 M
+63 0 V
+stroke
+850 2902 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 0.4)]
+] -56.7 MRshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+976 3034 M
+63 0 V
+stroke
+850 3034 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 0.6)]
+] -56.7 MRshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+976 3166 M
+63 0 V
+stroke
+850 3166 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 0.8)]
+] -56.7 MRshow
+1.000 UL
+LTb
+1.000 UL
+LTb
+976 3299 M
+63 0 V
+stroke
+850 3299 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 1)]
+] -56.7 MRshow
+1.000 UL
+LTb
+3599 4716 M
+[ [(Helvetica) 170.0 0.0 true true 0 (u)]
+[(Helvetica) 136.0 -51.0 true true 0 (y)]
+[(Helvetica) 170.0 0.0 true true 0 (/u)]
+[(Helvetica) 136.0 -51.0 true true 0 (y max)]
+[(Helvetica) 170.0 0.0 true true 0 (  \(rho)]
+[(Helvetica) 136.0 -51.0 true true 0 (in)]
+[(Helvetica) 170.0 0.0 true true 0 ( = 3, rho)]
+[(Helvetica) 136.0 -51.0 true true 0 (out)]
+[(Helvetica) 170.0 0.0 true true 0 ( = 1, Kn)]
+[(Helvetica) 136.0 -51.0 true true 0 (out)]
+[(Helvetica) 170.0 0.0 true true 0 ( = 0.16\))]
+] -39.7 MCshow
+1.000 UP
+% Begin plot #1
+1.000 UL
+LT0
+%pm3d_map_begin
+.4907 g 2994 3772 N -81 18 -80 -70 80 -18 h
+.4644 g 2913 3702 N -81 18 -81 -90 81 -18 h
+.4417 g 2832 3612 N -81 18 -81 -61 81 -18 h
+.4315 g 2751 3551 N -80 19 -81 -57 81 -18 h
+.426 g 2671 3495 N -81 18 -80 -48 80 -19 h
+.4258 g 2590 3446 N -81 18 -81 -43 81 -18 h
+.4299 g 2509 3403 N -81 18 -81 -37 81 -18 h
+.4377 g 2428 3366 N -80 18 -81 -33 81 -18 h
+.4487 g 2348 3333 N -81 18 -80 -29 80 -18 h
+.4619 g 2267 3304 N -81 18 -81 -27 81 -18 h
+.4763 g 2186 3277 N -80 18 -81 -26 81 -18 h
+.4919 g 2106 3251 N -81 17 -80 -23 80 -18 h
+.5081 g 2025 3227 N -81 17 -81 -24 81 -17 h
+.5237 g 1944 3203 N -81 18 -81 -26 81 -17 h
+.5381 g 1863 3178 N -80 18 -81 -27 81 -18 h
+.5513 g 1783 3151 N -81 17 -80 -28 80 -18 h
+.5623 g 1702 3122 N -81 17 -81 -33 81 -17 h
+.5701 g 1621 3089 N -81 18 -81 -38 81 -17 h
+.5742 g 1540 3052 N -80 17 -81 -42 81 -18 h
+.574 g 1460 3009 N -81 17 -80 -49 80 -17 h
+.5685 g 1379 2960 N -81 17 -81 -57 81 -17 h
+.5583 g 1298 2903 N -81 17 -81 -60 81 -17 h
+.5356 g 1217 2843 N -80 18 -81 -91 81 -17 h
+.5093 g 1137 2753 N -81 18 -80 -70 80 -18 h
+.4907 g 3074 3754 N -80 17 -81 -70 81 -17 h
+.4643 g 2994 3684 N -81 18 -80 -91 80 -17 h
+.4412 g 2913 3594 N -81 18 -81 -61 81 -18 h
+.4311 g 2832 3533 N -81 18 -81 -57 81 -18 h
+.4255 g 2751 3476 N -80 19 -81 -49 81 -18 h
+.4253 g 2671 3428 N -81 18 -80 -42 80 -19 h
+.4294 g 2590 3385 N -81 19 -81 -38 81 -18 h
+.4373 g 2509 3348 N -81 19 -81 -33 81 -19 h
+.4483 g 2428 3315 N -80 18 -81 -28 81 -19 h
+.4616 g 2348 3286 N -81 18 -80 -27 80 -18 h
+.4761 g 2267 3259 N -81 17 -81 -25 81 -18 h
+.4918 g 2186 3233 N -80 18 -81 -24 81 -17 h
+.5082 g 2106 3210 N -81 18 -80 -24 80 -18 h
+.5239 g 2025 3186 N -81 17 -81 -25 81 -18 h
+.5384 g 1944 3160 N -81 17 -81 -27 81 -17 h
+.5517 g 1863 3133 N -80 18 -81 -29 81 -17 h
+.5627 g 1783 3105 N -81 18 -80 -33 80 -18 h
+.5706 g 1702 3072 N -81 17 -81 -37 81 -18 h
+.5747 g 1621 3034 N -81 17 -81 -42 81 -17 h
+.5745 g 1540 2992 N -80 17 -81 -49 81 -17 h
+.5689 g 1460 2943 N -81 17 -80 -57 80 -17 h
+.5588 g 1379 2886 N -81 18 -81 -61 81 -17 h
+.5357 g 1298 2826 N -81 18 -81 -91 81 -18 h
+.5093 g 1217 2735 N -80 18 -81 -70 81 -18 h
+.4908 g 3155 3737 N -81 18 -81 -70 81 -18 h
+.4641 g 3074 3667 N -80 19 -81 -92 81 -18 h
+.4408 g 2994 3576 N -81 19 -80 -61 80 -19 h
+.4306 g 2913 3515 N -81 19 -81 -57 81 -19 h
+.4249 g 2832 3458 N -81 18 -81 -48 81 -19 h
+.4247 g 2751 3409 N -80 19 -81 -43 81 -18 h
+.429 g 2671 3367 N -81 18 -80 -37 80 -19 h
+.4368 g 2590 3329 N -81 18 -81 -33 81 -18 h
+.448 g 2509 3296 N -81 18 -81 -28 81 -18 h
+.4614 g 2428 3268 N -81 18 -80 -27 81 -18 h
+.4759 g 2348 3241 N -81 18 -81 -25 81 -18 h
+.4917 g 2267 3216 N -81 18 -81 -24 81 -18 h
+.5083 g 2186 3192 N -80 17 -81 -23 81 -18 h
+.5241 g 2106 3168 N -81 18 -80 -26 80 -17 h
+.5386 g 2025 3143 N -81 17 -81 -26 81 -18 h
+.552 g 1944 3116 N -81 17 -81 -29 81 -17 h
+.5632 g 1863 3087 N -80 17 -81 -33 81 -17 h
+.571 g 1783 3054 N -81 17 -80 -37 80 -17 h
+.5753 g 1702 3017 N -81 17 -81 -42 81 -17 h
+.5751 g 1621 2975 N -81 17 -81 -49 81 -17 h
+.5694 g 1540 2926 N -80 17 -81 -57 81 -17 h
+.5592 g 1460 2869 N -81 17 -80 -61 80 -17 h
+.5359 g 1379 2808 N -81 18 -81 -92 81 -17 h
+.5092 g 1298 2717 N -81 17 -81 -69 81 -18 h
+.4908 g 3236 3719 N -81 17 -81 -69 81 -18 h
+.4639 g 3155 3649 N -81 18 -81 -93 81 -17 h
+.4404 g 3074 3557 N -80 18 -81 -61 81 -18 h
+.4301 g 2994 3496 N -81 18 -80 -57 80 -18 h
+.4244 g 2913 3439 N -81 19 -81 -49 81 -18 h
+.4242 g 2832 3391 N -81 18 -81 -42 81 -19 h
+.4284 g 2751 3348 N -80 18 -81 -37 81 -18 h
+.4363 g 2671 3311 N -81 18 -80 -33 80 -18 h
+.4476 g 2590 3278 N -81 18 -81 -28 81 -18 h
+.4611 g 2509 3250 N -80 18 -81 -27 81 -18 h
+.4757 g 2429 3223 N -81 18 -80 -25 80 -18 h
+.4917 g 2348 3198 N -81 18 -81 -24 81 -18 h
+.5083 g 2267 3174 N -81 18 -81 -23 81 -18 h
+.5243 g 2186 3151 N -80 17 -81 -25 81 -18 h
+.5389 g 2106 3125 N -81 18 -80 -27 80 -17 h
+.5524 g 2025 3099 N -81 17 -81 -28 81 -18 h
+.5637 g 1944 3070 N -81 17 -81 -33 81 -17 h
+.5716 g 1863 3037 N -80 17 -81 -37 81 -17 h
+.5758 g 1783 3000 N -81 17 -80 -42 80 -17 h
+.5756 g 1702 2958 N -81 17 -81 -49 81 -17 h
+.5699 g 1621 2909 N -81 17 -81 -57 81 -17 h
+.5596 g 1540 2852 N -80 17 -81 -61 81 -17 h
+.5361 g 1460 2791 N -81 18 -80 -93 80 -17 h
+.5092 g 1379 2699 N -81 18 -81 -69 81 -18 h
+.4908 g 3317 3701 N -81 18 -80 -69 80 -18 h
+.4637 g 3236 3632 N -81 18 -81 -93 81 -18 h
+.4399 g 3155 3539 N -81 18 -81 -61 81 -18 h
+.4296 g 3074 3478 N -80 19 -81 -58 81 -18 h
+.4238 g 2994 3421 N -81 18 -80 -48 80 -19 h
+.4236 g 2913 3372 N -81 19 -81 -43 81 -18 h
+.4279 g 2832 3330 N -81 19 -81 -37 81 -19 h
+.4359 g 2751 3293 N -80 19 -81 -33 81 -19 h
+.4472 g 2671 3260 N -81 18 -80 -27 80 -19 h
+.4608 g 2590 3232 N -81 18 -81 -27 81 -18 h
+.4755 g 2509 3205 N -80 18 -81 -25 81 -18 h
+.4916 g 2429 3180 N -81 17 -80 -23 80 -18 h
+.5084 g 2348 3156 N -81 17 -81 -23 81 -17 h
+.5245 g 2267 3133 N -81 17 -81 -25 81 -17 h
+.5392 g 2186 3108 N -80 17 -81 -27 81 -17 h
+.5528 g 2106 3081 N -81 17 -80 -28 80 -17 h
+.5641 g 2025 3053 N -81 17 -81 -33 81 -17 h
+.5721 g 1944 3020 N -81 17 -81 -37 81 -17 h
+.5764 g 1863 2983 N -80 17 -81 -42 81 -17 h
+.5762 g 1783 2941 N -81 17 -80 -49 80 -17 h
+.5704 g 1702 2892 N -81 17 -81 -57 81 -17 h
+.5601 g 1621 2835 N -81 17 -81 -61 81 -17 h
+.5363 g 1540 2774 N -80 17 -81 -93 81 -17 h
+.5092 g 1460 2681 N -81 18 -80 -70 80 -17 h
+.4909 g 3397 3683 N -80 18 -81 -70 81 -17 h
+.4635 g 3317 3614 N -81 19 -80 -94 80 -18 h
+.4394 g 3236 3521 N -81 19 -81 -61 81 -19 h
+.429 g 3155 3460 N -81 18 -81 -57 81 -19 h
+.4232 g 3074 3402 N -80 19 -81 -49 81 -18 h
+.423 g 2994 3354 N -81 18 -80 -42 80 -19 h
+.4273 g 2913 3311 N -81 18 -81 -37 81 -18 h
+.4353 g 2832 3274 N -81 18 -81 -33 81 -18 h
+.4468 g 2751 3241 N -81 19 -80 -28 81 -18 h
+.4605 g 2671 3214 N -81 18 -81 -26 81 -19 h
+.4753 g 2590 3187 N -81 18 -81 -25 81 -18 h
+.4915 g 2509 3162 N -80 18 -81 -23 81 -18 h
+.5085 g 2429 3139 N -81 18 -80 -23 80 -18 h
+.5247 g 2348 3116 N -81 18 -81 -25 81 -18 h
+.5395 g 2267 3091 N -81 17 -81 -26 81 -18 h
+.5532 g 2186 3064 N -80 17 -81 -28 81 -17 h
+.5647 g 2106 3036 N -81 17 -80 -33 80 -17 h
+.5727 g 2025 3003 N -81 17 -81 -37 81 -17 h
+.577 g 1944 2966 N -81 17 -81 -42 81 -17 h
+.5768 g 1863 2924 N -80 17 -81 -49 81 -17 h
+.571 g 1783 2875 N -81 17 -80 -57 80 -17 h
+.5606 g 1702 2818 N -81 17 -81 -61 81 -17 h
+.5365 g 1621 2757 N -81 18 -81 -94 81 -17 h
+.5091 g 1540 2664 N -80 18 -81 -70 81 -18 h
+.4909 g 3478 3666 N -81 17 -81 -69 81 -18 h
+.4633 g 3397 3596 N -80 18 -81 -95 81 -17 h
+.4389 g 3317 3502 N -81 18 -80 -61 80 -18 h
+.4284 g 3236 3441 N -81 19 -81 -58 81 -18 h
+.4226 g 3155 3384 N -81 18 -81 -48 81 -19 h
+.4224 g 3074 3335 N -80 19 -81 -43 81 -18 h
+.4268 g 2994 3293 N -81 19 -80 -37 80 -19 h
+.4348 g 2913 3256 N -81 18 -81 -32 81 -19 h
+.4463 g 2832 3223 N -80 18 -81 -28 81 -18 h
+.4602 g 2752 3195 N -81 18 -80 -26 80 -18 h
+.4751 g 2671 3169 N -81 18 -81 -25 81 -18 h
+.4915 g 2590 3144 N -81 18 -81 -23 81 -18 h
+.5085 g 2509 3121 N -80 17 -81 -22 81 -18 h
+.5249 g 2429 3098 N -81 17 -80 -25 80 -17 h
+.5398 g 2348 3073 N -81 18 -81 -27 81 -17 h
+.5537 g 2267 3047 N -81 17 -81 -27 81 -18 h
+.5652 g 2186 3019 N -80 17 -81 -33 81 -17 h
+.5732 g 2106 2986 N -81 16 -80 -36 80 -17 h
+.5776 g 2025 2949 N -81 17 -81 -43 81 -16 h
+.5774 g 1944 2907 N -81 17 -81 -49 81 -17 h
+.5716 g 1863 2858 N -80 17 -81 -57 81 -17 h
+.5611 g 1783 2801 N -81 17 -80 -61 80 -17 h
+.5367 g 1702 2740 N -81 18 -81 -95 81 -17 h
+.5091 g 1621 2646 N -81 17 -81 -69 81 -18 h
+.4909 g 3559 3648 N -81 18 -81 -69 81 -18 h
+.463 g 3478 3579 N -81 18 -81 -95 81 -18 h
+.4384 g 3397 3484 N -80 19 -81 -62 81 -18 h
+.4278 g 3317 3423 N -81 18 -80 -57 80 -19 h
+.422 g 3236 3365 N -81 19 -81 -49 81 -18 h
+.4218 g 3155 3317 N -81 19 -81 -43 81 -19 h
+.4261 g 3074 3274 N -80 18 -81 -36 81 -19 h
+.4342 g 2994 3237 N -81 19 -80 -33 80 -18 h
+.4459 g 2913 3205 N -81 18 -81 -27 81 -19 h
+.4598 g 2832 3177 N -80 18 -81 -26 81 -18 h
+.4749 g 2752 3151 N -81 18 -80 -25 80 -18 h
+.4914 g 2671 3126 N -81 17 -81 -22 81 -18 h
+.5086 g 2590 3103 N -81 18 -81 -23 81 -17 h
+.5251 g 2509 3081 N -80 17 -81 -24 81 -18 h
+.5402 g 2429 3056 N -81 17 -80 -27 80 -17 h
+.5541 g 2348 3029 N -81 17 -81 -27 81 -17 h
+.5658 g 2267 3002 N -81 17 -81 -33 81 -17 h
+.5739 g 2186 2969 N -80 17 -81 -36 81 -17 h
+.5782 g 2106 2933 N -81 17 -80 -43 80 -17 h
+.578 g 2025 2890 N -81 17 -81 -49 81 -17 h
+.5722 g 1944 2841 N -81 17 -81 -57 81 -17 h
+.5616 g 1863 2784 N -80 17 -81 -61 81 -17 h
+.537 g 1783 2723 N -81 18 -80 -96 80 -17 h
+.5091 g 1702 2628 N -81 18 -81 -69 81 -18 h
+.4909 g 3640 3630 N -81 18 -80 -70 80 -17 h
+.4628 g 3559 3561 N -81 19 -81 -96 81 -18 h
+.4378 g 3478 3466 N -81 18 -81 -61 81 -19 h
+.4272 g 3397 3404 N -80 19 -81 -58 81 -18 h
+.4213 g 3317 3347 N -81 19 -80 -49 80 -19 h
+.4211 g 3236 3298 N -81 18 -81 -42 81 -19 h
+.4255 g 3155 3255 N -81 19 -81 -37 81 -18 h
+.4337 g 3074 3219 N -81 18 -80 -32 81 -19 h
+.4454 g 2994 3186 N -81 18 -81 -27 81 -18 h
+.4595 g 2913 3159 N -81 19 -81 -27 81 -18 h
+.4747 g 2832 3133 N -80 18 -81 -24 81 -19 h
+.4913 g 2752 3108 N -81 18 -80 -22 80 -18 h
+.5087 g 2671 3086 N -81 17 -81 -22 81 -18 h
+.5253 g 2590 3063 N -81 18 -81 -25 81 -17 h
+.5405 g 2509 3039 N -80 17 -81 -26 81 -18 h
+.5546 g 2429 3012 N -81 17 -80 -27 80 -17 h
+.5663 g 2348 2985 N -81 17 -81 -33 81 -17 h
+.5745 g 2267 2952 N -81 17 -81 -36 81 -17 h
+.5789 g 2186 2916 N -80 17 -81 -43 81 -17 h
+.5787 g 2106 2873 N -81 16 -80 -48 80 -17 h
+.5728 g 2025 2824 N -81 17 -81 -58 81 -16 h
+.5622 g 1944 2767 N -81 17 -81 -61 81 -17 h
+.5372 g 1863 2706 N -80 17 -81 -96 81 -17 h
+.5091 g 1783 2610 N -81 18 -80 -70 80 -17 h
+.4909 g 3720 3613 N -80 18 -81 -70 81 -18 h
+.4626 g 3640 3543 N -81 18 -80 -96 80 -18 h
+.4373 g 3559 3447 N -81 19 -81 -62 81 -18 h
+.4266 g 3478 3386 N -81 18 -81 -57 81 -19 h
+.4206 g 3397 3328 N -80 18 -81 -49 81 -18 h
+.4204 g 3317 3279 N -81 19 -80 -43 80 -18 h
+.4249 g 3236 3237 N -81 18 -81 -36 81 -19 h
+.4331 g 3155 3200 N -80 19 -81 -33 81 -18 h
+.4449 g 3075 3168 N -81 19 -80 -27 80 -19 h
+.4591 g 2994 3141 N -81 18 -81 -26 81 -19 h
+.4744 g 2913 3114 N -81 18 -81 -24 81 -18 h
+.4912 g 2832 3090 N -80 18 -81 -22 81 -18 h
+.5088 g 2752 3068 N -81 18 -80 -22 80 -18 h
+.5256 g 2671 3046 N -81 17 -81 -24 81 -18 h
+.5409 g 2590 3021 N -81 17 -81 -26 81 -17 h
+.5551 g 2509 2995 N -80 17 -81 -27 81 -17 h
+.5669 g 2429 2968 N -81 16 -80 -32 80 -17 h
+.5751 g 2348 2935 N -81 17 -81 -37 81 -16 h
+.5796 g 2267 2899 N -81 16 -81 -42 81 -17 h
+.5794 g 2186 2856 N -80 17 -81 -49 81 -16 h
+.5734 g 2106 2808 N -81 17 -80 -58 80 -17 h
+.5627 g 2025 2750 N -81 17 -81 -61 81 -17 h
+.5374 g 1944 2689 N -81 18 -81 -97 81 -17 h
+.5091 g 1863 2593 N -80 18 -81 -70 81 -18 h
+.4909 g 3801 3595 N -81 17 -81 -69 81 -18 h
+.4623 g 3720 3525 N -80 19 -81 -98 81 -17 h
+.4367 g 3640 3429 N -81 18 -80 -61 80 -19 h
+.426 g 3559 3367 N -81 19 -81 -58 81 -18 h
+.42 g 3478 3310 N -81 19 -81 -49 81 -19 h
+.4197 g 3397 3261 N -81 18 -80 -42 81 -19 h
+.4242 g 3317 3218 N -81 19 -81 -37 81 -18 h
+.4325 g 3236 3182 N -81 18 -81 -32 81 -19 h
+.4444 g 3155 3149 N -80 18 -81 -27 81 -18 h
+.4587 g 3075 3122 N -81 18 -80 -26 80 -18 h
+.4742 g 2994 3096 N -81 18 -81 -24 81 -18 h
+.4912 g 2913 3072 N -81 18 -81 -22 81 -18 h
+.5088 g 2832 3050 N -80 18 -81 -22 81 -18 h
+.5258 g 2752 3028 N -81 17 -80 -23 80 -18 h
+.5413 g 2671 3004 N -81 17 -81 -26 81 -17 h
+.5556 g 2590 2978 N -81 17 -81 -27 81 -17 h
+.5675 g 2509 2951 N -80 17 -81 -32 81 -17 h
+.5758 g 2429 2919 N -81 17 -80 -37 80 -17 h
+.5803 g 2348 2882 N -81 17 -81 -42 81 -17 h
+.58 g 2267 2840 N -81 17 -81 -49 81 -17 h
+.574 g 2186 2791 N -80 17 -81 -58 81 -17 h
+.5633 g 2106 2733 N -81 17 -80 -61 80 -17 h
+.5377 g 2025 2672 N -81 18 -81 -98 81 -17 h
+.5091 g 1944 2575 N -81 17 -81 -69 81 -18 h
+.491 g 3882 3577 N -81 18 -81 -69 81 -18 h
+.4621 g 3801 3508 N -81 18 -81 -98 81 -18 h
+.4362 g 3720 3410 N -80 19 -81 -62 81 -18 h
+.4254 g 3640 3349 N -81 19 -80 -58 80 -19 h
+.4193 g 3559 3291 N -81 19 -81 -49 81 -19 h
+.419 g 3478 3242 N -80 19 -81 -42 81 -19 h
+.4235 g 3398 3200 N -81 18 -80 -36 80 -19 h
+.4319 g 3317 3163 N -81 19 -81 -33 81 -18 h
+.4439 g 3236 3131 N -81 18 -81 -26 81 -19 h
+.4584 g 3155 3104 N -80 18 -81 -26 81 -18 h
+.474 g 3075 3078 N -81 18 -80 -24 80 -18 h
+.4911 g 2994 3054 N -81 17 -81 -21 81 -18 h
+.5089 g 2913 3032 N -81 17 -81 -22 81 -17 h
+.526 g 2832 3010 N -80 18 -81 -24 81 -17 h
+.5416 g 2752 2987 N -81 17 -80 -25 80 -18 h
+.5561 g 2671 2961 N -81 17 -81 -27 81 -17 h
+.5681 g 2590 2934 N -81 17 -81 -32 81 -17 h
+.5765 g 2509 2902 N -80 17 -81 -37 81 -17 h
+.581 g 2429 2865 N -81 17 -80 -42 80 -17 h
+.5807 g 2348 2823 N -81 17 -81 -49 81 -17 h
+.5746 g 2267 2774 N -81 17 -81 -58 81 -17 h
+.5638 g 2186 2716 N -80 17 -81 -61 81 -17 h
+.5379 g 2106 2655 N -81 18 -80 -99 80 -17 h
+.509 g 2025 2557 N -81 18 -81 -69 81 -18 h
+.491 g 3963 3559 N -81 18 -80 -70 80 -17 h
+.4618 g 3882 3490 N -81 19 -81 -99 81 -18 h
+.4356 g 3801 3392 N -81 18 -81 -61 81 -19 h
+.4247 g 3720 3330 N -80 18 -81 -58 81 -18 h
+.4186 g 3640 3272 N -81 18 -80 -49 80 -18 h
+.4183 g 3559 3223 N -81 19 -81 -43 81 -18 h
+.4229 g 3478 3181 N -80 19 -81 -36 81 -19 h
+.4313 g 3398 3145 N -81 18 -80 -32 80 -19 h
+.4435 g 3317 3112 N -81 19 -81 -27 81 -18 h
+.458 g 3236 3086 N -81 18 -81 -25 81 -19 h
+.4737 g 3155 3060 N -80 18 -81 -24 81 -18 h
+.491 g 3075 3036 N -81 18 -80 -21 80 -18 h
+.509 g 2994 3015 N -81 18 -81 -22 81 -18 h
+.5263 g 2913 2993 N -81 17 -81 -23 81 -18 h
+.542 g 2832 2969 N -80 18 -81 -26 81 -17 h
+.5565 g 2752 2944 N -81 17 -80 -26 80 -18 h
+.5687 g 2671 2917 N -81 17 -81 -32 81 -17 h
+.5771 g 2590 2885 N -81 16 -81 -36 81 -17 h
+.5817 g 2509 2848 N -80 17 -81 -43 81 -16 h
+.5814 g 2429 2806 N -81 17 -80 -49 80 -17 h
+.5753 g 2348 2757 N -81 17 -81 -58 81 -17 h
+.5644 g 2267 2699 N -81 18 -81 -62 81 -17 h
+.5382 g 2186 2638 N -80 18 -81 -99 81 -18 h
+.509 g 2106 2539 N -81 18 -80 -69 80 -18 h
+.491 g 4043 3542 N -80 17 -81 -69 81 -18 h
+.4616 g 3963 3472 N -81 18 -80 -100 80 -17 h
+.435 g 3882 3373 N -81 19 -81 -62 81 -18 h
+.4241 g 3801 3312 N -81 19 -81 -58 81 -19 h
+.4179 g 3720 3254 N -81 19 -80 -49 81 -19 h
+.4177 g 3640 3205 N -81 18 -81 -42 81 -19 h
+.4222 g 3559 3162 N -81 19 -81 -37 81 -18 h
+.4308 g 3478 3126 N -80 18 -81 -31 81 -19 h
+.443 g 3398 3094 N -81 18 -80 -27 80 -18 h
+.4577 g 3317 3067 N -81 18 -81 -25 81 -18 h
+.4735 g 3236 3042 N -81 17 -81 -23 81 -18 h
+.491 g 3155 3018 N -80 18 -81 -22 81 -17 h
+.509 g 3075 2997 N -81 17 -80 -21 80 -18 h
+.5265 g 2994 2975 N -81 17 -81 -23 81 -17 h
+.5423 g 2913 2952 N -81 17 -81 -26 81 -17 h
+.557 g 2832 2926 N -80 17 -81 -26 81 -17 h
+.5692 g 2752 2900 N -81 17 -80 -32 80 -17 h
+.5778 g 2671 2868 N -81 17 -81 -36 81 -17 h
+.5823 g 2590 2832 N -81 17 -81 -43 81 -17 h
+.5821 g 2509 2789 N -80 17 -81 -49 81 -17 h
+.5759 g 2429 2740 N -81 17 -80 -58 80 -17 h
+.565 g 2348 2682 N -81 17 -81 -62 81 -17 h
+.5384 g 2267 2620 N -81 17 -81 -99 81 -17 h
+.509 g 2186 2521 N -80 18 -81 -70 81 -17 h
+.491 g 4124 3524 N -81 18 -81 -69 81 -18 h
+.4613 g 4043 3455 N -80 18 -81 -100 81 -18 h
+.4345 g 3963 3355 N -81 18 -80 -62 80 -18 h
+.4235 g 3882 3293 N -81 18 -81 -58 81 -18 h
+.4172 g 3801 3235 N -80 18 -81 -49 81 -18 h
+.417 g 3721 3186 N -81 19 -80 -43 80 -18 h
+.4216 g 3640 3144 N -81 18 -81 -36 81 -19 h
+.4303 g 3559 3107 N -81 19 -81 -32 81 -18 h
+.4426 g 3478 3076 N -80 18 -81 -26 81 -19 h
+.4574 g 3398 3049 N -81 18 -80 -25 80 -18 h
+.4733 g 3317 3024 N -81 18 -81 -23 81 -18 h
+.4909 g 3236 3001 N -81 18 -81 -22 81 -18 h
+.5091 g 3155 2979 N -80 18 -81 -21 81 -18 h
+.5267 g 3075 2958 N -81 18 -80 -23 80 -18 h
+.5426 g 2994 2935 N -81 17 -81 -25 81 -18 h
+.5574 g 2913 2909 N -81 17 -81 -26 81 -17 h
+.5697 g 2832 2883 N -80 17 -81 -32 81 -17 h
+.5784 g 2752 2851 N -81 17 -80 -36 80 -17 h
+.583 g 2671 2815 N -81 17 -81 -43 81 -17 h
+.5828 g 2590 2772 N -81 17 -81 -49 81 -17 h
+.5765 g 2509 2723 N -80 17 -81 -58 81 -17 h
+.5655 g 2429 2665 N -81 17 -80 -62 80 -17 h
+.5387 g 2348 2603 N -81 18 -81 -100 81 -17 h
+.509 g 2267 2504 N -81 17 -81 -69 81 -18 h
+.491 g 4205 3506 N -81 18 -81 -69 81 -18 h
+.461 g 4124 3437 N -81 19 -81 -101 81 -18 h
+.4339 g 4043 3337 N -80 19 -81 -62 81 -19 h
+.4229 g 3963 3275 N -81 19 -80 -58 80 -19 h
+.4166 g 3882 3217 N -81 19 -81 -49 81 -19 h
+.4164 g 3801 3168 N -80 18 -81 -42 81 -19 h
+.4211 g 3721 3125 N -81 18 -80 -36 80 -18 h
+.4298 g 3640 3089 N -81 18 -81 -32 81 -18 h
+.4423 g 3559 3057 N -81 18 -81 -26 81 -18 h
+.4571 g 3478 3031 N -80 18 -81 -25 81 -18 h
+.4732 g 3398 3006 N -81 18 -80 -23 80 -18 h
+.4909 g 3317 2983 N -81 17 -81 -21 81 -18 h
+.5091 g 3236 2961 N -81 17 -81 -21 81 -17 h
+.5268 g 3155 2940 N -80 17 -81 -23 81 -17 h
+.5429 g 3075 2917 N -81 18 -80 -26 80 -17 h
+.5577 g 2994 2892 N -81 18 -81 -26 81 -18 h
+.5702 g 2913 2866 N -81 17 -81 -31 81 -18 h
+.5789 g 2832 2834 N -80 17 -81 -36 81 -17 h
+.5836 g 2752 2798 N -81 16 -80 -42 80 -17 h
+.5834 g 2671 2755 N -81 16 -81 -49 81 -16 h
+.5771 g 2590 2706 N -81 17 -81 -59 81 -16 h
+.5661 g 2509 2648 N -80 17 -81 -62 81 -17 h
+.539 g 2429 2586 N -81 18 -80 -101 80 -17 h
+.509 g 2348 2486 N -81 18 -81 -69 81 -18 h
+.491 g 4286 3488 N -81 17 -80 -69 80 -17 h
+.4608 g 4205 3419 N -81 18 -81 -102 81 -17 h
+.4334 g 4124 3318 N -81 18 -81 -62 81 -18 h
+.4222 g 4043 3256 N -81 19 -80 -59 81 -18 h
+.4159 g 3963 3198 N -81 19 -81 -49 81 -19 h
+.4158 g 3882 3149 N -81 19 -81 -42 81 -19 h
+.4206 g 3801 3107 N -80 19 -81 -36 81 -19 h
+.4294 g 3721 3071 N -81 18 -80 -31 80 -19 h
+.442 g 3640 3039 N -81 18 -81 -26 81 -18 h
+.4569 g 3559 3013 N -81 18 -81 -25 81 -18 h
+.4731 g 3478 2988 N -80 18 -81 -23 81 -18 h
+.4908 g 3398 2965 N -81 18 -80 -21 80 -18 h
+.5092 g 3317 2944 N -81 18 -81 -21 81 -18 h
+.5269 g 3236 2923 N -81 18 -81 -23 81 -18 h
+.5431 g 3155 2900 N -80 17 -81 -25 81 -18 h
+.558 g 3075 2874 N -81 17 -80 -26 80 -17 h
+.5706 g 2994 2848 N -81 17 -81 -31 81 -17 h
+.5794 g 2913 2817 N -81 17 -81 -36 81 -17 h
+.5842 g 2832 2781 N -80 17 -81 -42 81 -17 h
+.5841 g 2752 2739 N -81 17 -80 -49 80 -17 h
+.5778 g 2671 2690 N -81 17 -81 -59 81 -17 h
+.5666 g 2590 2631 N -81 17 -81 -62 81 -17 h
+.5392 g 2509 2569 N -80 18 -81 -102 81 -17 h
+.509 g 2429 2468 N -81 18 -80 -69 80 -18 h
+.491 g 4366 3471 N -80 18 -81 -69 81 -18 h
+.4605 g 4286 3402 N -81 19 -80 -103 80 -18 h
+.4328 g 4205 3300 N -81 19 -81 -62 81 -19 h
+.4216 g 4124 3238 N -80 18 -81 -58 81 -19 h
+.4153 g 4044 3179 N -81 18 -80 -49 80 -18 h
+.4153 g 3963 3130 N -81 18 -81 -42 81 -18 h
+.4202 g 3882 3088 N -81 18 -81 -36 81 -18 h
+.4292 g 3801 3052 N -80 18 -81 -31 81 -18 h
+.4419 g 3721 3021 N -81 18 -80 -26 80 -18 h
+.4569 g 3640 2995 N -81 18 -81 -25 81 -18 h
+.4731 g 3559 2970 N -81 18 -81 -23 81 -18 h
+.4908 g 3478 2947 N -80 18 -81 -21 81 -18 h
+.5092 g 3398 2926 N -81 18 -80 -21 80 -18 h
+.5269 g 3317 2905 N -81 18 -81 -23 81 -18 h
+.5431 g 3236 2882 N -81 18 -81 -25 81 -18 h
+.5581 g 3155 2857 N -80 18 -81 -26 81 -18 h
+.5708 g 3075 2831 N -81 18 -80 -31 80 -18 h
+.5798 g 2994 2800 N -81 17 -81 -35 81 -18 h
+.5847 g 2913 2764 N -81 17 -81 -42 81 -17 h
+.5847 g 2832 2722 N -80 17 -81 -49 81 -17 h
+.5784 g 2752 2673 N -81 17 -80 -59 80 -17 h
+.5672 g 2671 2614 N -81 17 -81 -62 81 -17 h
+.5395 g 2590 2552 N -81 17 -81 -102 81 -17 h
+.509 g 2509 2450 N -80 17 -81 -69 81 -17 h
+.4911 g 4447 3453 N -81 18 -81 -69 81 -18 h
+.4603 g 4366 3384 N -80 18 -81 -103 81 -18 h
+.4323 g 4286 3281 N -81 18 -80 -62 80 -18 h
+.4211 g 4205 3219 N -81 19 -81 -59 81 -18 h
+.4148 g 4124 3161 N -80 18 -81 -48 81 -19 h
+.4148 g 4044 3112 N -81 18 -80 -42 80 -18 h
+.4199 g 3963 3070 N -81 18 -81 -36 81 -18 h
+.429 g 3882 3034 N -81 17 -81 -30 81 -18 h
+.4419 g 3801 3003 N -80 17 -81 -26 81 -17 h
+.4569 g 3721 2977 N -81 17 -80 -25 80 -17 h
+.4731 g 3640 2952 N -81 17 -81 -23 81 -17 h
+.4908 g 3559 2929 N -81 17 -81 -21 81 -17 h
+.5092 g 3478 2908 N -80 17 -81 -21 81 -17 h
+.5269 g 3398 2887 N -81 17 -80 -23 80 -17 h
+.5431 g 3317 2864 N -81 17 -81 -25 81 -17 h
+.5581 g 3236 2839 N -81 17 -81 -26 81 -17 h
+.571 g 3155 2813 N -80 17 -81 -31 81 -17 h
+.5801 g 3075 2782 N -81 18 -80 -36 80 -17 h
+.5852 g 2994 2747 N -81 17 -81 -41 81 -18 h
+.5852 g 2913 2705 N -81 17 -81 -49 81 -17 h
+.5789 g 2832 2656 N -80 17 -81 -59 81 -17 h
+.5677 g 2752 2597 N -81 17 -80 -62 80 -17 h
+.5397 g 2671 2535 N -81 18 -81 -103 81 -17 h
+.5089 g 2590 2433 N -81 18 -81 -69 81 -18 h
+.4911 g 4528 3435 N -81 17 -81 -69 81 -17 h
+.4601 g 4447 3366 N -81 19 -81 -105 81 -17 h
+.4318 g 4366 3263 N -81 18 -80 -61 81 -19 h
+.4206 g 4286 3201 N -81 18 -81 -59 81 -18 h
+.4143 g 4205 3142 N -81 19 -81 -49 81 -18 h
+.4145 g 4124 3094 N -80 18 -81 -41 81 -19 h
+.4197 g 4044 3052 N -81 18 -80 -36 80 -18 h
+.429 g 3963 3016 N -81 18 -81 -30 81 -18 h
+.442 g 3882 2986 N -81 18 -81 -26 81 -18 h
+.4571 g 3801 2960 N -80 18 -81 -25 81 -18 h
+.4732 g 3721 2935 N -81 18 -80 -23 80 -18 h
+.4908 g 3640 2912 N -81 18 -81 -21 81 -18 h
+.5092 g 3559 2891 N -81 18 -81 -21 81 -18 h
+.5268 g 3478 2870 N -80 18 -81 -23 81 -18 h
+.5429 g 3398 2847 N -81 19 -80 -26 80 -18 h
+.558 g 3317 2822 N -81 18 -81 -25 81 -19 h
+.571 g 3236 2796 N -81 18 -81 -31 81 -18 h
+.5803 g 3155 2765 N -80 17 -81 -35 81 -18 h
+.5855 g 3075 2729 N -81 18 -80 -42 80 -17 h
+.5857 g 2994 2688 N -81 17 -81 -48 81 -18 h
+.5794 g 2913 2639 N -81 17 -81 -59 81 -17 h
+.5682 g 2832 2580 N -80 17 -81 -62 81 -17 h
+.5399 g 2752 2518 N -81 18 -80 -104 80 -17 h
+.5089 g 2671 2415 N -81 18 -81 -69 81 -18 h
+.4911 g 4609 3418 N -81 18 -80 -69 80 -18 h
+.4599 g 4528 3349 N -81 18 -81 -105 81 -18 h
+.4314 g 4447 3244 N -80 19 -81 -62 81 -18 h
+.4202 g 4367 3183 N -81 18 -80 -58 80 -19 h
+.414 g 4286 3124 N -81 18 -81 -49 81 -18 h
+.4143 g 4205 3075 N -81 18 -81 -41 81 -18 h
+.4196 g 4124 3034 N -80 17 -81 -35 81 -18 h
+.4291 g 4044 2998 N -81 17 -80 -30 80 -17 h
+.4422 g 3963 2968 N -81 17 -81 -26 81 -17 h
+.4574 g 3882 2942 N -81 17 -81 -25 81 -17 h
+.4734 g 3801 2917 N -80 18 -81 -24 81 -17 h
+.4909 g 3721 2894 N -81 18 -80 -21 80 -18 h
+.5091 g 3640 2873 N -81 18 -81 -21 81 -18 h
+.5266 g 3559 2852 N -81 19 -81 -24 81 -18 h
+.5426 g 3478 2829 N -80 18 -81 -25 81 -19 h
+.5578 g 3398 2803 N -81 18 -80 -25 80 -18 h
+.5709 g 3317 2778 N -81 18 -81 -31 81 -18 h
+.5804 g 3236 2747 N -81 18 -81 -35 81 -18 h
+.5857 g 3155 2712 N -80 17 -81 -41 81 -18 h
+.586 g 3075 2670 N -81 18 -80 -49 80 -17 h
+.5798 g 2994 2622 N -81 17 -81 -58 81 -18 h
+.5686 g 2913 2563 N -81 17 -81 -62 81 -17 h
+.5401 g 2832 2501 N -81 18 -80 -105 81 -17 h
+.5089 g 2752 2397 N -81 18 -81 -69 81 -18 h
+.4912 g 4689 3400 N -81 17 -80 -68 81 -18 h
+.4599 g 4609 3331 N -81 18 -81 -106 81 -17 h
+.4311 g 4528 3226 N -81 17 -81 -61 81 -18 h
+.4199 g 4447 3164 N -80 18 -81 -59 81 -17 h
+.4139 g 4367 3106 N -81 17 -80 -48 80 -18 h
+.4144 g 4286 3057 N -81 17 -81 -41 81 -17 h
+.4199 g 4205 3016 N -81 17 -81 -35 81 -17 h
+.4295 g 4124 2981 N -80 17 -81 -30 81 -17 h
+.4426 g 4044 2951 N -81 17 -80 -26 80 -17 h
+.4577 g 3963 2925 N -81 17 -81 -25 81 -17 h
+.4736 g 3882 2900 N -81 17 -81 -24 81 -17 h
+.4909 g 3801 2876 N -80 18 -81 -22 81 -17 h
+.5091 g 3721 2855 N -81 18 -80 -21 80 -18 h
+.5264 g 3640 2834 N -81 18 -81 -24 81 -18 h
+.5423 g 3559 2810 N -81 18 -81 -25 81 -18 h
+.5574 g 3478 2785 N -80 19 -81 -26 81 -18 h
+.5705 g 3398 2760 N -81 18 -80 -30 80 -19 h
+.5801 g 3317 2729 N -81 18 -81 -35 81 -18 h
+.5856 g 3236 2694 N -81 18 -81 -41 81 -18 h
+.5861 g 3155 2653 N -80 17 -81 -48 81 -18 h
+.5801 g 3075 2604 N -81 18 -80 -59 80 -17 h
+.5689 g 2994 2546 N -81 17 -81 -61 81 -18 h
+.5401 g 2913 2484 N -80 18 -81 -106 81 -17 h
+.5088 g 2833 2379 N -81 17 -80 -68 80 -18 h
+.4913 g 4770 3382 N -80 18 -81 -68 81 -18 h
+.4599 g 4690 3314 N -81 17 -80 -105 80 -18 h
+.4311 g 4609 3208 N -81 18 -81 -62 81 -17 h
+.4201 g 4528 3147 N -81 17 -81 -58 81 -18 h
+.4142 g 4447 3088 N -80 17 -81 -48 81 -17 h
+.4149 g 4367 3040 N -81 17 -80 -41 80 -17 h
+.4205 g 4286 2999 N -81 17 -81 -35 81 -17 h
+.4302 g 4205 2964 N -81 17 -81 -30 81 -17 h
+.4433 g 4124 2934 N -80 17 -81 -26 81 -17 h
+.4582 g 4044 2908 N -81 18 -80 -26 80 -17 h
+.4739 g 3963 2883 N -81 17 -81 -23 81 -18 h
+.4911 g 3882 2859 N -81 17 -81 -22 81 -17 h
+.5089 g 3801 2837 N -80 18 -81 -22 81 -17 h
+.5261 g 3721 2816 N -81 18 -80 -24 80 -18 h
+.5418 g 3640 2792 N -81 19 -81 -26 81 -18 h
+.5567 g 3559 2767 N -81 19 -81 -26 81 -19 h
+.5698 g 3478 2741 N -80 19 -81 -30 81 -19 h
+.5795 g 3398 2711 N -81 19 -80 -35 80 -19 h
+.5851 g 3317 2676 N -81 19 -81 -41 81 -19 h
+.5858 g 3236 2635 N -81 19 -81 -48 81 -19 h
+.5799 g 3155 2587 N -80 18 -81 -58 81 -19 h
+.5689 g 3075 2528 N -81 18 -80 -61 80 -18 h
+.5401 g 2994 2467 N -81 18 -81 -106 81 -18 h
+.5087 g 2913 2361 N -80 18 -81 -68 81 -18 h
+.4915 g 4851 3364 N -81 17 -81 -68 81 -17 h
+.4603 g 4770 3296 N -80 17 -81 -105 81 -17 h
+.4315 g 4690 3191 N -81 17 -80 -62 80 -17 h
+.4207 g 4609 3129 N -81 16 -81 -57 81 -17 h
+.415 g 4528 3071 N -81 16 -81 -48 81 -16 h
+.416 g 4447 3023 N -80 15 -81 -40 81 -16 h
+.4217 g 4367 2982 N -81 15 -80 -35 80 -15 h
+.4313 g 4286 2947 N -81 16 -81 -31 81 -15 h
+.4442 g 4205 2917 N -81 16 -81 -26 81 -16 h
+.4587 g 4124 2891 N -80 17 -81 -27 81 -16 h
+.4742 g 4044 2865 N -81 18 -80 -24 80 -17 h
+.4912 g 3963 2842 N -81 18 -81 -22 81 -18 h
+.5088 g 3882 2820 N -81 18 -81 -22 81 -18 h
+.5258 g 3801 2798 N -80 18 -81 -24 81 -18 h
+.5413 g 3721 2774 N -81 19 -80 -27 80 -18 h
+.5558 g 3640 2748 N -81 19 -81 -26 81 -19 h
+.5687 g 3559 2722 N -81 20 -81 -31 81 -19 h
+.5783 g 3478 2692 N -80 20 -81 -35 81 -20 h
+.584 g 3398 2657 N -81 19 -80 -40 80 -20 h
+.585 g 3317 2616 N -81 19 -81 -48 81 -19 h
+.5793 g 3236 2568 N -81 19 -81 -58 81 -19 h
+.5685 g 3155 2510 N -81 19 -80 -61 81 -19 h
+.5397 g 3075 2449 N -81 18 -81 -105 81 -19 h
+.5085 g 2994 2343 N -81 18 -81 -68 81 -18 h
+.4918 g 4932 3347 N -81 17 -81 -67 81 -18 h
+.4609 g 4851 3279 N -81 17 -81 -105 81 -17 h
+.4324 g 4770 3174 N -80 15 -81 -60 81 -17 h
+.422 g 4690 3112 N -81 15 -80 -57 80 -15 h
+.4167 g 4609 3055 N -81 15 -81 -48 81 -15 h
+.4179 g 4528 3007 N -81 15 -81 -40 81 -15 h
+.4237 g 4447 2967 N -80 15 -81 -35 81 -15 h
+.4331 g 4367 2932 N -81 15 -80 -31 80 -15 h
+.4457 g 4286 2901 N -81 16 -81 -27 81 -15 h
+.4595 g 4205 2875 N -81 17 -81 -28 81 -16 h
+.4745 g 4124 2848 N -80 17 -81 -24 81 -17 h
+.4914 g 4044 2824 N -81 18 -80 -23 80 -17 h
+.5086 g 3963 2802 N -81 19 -81 -23 81 -18 h
+.5255 g 3882 2780 N -81 18 -81 -23 81 -19 h
+.5405 g 3801 2756 N -80 19 -81 -28 81 -18 h
+.5543 g 3721 2729 N -81 21 -80 -28 80 -19 h
+.5669 g 3640 2703 N -81 21 -81 -31 81 -21 h
+.5763 g 3559 2672 N -81 21 -81 -35 81 -21 h
+.5821 g 3478 2637 N -80 21 -81 -40 81 -21 h
+.5833 g 3398 2597 N -81 20 -80 -47 80 -21 h
+.578 g 3317 2549 N -81 19 -81 -57 81 -20 h
+.5676 g 3236 2491 N -80 19 -81 -61 81 -19 h
+.5391 g 3156 2430 N -81 19 -80 -105 80 -19 h
+.5082 g 3075 2325 N -81 18 -81 -67 81 -19 h
+.4922 g 5013 3329 N -81 16 -80 -65 80 -18 h
+.462 g 4932 3262 N -81 15 -81 -104 81 -16 h
+.4341 g 4851 3157 N -81 15 -81 -60 81 -15 h
+.4244 g 4770 3097 N -80 14 -81 -56 81 -15 h
+.4197 g 4690 3040 N -81 12 -80 -46 80 -14 h
+.4211 g 4609 2992 N -81 12 -81 -40 81 -12 h
+.4268 g 4528 2952 N -81 13 -81 -36 81 -12 h
+.4359 g 4447 2917 N -80 14 -81 -32 81 -13 h
+.4479 g 4367 2886 N -81 15 -80 -28 80 -14 h
+.4609 g 4286 2859 N -81 16 -81 -29 81 -15 h
+.4752 g 4205 2831 N -81 17 -81 -25 81 -16 h
+.4916 g 4124 2807 N -80 18 -81 -24 81 -17 h
+.5084 g 4044 2784 N -81 18 -80 -23 80 -18 h
+.5248 g 3963 2761 N -81 20 -81 -25 81 -18 h
+.5391 g 3882 2738 N -81 21 -81 -29 81 -20 h
+.5521 g 3801 2710 N -80 21 -81 -28 81 -21 h
+.5641 g 3721 2682 N -81 22 -80 -32 80 -21 h
+.5732 g 3640 2651 N -81 23 -81 -36 81 -22 h
+.5789 g 3559 2616 N -81 23 -81 -40 81 -23 h
+.5803 g 3478 2576 N -80 22 -81 -46 81 -23 h
+.5756 g 3398 2529 N -81 21 -80 -56 80 -22 h
+.5659 g 3317 2472 N -81 20 -81 -60 81 -21 h
+.538 g 3236 2411 N -80 19 -81 -104 81 -20 h
+.5078 g 3156 2306 N -81 17 -80 -65 80 -19 h
+.4928 g 5093 3311 N -80 16 -81 -63 81 -18 h
+.4636 g 5013 3246 N -81 15 -80 -103 80 -16 h
+.4369 g 4932 3142 N -81 12 -81 -57 81 -15 h
+.4282 g 4851 3082 N -81 11 -81 -55 81 -12 h
+.4243 g 4770 3026 N -80 10 -81 -45 81 -11 h
+.4261 g 4690 2980 N -81 10 -80 -40 80 -10 h
+.4316 g 4609 2940 N -81 10 -81 -36 81 -10 h
+.4401 g 4528 2904 N -81 11 -81 -33 81 -10 h
+.4513 g 4447 2872 N -80 13 -81 -30 81 -11 h
+.4632 g 4367 2844 N -81 15 -80 -31 80 -13 h
+.4766 g 4286 2815 N -81 16 -81 -26 81 -15 h
+.492 g 4205 2790 N -81 17 -81 -25 81 -16 h
+.508 g 4124 2766 N -80 19 -81 -25 81 -17 h
+.5234 g 4044 2743 N -81 21 -80 -27 80 -19 h
+.5368 g 3963 2718 N -81 23 -81 -31 81 -21 h
+.5487 g 3882 2689 N -81 24 -81 -29 81 -23 h
+.5599 g 3801 2661 N -80 25 -81 -33 81 -24 h
+.5684 g 3721 2629 N -81 26 -80 -37 80 -25 h
+.5739 g 3640 2593 N -81 26 -81 -40 81 -26 h
+.5757 g 3559 2553 N -81 25 -81 -45 81 -26 h
+.5718 g 3478 2507 N -81 23 -80 -54 81 -25 h
+.5631 g 3398 2451 N -81 21 -81 -58 81 -23 h
+.5364 g 3317 2391 N -81 19 -81 -102 81 -21 h
+.5072 g 3236 2287 N -80 18 -81 -64 81 -19 h
+.4935 g 5174 3293 N -81 16 -81 -62 81 -17 h
+.466 g 5093 3230 N -80 12 -81 -99 81 -16 h
+.4409 g 5013 3127 N -81 10 -80 -55 80 -12 h
+.4339 g 4932 3070 N -81 7 -81 -52 81 -10 h
+.4312 g 4851 3015 N -81 6 -81 -44 81 -7 h
+.4335 g 4770 2970 N -80 6 -81 -40 81 -6 h
+.4388 g 4690 2930 N -81 7 -80 -37 80 -6 h
+.4464 g 4609 2894 N -81 9 -81 -35 81 -7 h
+.4565 g 4528 2861 N -81 10 -81 -31 81 -9 h
+.4673 g 4447 2831 N -80 12 -81 -33 81 -10 h
+.4792 g 4367 2800 N -81 15 -80 -29 80 -12 h
+.4929 g 4286 2774 N -81 18 -81 -28 81 -15 h
+.5071 g 4205 2749 N -81 21 -81 -28 81 -18 h
+.5208 g 4124 2724 N -80 23 -81 -29 81 -21 h
+.5327 g 4044 2697 N -81 25 -80 -33 80 -23 h
+.5435 g 3963 2666 N -81 27 -81 -31 81 -25 h
+.5536 g 3882 2637 N -81 29 -81 -35 81 -27 h
+.5612 g 3801 2604 N -80 29 -81 -37 81 -29 h
+.5665 g 3721 2567 N -81 29 -80 -40 80 -29 h
+.5688 g 3640 2527 N -81 28 -81 -44 81 -29 h
+.5661 g 3559 2482 N -80 26 -81 -52 81 -28 h
+.5591 g 3479 2428 N -81 23 -80 -55 80 -26 h
+.534 g 3398 2370 N -81 20 -81 -99 81 -23 h
+.5065 g 3317 2268 N -81 18 -81 -62 81 -20 h
+.4946 g 5255 3276 N -81 14 -81 -58 81 -18 h
+.4695 g 5174 3214 N -81 11 -81 -96 81 -14 h
+.4468 g 5093 3115 N -80 7 -81 -51 81 -11 h
+.4419 g 5013 3060 N -81 4 -80 -49 80 -7 h
+.4409 g 4932 3008 N -81 2 -81 -42 81 -4 h
+.444 g 4851 2964 N -81 1 -81 -39 81 -2 h
+.4492 g 4770 2924 N -80 2 -81 -38 81 -1 h
+.456 g 4690 2887 N -81 3 -80 -36 80 -2 h
+.4647 g 4609 2852 N -81 6 -81 -34 81 -3 h
+.4739 g 4528 2821 N -81 8 -81 -35 81 -6 h
+.4835 g 4447 2788 N -80 13 -81 -34 81 -8 h
+.4944 g 4367 2759 N -81 18 -80 -33 80 -13 h
+.5056 g 4286 2731 N -81 23 -81 -33 81 -18 h
+.5165 g 4205 2703 N -81 27 -81 -33 81 -23 h
+.5261 g 4124 2674 N -80 30 -81 -36 81 -27 h
+.5353 g 4044 2641 N -81 32 -80 -33 80 -30 h
+.544 g 3963 2610 N -81 33 -81 -36 81 -32 h
+.5508 g 3882 2575 N -81 34 -81 -38 81 -33 h
+.556 g 3801 2538 N -80 33 -81 -39 81 -34 h
+.5591 g 3721 2498 N -81 31 -80 -42 80 -33 h
+.5581 g 3640 2454 N -81 28 -81 -49 81 -31 h
+.5532 g 3559 2402 N -80 25 -81 -52 81 -28 h
+.5305 g 3479 2347 N -81 21 -80 -95 80 -25 h
+.5054 g 3398 2248 N -81 17 -81 -58 81 -21 h
+.4961 g 5336 3258 N -81 13 -80 -53 80 -18 h
+.4743 g 5255 3200 N -81 7 -81 -90 81 -13 h
+.4551 g 5174 3104 N -81 3 -81 -47 81 -7 h
+.4531 g 5093 3053 N -80 -1 -81 -45 81 -3 h
+.4542 g 5013 3004 N -81 -4 -80 -39 80 1 h
+.4586 g 4932 2962 N -81 -5 -81 -38 81 4 h
+.464 g 4851 2923 N -81 -5 -81 -38 81 5 h
+.4702 g 4770 2885 N -80 -4 -81 -37 81 5 h
+.4773 g 4690 2849 N -81 -1 -80 -37 80 4 h
+.4839 g 4609 2815 N -81 4 -81 -40 81 1 h
+.4901 g 4528 2780 N -81 10 -81 -40 81 -4 h
+.4967 g 4447 2746 N -80 17 -81 -40 81 -10 h
+.5033 g 4367 2713 N -81 25 -80 -41 80 -17 h
+.5099 g 4286 2680 N -81 31 -81 -39 81 -25 h
+.5161 g 4205 2647 N -81 36 -81 -41 81 -31 h
+.5227 g 4124 2611 N -80 40 -81 -37 81 -36 h
+.5298 g 4044 2578 N -81 41 -80 -37 80 -40 h
+.536 g 3963 2542 N -81 41 -81 -38 81 -41 h
+.5414 g 3882 2504 N -81 40 -81 -38 81 -41 h
+.5458 g 3801 2465 N -81 37 -80 -39 81 -40 h
+.5469 g 3721 2423 N -81 33 -81 -45 81 -37 h
+.5449 g 3640 2374 N -81 28 -81 -47 81 -33 h
+.5257 g 3559 2322 N -80 23 -81 -90 81 -28 h
+.5039 g 3479 2227 N -81 18 -80 -53 80 -23 h
+.4982 g 5416 3240 N -80 11 -81 -47 81 -17 h
+.4811 g 5336 3187 N -81 3 -80 -82 80 -11 h
+.4665 g 5255 3097 N -81 -3 -81 -41 81 -3 h
+.4684 g 5174 3050 N -81 -9 -81 -39 81 3 h
+.4725 g 5093 3005 N -80 -12 -81 -36 81 9 h
+.4786 g 5013 2966 N -81 -14 -80 -36 80 12 h
+.4847 g 4932 2928 N -81 -15 -81 -37 81 14 h
+.4904 g 4851 2890 N -81 -12 -81 -40 81 15 h
+.4954 g 4770 2853 N -80 -8 -81 -41 81 12 h
+.4983 g 4690 2816 N -81 -1 -80 -47 80 8 h
+.4992 g 4609 2776 N -81 9 -81 -50 81 1 h
+.4997 g 4528 2736 N -81 18 -81 -49 81 -9 h
+.5003 g 4447 2696 N -80 26 -81 -49 81 -18 h
+.5008 g 4367 2655 N -81 37 -80 -50 80 -26 h
+.5017 g 4286 2616 N -81 43 -81 -47 81 -37 h
+.5046 g 4205 2575 N -81 48 -81 -42 81 -43 h
+.5096 g 4124 2538 N -80 50 -81 -39 81 -48 h
+.5153 g 4044 2501 N -81 49 -80 -37 80 -50 h
+.5214 g 3963 2463 N -81 47 -81 -36 81 -49 h
+.5275 g 3882 2425 N -80 44 -81 -36 81 -47 h
+.5316 g 3802 2386 N -81 39 -80 -40 80 -44 h
+.5335 g 3721 2341 N -81 32 -81 -40 81 -39 h
+.5189 g 3640 2294 N -81 24 -81 -82 81 -32 h
+.5018 g 3559 2204 N -80 18 -81 -47 81 -24 h
+.501 g 5497 3223 N -81 9 -81 -38 81 -18 h
+.4904 g 5416 3176 N -80 -2 -81 -71 81 -9 h
+.4822 g 5336 3094 N -81 -11 -80 -32 80 2 h
+.4893 g 5255 3053 N -81 -17 -81 -33 81 11 h
+.4974 g 5174 3014 N -81 -23 -81 -30 81 17 h
+.5061 g 5093 2978 N -80 -26 -81 -33 81 23 h
+.5132 g 5013 2942 N -81 -25 -80 -38 80 26 h
+.5179 g 4932 2905 N -81 -22 -81 -43 81 25 h
+.5198 g 4851 2865 N -81 -16 -81 -47 81 22 h
+.5174 g 4770 2824 N -80 -5 -81 -58 81 16 h
+.5109 g 4690 2777 N -81 7 -80 -62 80 5 h
+.5035 g 4609 2727 N -81 18 -81 -60 81 -7 h
+.4965 g 4528 2678 N -81 29 -81 -60 81 -18 h
+.4891 g 4447 2629 N -80 41 -81 -62 81 -29 h
+.4826 g 4367 2579 N -81 51 -80 -57 80 -41 h
+.4802 g 4286 2532 N -81 57 -81 -48 81 -51 h
+.4821 g 4205 2490 N -81 61 -81 -43 81 -57 h
+.4868 g 4124 2451 N -81 62 -80 -38 81 -61 h
+.4939 g 4044 2414 N -81 59 -81 -33 81 -62 h
+.5026 g 3963 2378 N -81 53 -81 -30 81 -59 h
+.5107 g 3882 2342 N -80 46 -81 -33 81 -53 h
+.5178 g 3802 2302 N -81 37 -80 -31 80 -46 h
+.5096 g 3721 2262 N -81 26 -81 -71 81 -37 h
+.499 g 3640 2180 N -81 18 -81 -39 81 -26 h
+.505 g 5578 3205 N -81 6 -81 -26 81 -18 h
+.5032 g 5497 3167 N -81 -9 -81 -56 81 -6 h
+.5036 g 5416 3096 N -80 -20 -81 -21 81 9 h
+.5177 g 5336 3064 N -81 -31 -80 -22 80 20 h
+.5314 g 5255 3031 N -81 -37 -81 -24 81 31 h
+.5435 g 5174 3001 N -81 -40 -81 -30 81 37 h
+.5514 g 5093 2968 N -80 -39 -81 -39 81 40 h
+.5537 g 5013 2930 N -81 -32 -80 -50 80 39 h
+.5507 g 4932 2887 N -81 -22 -81 -57 81 32 h
+.5411 g 4851 2840 N -81 -10 -81 -70 81 22 h
+.5253 g 4770 2782 N -80 4 -81 -76 81 10 h
+.5082 g 4690 2720 N -81 18 -80 -74 80 -4 h
+.4918 g 4609 2660 N -81 32 -81 -74 81 -18 h
+.4747 g 4528 2600 N -81 46 -81 -76 81 -32 h
+.4589 g 4447 2538 N -80 59 -81 -70 81 -46 h
+.4493 g 4367 2481 N -81 68 -80 -57 80 -59 h
+.4463 g 4286 2433 N -81 74 -81 -49 81 -68 h
+.4486 g 4205 2390 N -80 76 -81 -40 81 -74 h
+.4565 g 4125 2352 N -81 73 -80 -30 80 -76 h
+.4686 g 4044 2319 N -81 66 -81 -23 81 -73 h
+.4823 g 3963 2289 N -81 56 -81 -23 81 -66 h
+.4964 g 3882 2256 N -80 45 -81 -20 81 -56 h
+.4968 g 3802 2225 N -81 30 -80 -56 80 -45 h
+.495 g 3721 2154 N -81 17 -81 -26 81 -30 h
+.5105 g 5659 3187 N -81 1 -80 -9 80 -18 h
+.5207 g 5578 3161 N -81 -19 -81 -36 81 -1 h
+.5328 g 5497 3105 N -81 -35 -81 -5 81 19 h
+.5562 g 5416 3084 N -80 -48 -81 -9 81 35 h
+.5772 g 5336 3062 N -81 -56 -80 -16 80 48 h
+.5929 g 5255 3038 N -81 -57 -81 -29 81 56 h
+.6004 g 5174 3008 N -81 -52 -81 -44 81 57 h
+.5983 g 5093 2969 N -80 -43 -81 -59 81 52 h
+.5881 g 5013 2919 N -81 -30 -80 -70 80 43 h
+.5693 g 4932 2862 N -81 -15 -81 -85 81 30 h
+.5426 g 4851 2792 N -81 1 -81 -92 81 15 h
+.514 g 4770 2716 N -80 17 -81 -90 81 -1 h
+.486 g 4690 2642 N -81 34 -80 -91 80 -17 h
+.4574 g 4609 2568 N -81 50 -81 -92 81 -34 h
+.4307 g 4528 2492 N -81 65 -81 -85 81 -50 h
+.4119 g 4447 2422 N -80 77 -81 -69 81 -65 h
+.4017 g 4367 2365 N -81 88 -80 -60 80 -77 h
+.3996 g 4286 2316 N -81 92 -81 -44 81 -88 h
+.4071 g 4205 2276 N -80 91 -81 -29 81 -92 h
+.4228 g 4125 2246 N -81 83 -80 -15 80 -91 h
+.4438 g 4044 2223 N -81 69 -81 -9 81 -83 h
+.4672 g 3963 2200 N -81 55 -81 -6 81 -69 h
+.4793 g 3882 2180 N -80 35 -81 -36 81 -55 h
+.4895 g 3802 2124 N -81 18 -80 -9 80 -35 h
+.5179 g 5739 3169 N -80 -5 -81 13 81 -17 h
+.5445 g 5659 3160 N -81 -32 -80 -9 80 5 h
+.5722 g 5578 3124 N -81 -52 -81 15 81 32 h
+.6079 g 5497 3119 N -81 -68 -81 7 81 52 h
+.637 g 5416 3110 N -80 -74 -81 -10 81 68 h
+.6555 g 5336 3094 N -81 -73 -80 -30 80 74 h
+.6606 g 5255 3065 N -81 -65 -81 -52 81 73 h
+.6518 g 5174 3021 N -81 -52 -81 -72 81 65 h
+.6322 g 5093 2962 N -80 -38 -81 -84 81 52 h
+.602 g 5013 2892 N -81 -20 -80 -103 80 38 h
+.5627 g 4932 2807 N -81 -2 -81 -110 81 20 h
+.5208 g 4851 2715 N -81 18 -81 -110 81 2 h
+.4792 g 4770 2625 N -80 37 -81 -110 81 -18 h
+.4373 g 4690 2534 N -81 55 -80 -110 80 -37 h
+.398 g 4609 2442 N -81 73 -81 -103 81 -55 h
+.3678 g 4528 2357 N -81 88 -81 -84 81 -73 h
+.3482 g 4447 2288 N -81 101 -80 -73 81 -88 h
+.3394 g 4367 2228 N -81 108 -81 -51 81 -101 h
+.3445 g 4286 2184 N -81 110 -81 -31 81 -108 h
+.363 g 4205 2155 N -80 104 -81 -9 81 -110 h
+.3921 g 4125 2140 N -81 88 -80 7 80 -104 h
+.4278 g 4044 2131 N -81 67 -81 15 81 -88 h
+.4555 g 3963 2125 N -81 40 -81 -9 81 -67 h
+.4821 g 3882 2089 N -80 18 -81 13 81 -40 h
+.5277 g 5820 3152 N -81 -11 -81 42 81 -18 h
+.576 g 5739 3165 N -80 -47 -81 27 81 11 h
+.6238 g 5659 3156 N -81 -71 -80 39 80 47 h
+.6733 g 5578 3171 N -81 -84 -81 20 81 71 h
+.71 g 5497 3178 N -81 -89 -81 -5 81 84 h
+.7292 g 5416 3168 N -80 -84 -81 -35 81 89 h
+.7296 g 5336 3138 N -81 -73 -80 -63 80 84 h
+.7122 g 5255 3086 N -81 -58 -81 -87 81 73 h
+.6814 g 5174 3014 N -81 -41 -81 -101 81 58 h
+.6384 g 5093 2930 N -80 -23 -81 -121 81 41 h
+.585 g 5013 2827 N -81 -3 -80 -130 80 23 h
+.5284 g 4932 2717 N -81 18 -81 -131 81 3 h
+.4716 g 4851 2607 N -81 39 -81 -131 81 -18 h
+.415 g 4770 2497 N -80 58 -81 -129 81 -39 h
+.3616 g 4690 2387 N -81 77 -80 -122 80 -58 h
+.3186 g 4609 2284 N -81 94 -81 -101 81 -77 h
+.2878 g 4528 2200 N -80 108 -81 -87 81 -94 h
+.2704 g 4448 2127 N -81 119 -80 -62 80 -108 h
+.2708 g 4367 2076 N -81 123 -81 -35 81 -119 h
+.29 g 4286 2045 N -81 120 -81 -6 81 -123 h
+.3267 g 4205 2036 N -80 106 -81 21 81 -120 h
+.3762 g 4125 2043 N -81 83 -80 38 80 -106 h
+.424 g 4044 2058 N -81 47 -81 27 81 -83 h
+.4723 g 3963 2049 N -81 18 -81 42 81 -47 h
+.5408 g 5901 3134 N -81 -23 -81 83 81 -18 h
+.6171 g 5820 3176 N -81 -66 -81 70 81 23 h
+.6885 g 5739 3203 N -80 -88 -81 61 81 66 h
+.7513 g 5659 3242 N -81 -99 -80 31 80 88 h
+.7931 g 5578 3262 N -81 -97 -81 -7 81 99 h
+.8104 g 5497 3257 N -81 -89 -81 -43 81 97 h
+.804 g 5416 3222 N -80 -77 -81 -75 81 89 h
+.7764 g 5336 3159 N -81 -61 -80 -103 80 77 h
+.7332 g 5255 3072 N -81 -42 -81 -120 81 61 h
+.6761 g 5174 2971 N -81 -22 -81 -141 81 42 h
+.6081 g 5093 2850 N -80 -4 -81 -148 81 22 h
+.5364 g 5013 2720 N -81 18 -80 -153 80 4 h
+.4636 g 4932 2589 N -81 39 -81 -152 81 -18 h
+.3919 g 4851 2458 N -81 58 -81 -148 81 -39 h
+.3239 g 4770 2329 N -80 78 -81 -142 81 -58 h
+.2668 g 4690 2207 N -81 96 -80 -119 80 -78 h
+.2236 g 4609 2106 N -81 112 -81 -103 81 -96 h
+.196 g 4528 2019 N -80 125 -81 -75 81 -112 h
+.1896 g 4448 1957 N -81 133 -80 -43 80 -125 h
+.2069 g 4367 1922 N -81 134 -81 -7 81 -133 h
+.2487 g 4286 1916 N -81 124 -81 31 81 -134 h
+.3115 g 4205 1937 N -80 101 -81 61 81 -124 h
+.3829 g 4125 1975 N -81 58 -80 70 80 -101 h
+.4592 g 4044 2002 N -81 17 -81 83 81 -58 h
+.5578 g 5982 3116 N -81 -32 -80 133 80 -18 h
+.6638 g 5901 3199 N -81 -56 -81 94 81 32 h
+.7535 g 5820 3269 N -81 -63 -81 68 81 56 h
+.824 g 5739 3330 N -80 -63 -81 31 81 63 h
+.867 g 5659 3361 N -81 -60 -80 -10 80 63 h
+.8809 g 5578 3354 N -81 -55 -81 -48 81 60 h
+.8678 g 5497 3311 N -81 -46 -81 -84 81 55 h
+.8314 g 5416 3236 N -80 -36 -81 -113 81 46 h
+.7773 g 5336 3133 N -81 -24 -80 -132 80 36 h
+.708 g 5255 3013 N -81 -10 -81 -155 81 24 h
+.6277 g 5174 2872 N -81 4 -81 -162 81 10 h
+.5431 g 5093 2724 N -80 17 -81 -166 81 -4 h
+.4569 g 5013 2571 N -81 32 -80 -167 80 -17 h
+.3723 g 4932 2419 N -81 46 -81 -162 81 -32 h
+.292 g 4851 2271 N -81 59 -81 -155 81 -46 h
+.2227 g 4770 2129 N -81 72 -80 -132 81 -59 h
+.1686 g 4690 2010 N -81 82 -81 -113 81 -72 h
+.1322 g 4609 1907 N -81 90 -81 -83 81 -82 h
+.1191 g 4528 1832 N -80 96 -81 -49 81 -90 h
+.133 g 4448 1789 N -81 99 -80 -10 80 -96 h
+.176 g 4367 1782 N -81 99 -81 31 81 -99 h
+.2465 g 4286 1813 N -81 91 -81 69 81 -99 h
+.3362 g 4205 1874 N -80 68 -81 93 81 -91 h
+.4422 g 4125 1944 N -81 18 -80 133 80 -68 h
+.5704 g 6062 3098 N -80 1 -81 149 81 -17 h
+.6948 g 5982 3231 N -81 -6 -80 101 80 -1 h
+.7923 g 5901 3325 N -81 -9 -81 71 81 6 h
+.8647 g 5820 3393 N -81 -9 -81 31 81 9 h
+.907 g 5739 3424 N -80 -8 -81 -11 81 9 h
+.9185 g 5659 3414 N -81 -5 -80 -51 80 8 h
+.902 g 5578 3366 N -81 -3 -81 -86 81 5 h
+.861 g 5497 3282 N -81 0 -81 -116 81 3 h
+.8012 g 5416 3169 N -80 4 -81 -136 81 0 h
+.7253 g 5336 3037 N -81 9 -80 -160 80 -4 h
+.6382 g 5255 2882 N -81 13 -81 -166 81 -9 h
+.5467 g 5174 2720 N -81 18 -81 -171 81 -13 h
+.4533 g 5093 2554 N -80 22 -81 -171 81 -18 h
+.3618 g 5013 2387 N -81 26 -80 -166 80 -22 h
+.2747 g 4932 2225 N -81 31 -81 -160 81 -26 h
+.1988 g 4851 2070 N -80 35 -81 -136 81 -31 h
+.139 g 4771 1938 N -81 38 -80 -116 80 -35 h
+.098 g 4690 1825 N -81 41 -81 -86 81 -38 h
+.0815 g 4609 1742 N -81 43 -81 -51 81 -41 h
+.093 g 4528 1693 N -80 44 -81 -11 81 -43 h
+.1353 g 4448 1683 N -81 44 -80 31 80 -44 h
+.2077 g 4367 1714 N -81 42 -81 71 81 -44 h
+.3052 g 4286 1783 N -81 34 -81 101 81 -42 h
+.4296 g 4205 1876 N -80 18 -81 149 81 -34 h
+%pm3d_map_end
+1.000 UL
+LT0
+LT1
+5826 1581 M
+-21 0 V
+-115 -13 V
+-46 -15 V
+-78 -46 V
+-10 -15 V
+35 -43 V
+stroke
+LT2
+5895 1620 M
+-109 2 V
+-91 -17 V
+-113 -35 V
+-6 -2 V
+-82 -45 V
+-9 -8 V
+-36 -45 V
+2 -37 V
+59 -30 V
+stroke
+LT3
+5943 1647 M
+-99 7 V
+-58 -6 V
+-96 -18 V
+-52 -13 V
+-108 -39 V
+-86 -44 V
+-62 -50 V
+-23 -39 V
+2 -19 V
+21 -32 V
+67 -25 V
+stroke
+LT4
+5987 1672 M
+-41 4 V
+-55 5 V
+-137 -14 V
+-29 -5 V
+-133 -34 V
+-56 -21 V
+-53 -18 V
+-90 -44 V
+-69 -48 V
+-13 -16 V
+-26 -38 V
+-3 -42 V
+22 -26 V
+20 -13 V
+71 -23 V
+stroke
+LT5
+6024 1692 M
+-93 11 V
+-88 -4 V
+-39 -4 V
+-130 -22 V
+-41 -11 V
+-91 -23 V
+-110 -39 V
+-92 -43 V
+-74 -47 V
+-50 -52 V
+-15 -39 V
+-2 -21 V
+21 -31 V
+55 -33 V
+73 -22 V
+stroke
+LT6
+6060 1713 M
+-90 12 V
+-118 -3 V
+-75 -9 V
+-75 -12 V
+-85 -16 V
+-106 -29 V
+-22 -6 V
+-112 -38 V
+-95 -42 V
+-80 -46 V
+-59 -50 V
+-25 -39 V
+-9 -17 V
+15 -43 V
+27 -29 V
+14 -10 V
+63 -28 V
+75 -21 V
+stroke
+LT7
+6088 1728 M
+-86 15 V
+-94 5 V
+-10 0 V
+-128 -9 V
+-65 -10 V
+-96 -18 V
+-58 -11 V
+-125 -36 V
+-38 -14 V
+-74 -25 V
+-98 -41 V
+-85 -45 V
+-69 -48 V
+-47 -51 V
+-1 -1 V
+3 -61 V
+1 -3 V
+39 -37 V
+56 -31 V
+69 -25 V
+77 -20 V
+stroke
+LT8
+1751 1751 M
+82 -16 V
+83 -17 V
+83 -16 V
+83 -17 V
+83 -16 V
+84 -17 V
+83 -16 V
+83 -16 V
+83 -17 V
+84 -16 V
+83 -16 V
+83 -17 V
+83 -16 V
+83 -17 V
+1 0 V
+82 -16 V
+82 -17 V
+81 -17 V
+81 -18 V
+81 -18 V
+79 -18 V
+79 -19 V
+27 -7 V
+52 -12 V
+76 -20 V
+75 -21 V
+71 -23 V
+66 -26 V
+53 -33 V
+13 -17 V
+7 -35 V
+-12 -27 V
+-42 -54 V
+-27 -28 V
+-27 -23 V
+-65 -49 V
+-93 -43 V
+-50 -17 V
+-80 -17 V
+-50 6 V
+-88 14 V
+-85 15 V
+-84 16 V
+-82 17 V
+-82 17 V
+-81 18 V
+-80 18 V
+-81 18 V
+-80 18 V
+-80 18 V
+-80 18 V
+-80 18 V
+-80 18 V
+-80 19 V
+-80 18 V
+-80 18 V
+-80 18 V
+-80 18 V
+-79 19 V
+-80 18 V
+-80 18 V
+-80 18 V
+-80 19 V
+-80 18 V
+-80 18 V
+-79 18 V
+-80 19 V
+-80 18 V
+4903 295 R
+-84 16 V
+-92 11 V
+-100 7 V
+-80 2 V
+-37 -5 V
+-112 -25 V
+-75 -16 V
+-69 -16 V
+-120 -37 V
+-47 -17 V
+-63 -22 V
+-101 -40 V
+-91 -44 V
+-80 -45 V
+-68 -48 V
+-23 -41 V
+-6 -16 V
+19 -39 V
+47 -37 V
+3 -2 V
+57 -27 V
+69 -25 V
+75 -21 V
+79 -19 V
+stroke
+LT0
+2995 2451 M
+80 -18 V
+81 -18 V
+81 -18 V
+81 -17 V
+80 -18 V
+81 -18 V
+81 -18 V
+80 -17 V
+80 -18 V
+81 -18 V
+81 -17 V
+81 -18 V
+80 -18 V
+81 -18 V
+81 -17 V
+81 -18 V
+80 -18 V
+81 -18 V
+81 -17 V
+81 -18 V
+80 -18 V
+81 -17 V
+81 -18 V
+81 -18 V
+81 -18 V
+80 -17 V
+81 -18 V
+81 -18 V
+81 -18 V
+80 -17 V
+81 -18 V
+-66 -49 V
+43 -27 V
+-3 -45 V
+-125 -35 V
+-40 -15 V
+-70 -24 V
+-107 -40 V
+-101 -41 V
+-96 -42 V
+-4 -2 V
+-93 -40 V
+-95 -42 V
+-84 -44 V
+-81 -46 V
+-128 -35 V
+-80 18 V
+-81 17 V
+-81 18 V
+-81 18 V
+-80 18 V
+-10 2 V
+-71 15 V
+-81 18 V
+-81 18 V
+-80 18 V
+-81 17 V
+-45 10 V
+-35 8 V
+-25 6 V
+-56 12 V
+-80 17 V
+-79 18 V
+-2 0 V
+-81 18 V
+-80 17 V
+-1 1 V
+-80 17 V
+-81 18 V
+-81 18 V
+-48 10 V
+-33 8 V
+-80 17 V
+-81 18 V
+-56 12 V
+-25 6 V
+-81 17 V
+-63 14 V
+-17 4 V
+-9 2 V
+-72 16 V
+-81 18 V
+-31 6 V
+-50 11 V
+-80 18 V
+-57 13 V
+-24 5 V
+5174 1214 M
+-81 18 V
+-12 3 V
+-68 15 V
+-81 18 V
+-81 17 V
+-81 18 V
+-80 18 V
+-81 18 V
+-81 17 V
+-114 -38 V
+-81 -45 V
+-78 -46 V
+-66 -49 V
+-61 -47 V
+-3 -2 V
+-66 -48 V
+stroke 4059 1081 M
+-61 -50 V
+-54 -51 V
+-32 -33 V
+-20 -19 V
+-36 -55 V
+3744 852 L
+-89 2 V
+-15 -60 V
+81 -18 V
+81 -18 V
+80 -17 V
+81 -18 V
+81 -18 V
+81 -18 V
+80 -17 V
+stroke
+LT1
+2839 2363 M
+81 -17 V
+82 -18 V
+82 -17 V
+81 -17 V
+82 -17 V
+82 -17 V
+81 -18 V
+82 -17 V
+82 -17 V
+80 -17 V
+82 -18 V
+81 -17 V
+82 -17 V
+82 -17 V
+81 -18 V
+82 -17 V
+81 -17 V
+82 -18 V
+81 -17 V
+81 -17 V
+82 -18 V
+81 -17 V
+80 -18 V
+80 -19 V
+79 -18 V
+78 -19 V
+77 -21 V
+73 -21 V
+39 -13 V
+-9 -34 V
+-21 -23 V
+-69 -48 V
+-96 -42 V
+-49 -19 V
+-59 -20 V
+-120 -37 V
+-63 -16 V
+-93 -13 V
+-49 -4 V
+-108 3 V
+-96 9 V
+-90 13 V
+-86 14 V
+-85 16 V
+-54 11 V
+-29 5 V
+-83 17 V
+-82 17 V
+-81 17 V
+-80 18 V
+-79 19 V
+-79 18 V
+-79 19 V
+-79 19 V
+-79 19 V
+-78 19 V
+-78 19 V
+-78 19 V
+-78 19 V
+-79 19 V
+-78 20 V
+-78 19 V
+-79 19 V
+-78 19 V
+-79 19 V
+-78 19 V
+-79 18 V
+5132 1191 M
+-83 16 V
+-86 15 V
+-93 11 V
+-94 6 V
+-7 0 V
+-115 -2 V
+-109 -11 V
+-39 -9 V
+-94 -25 V
+-93 -42 V
+-81 -46 V
+-71 -47 V
+-60 -50 V
+-28 -29 V
+-23 -23 V
+-42 -54 V
+-9 -29 V
+-9 -30 V
+-16 -47 V
+4 -14 V
+40 -24 V
+62 -28 V
+69 -25 V
+78 -19 V
+stroke
+LT2
+5089 1167 M
+-84 15 V
+-93 11 V
+-105 4 V
+-112 -4 V
+-9 -1 V
+-157 -25 V
+-3 -1 V
+-110 -38 V
+-92 -42 V
+-77 -47 V
+-63 -49 V
+-31 -34 V
+-19 -18 V
+-36 -55 V
+-5 -24 V
+-3 -38 V
+3 -25 V
+35 -44 V
+3 -3 V
+54 -28 V
+75 -20 V
+stroke
+LT3
+5045 1142 M
+-86 15 V
+-99 7 V
+-32 0 V
+-88 -4 V
+-115 -14 V
+-40 -10 V
+-88 -25 V
+-102 -41 V
+-82 -45 V
+-67 -49 V
+-49 -52 V
+-6 -10 V
+-27 -46 V
+-2 -34 V
+0 -28 V
+12 -28 V
+43 -39 V
+71 -23 V
+stroke
+LT4
+5000 1117 M
+-88 13 V
+-107 3 V
+-90 -7 V
+-52 -10 V
+-93 -21 V
+-112 -39 V
+-87 -44 V
+-69 -48 V
+-52 -52 V
+-19 -39 V
+-10 -17 V
+0 -51 V
+8 -14 V
+27 -30 V
+69 -24 V
+stroke
+LT5
+4953 1090 M
+-90 13 V
+-44 0 V
+-75 -4 V
+-105 -20 V
+-86 -25 V
+-36 -11 V
+-93 -43 V
+-72 -47 V
+-24 -25 V
+-27 -27 V
+-30 -56 V
+0 -12 V
+25 -49 V
+36 -16 V
+29 -11 V
+stroke
+LT6
+4900 1060 M
+-95 10 V
+-90 -7 V
+-49 -8 V
+-92 -24 V
+-99 -42 V
+-75 -46 V
+-53 -52 V
+-11 -22 V
+-3 -38 V
+10 -21 V
+62 -28 V
+stroke
+LT7
+4838 1026 M
+-102 5 V
+-95 -15 V
+4540 984 L
+-15 -6 V
+-79 -46 V
+-3 -2 V
+-40 -51 V
+-2 -36 V
+52 -34 V
+stroke
+LT8
+4758 980 M
+-127 -8 V
+-34 -10 V
+-83 -44 V
+-17 -21 V
+16 -42 V
+10 -7 V
+% End plot #1
+stroke
+LTb
+6224 1741 M
+4205 607 L
+976 1316 M
+4205 607 L
+stroke
+LCb setrgbcolor
+6022 997 M
+[ [(Helvetica) 170.0 0.0 true true 0 (x)]
+] -56.7 MCshow
+LTb
+LCb setrgbcolor
+2087 677 M
+[ [(Helvetica) 170.0 0.0 true true 0 (y)]
+] -56.7 MCshow
+LTb
+stroke gsave	%% draw gray scale smooth box
+maxcolors 0 gt {/imax maxcolors def} {/imax 1024 def} ifelse
+6300 2168 translate 263 1541 scale 0 setlinewidth
+/ystep 1 imax div def /y0 0 def /ii 0 def
+{ y0 g 0 y0 N 1 0 V 0 ystep V -1 0 f
+/y0 y0 ystep add def /ii ii 1 add def
+ii imax ge {exit} if } loop
+grestore 0 setgray
+1.000 UL
+LTb
+6300 2168 N
+263 0 V
+0 1541 V
+-263 0 V
+0 -1541 V
+Z stroke
+1.000 UL
+LTb
+1.000 UL
+LTb
+6563 2168 M
+-63 0 V
+stroke
+6665 2168 M
+[ [(Helvetica) 170.0 0.0 true true 0 (-1)]
+] -56.7 MLshow
+1.000 UL
+LTb
+6300 2168 M
+63 0 V
+200 154 R
+-63 0 V
+stroke
+6665 2322 M
+[ [(Helvetica) 170.0 0.0 true true 0 (-0.8)]
+] -56.7 MLshow
+1.000 UL
+LTb
+6300 2322 M
+63 0 V
+200 154 R
+-63 0 V
+stroke
+6665 2476 M
+[ [(Helvetica) 170.0 0.0 true true 0 (-0.6)]
+] -56.7 MLshow
+1.000 UL
+LTb
+6300 2476 M
+63 0 V
+200 154 R
+-63 0 V
+stroke
+6665 2630 M
+[ [(Helvetica) 170.0 0.0 true true 0 (-0.4)]
+] -56.7 MLshow
+1.000 UL
+LTb
+6300 2630 M
+63 0 V
+200 154 R
+-63 0 V
+stroke
+6665 2784 M
+[ [(Helvetica) 170.0 0.0 true true 0 (-0.2)]
+] -56.7 MLshow
+1.000 UL
+LTb
+6300 2784 M
+63 0 V
+200 154 R
+-63 0 V
+stroke
+6665 2938 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 0)]
+] -56.7 MLshow
+1.000 UL
+LTb
+6300 2938 M
+63 0 V
+200 154 R
+-63 0 V
+stroke
+6665 3092 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 0.2)]
+] -56.7 MLshow
+1.000 UL
+LTb
+6300 3092 M
+63 0 V
+200 154 R
+-63 0 V
+stroke
+6665 3246 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 0.4)]
+] -56.7 MLshow
+1.000 UL
+LTb
+6300 3246 M
+63 0 V
+200 154 R
+-63 0 V
+stroke
+6665 3400 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 0.6)]
+] -56.7 MLshow
+1.000 UL
+LTb
+6300 3400 M
+63 0 V
+200 154 R
+-63 0 V
+stroke
+6665 3554 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 0.8)]
+] -56.7 MLshow
+1.000 UL
+LTb
+6300 3554 M
+63 0 V
+200 155 R
+-63 0 V
+stroke
+6665 3709 M
+[ [(Helvetica) 170.0 0.0 true true 0 ( 1)]
+] -56.7 MLshow
+1.000 UL
+LTb
+6300 3709 M
+63 0 V
+1.000 UP
+stroke
+grestore % colour palette end
+stroke
+grestore
+end
+showpage
+%%Trailer
+%%DocumentFonts: Helvetica

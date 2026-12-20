@@ -1,0 +1,344 @@
+\chapter{Introduction}
+\label{chap:introduction}
+
+La pr{\'e}sente th{\`e}se de doctorat porte sur l'apport de la th{\'e}orie cin{\'e}tique {\`a} la
+simulation d'{\'e}coulements de fluides, en particulier des gaz, dans des structures
+confinantes de petites tailles. Par petites tailles, il faut entendre, dans le
+cas des gaz et dans des conditions normales, des tailles comprises entre le
+millim{\`e}tre et le nanom{\`e}tre. Nous parlerons donc ici de ``micro-{\'e}coulements''
+dont l'{\'e}tude fait l'objet d'une discipline r{\'e}cente que l'on nomme la
+microfluidique\cite{Colin2004521,MemsHandbook}\footnote{La microfluidique est
+  une discipline jeune. Cela vient du fait que les moyens techniques de la mise
+  en \oe{}uvre de micro-syst{\`e}mes, principalement issus de la mico-{\'e}lectronique, le
+  sont aussi.}. Bien que la microfluidique porte principalement sur l'{\'e}tude de
+micro-syst{\`e}mes manufactur{\'e}s\footnote{Ces micro-syst{\`e}mes d'appels des MEMS, pour
+  Micro-Electro-Mechanical Systems.} (micro-turbines, micro-pompes, etc.), de
+tels {\'e}coulements abondent dans la nature, notamment dans les g{\'e}omat{\'e}riaux
+poreux, mais aussi dans le cadre industriel, o{\`u} des mat{\'e}riaux poreux, naturels
+ou synth{\'e}tiques, sont utilis{\'e}s, par exemple, comme filtres, vannes, tamis
+mol{\'e}culaires ou encore pompes sans pi{\`e}ce mobile~\cite{Gupta2008} (motionless
+pumps). Les mat{\'e}riaux poreux ont la particularit{\'e} de poss{\'e}der des g{\'e}om{\'e}tries
+relativement complexes, tortueuses et d{\'e}sordonn{\'e}es, et aussi de pouvoir
+pr{\'e}senter plusieurs tailles caract{\'e}ristiques. En effet, un mat{\'e}riau poreux peut
+poss{\'e}der une distribution en tailles de pores tr{\`e}s large, ou simplement
+comporter des fissures dont la taille est grande par rapport {\`a} la taille moyenne
+de ses pores. Ces deux caract{\'e}ristiques constituent des difficult{\'e}s du point de
+vue de la simulation num{\'e}rique de ces {\'e}coulements. D'une part, les g{\'e}om{\'e}tries
+complexes donnent naissance {\`a} des difficult{\'e}s de conditions aux bords, d'autre
+part, comme nous le verrons dans la section suivante, la diversit{\'e} des {\'e}chelles
+de tailles des structures confinantes n{\'e}cessite l'emploi d'une description du
+fluide plus fine que celle des milieux continus, qui cesse d'{\^e}tre valide aux
+petites {\'e}chelles, pour lesquelles la structure granulaire/atomique de la mati{\`e}re
+commence {\`a} se manifester.
+
+%% Les m{\'e}thodes de Boltzmann sur r{\'e}seau (LBM) ont {\'e}t{\'e} d{\'e}velopp{\'e}es jusqu'{\`a} pr{\'e}sent
+%% comme des alternatives aux m{\'e}thodes classiques de CFD, bas{\'e}es sur la r{\'e}solution
+%% des {\'e}quations de Navier-Stokes, et dont la validit{\'e} se limite au r{\'e}gime
+%% hydrodynamique (voir par exemple \cite{Chen_Doolen_1998,Succi2001,Wolf-Gladrow}).
+%% Ces m{\'e}thodes, performantes et tr{\`e}s flexibles permettent la simulation
+%% d'{\'e}coulements dans des g{\'e}om{\'e}tries complexes comme celles des milieux
+%% poreux~\cite{Shirani2007,Qinjun2002,Kutay2006,Sukop2007}. 
+
+La description propos{\'e}e ici sera celle de la physique statistique hors
+d'{\'e}quilibre, gr{\^a}ce {\`a} laquelle le fluide sera d{\'e}crit par une fonction de
+distribution de probabilit{\'e}, dont l'{\'e}volution est r{\'e}gie par l'{\'e}quation de
+Boltzmann. Plus pr{\'e}cis{\'e}ment, il sera propos{\'e} d'{\'e}tendre les m{\'e}thodes de
+Boltzmann sur r{\'e}seau (LBM), que l'on sait valide dans la limite hydrodynamique,
+aux {\'e}coulements non hydrodynamiques, en suivant la d{\'e}marche syst{\'e}matique de
+construction des LBM propos{\'e}e par Shan et He~\cite{ShanHe1998}.
+
+Commen{\c c}ons par d{\'e}finir de mani{\`e}re plus pr{\'e}cise les diff{\'e}rents r{\'e}gimes
+d'{\'e}coulement ainsi que les diff{\'e}rentes descriptions et m{\'e}thodes num{\'e}riques qui
+leur sont associ{\'e}es.
+
+\section[Approches en m{\'e}canique des fluides et leurs limites de
+validit{\'e}]{Les diff{\'e}rentes approches en m{\'e}canique des fluides et leurs limites de
+  validit{\'e}}
+\label{sec:descriptions-regimes-validite}
+
+En m{\'e}canique des fluides, la description la plus commun{\'e}ment utilis{\'e}e est la
+m{\'e}canique des milieux continus (MMC). Celle-ci consiste {\`a} d{\'e}crire l'{\'e}volution
+spatio-temporelle des champs macroscopiques de densit{\'e}, d'impulsion et d'{\'e}nergie
+par les {\'e}quations de Navier-Stokes~\cite{landaumf,guyon}. Ces champs sont, du
+point de vue de la physique statistique, {\`a} l'{\'e}quilibre. Or, par d{\'e}finition, un
+syst{\`e}me {\`a} l'{\'e}quilibre ne peut {\'e}voluer dans le temps. L'{\'e}volution temporelle de
+ces champs macroscopiques n{\'e}cessite donc l'introduction d'{\'e}quations
+repr{\'e}sentatives de l'{\'e}loignement du syst{\`e}me {\`a} l'{\'e}quilibre, source de l'{\'e}volution
+du syst{\`e}me. Ces {\'e}quations s'appellent \emph{{\'e}quations
+  constitutives}\footnote{Ces {\'e}quations sont par exemple la loi de Fick, pour la
+  diffusion de masse, ou la loi de Fourier pour la diffusion de la chaleur.} et
+n{\'e}cessitent l'introduction de quantit{\'e}s empiriques appel{\'e}es \emph{coefficients
+  de transport}\footnote{Le coefficient associ{\'e} {\`a} la loi de Fick sera le
+  coefficient de diffusion, pour la loi de Fourier ce sera la conductivit{\'e}
+  thermique.}. Cependant, ces {\'e}quations d'{\'e}volutions, dans le cadre de la MMC,
+ne repr{\'e}sentent que de tr{\`e}s faibles {\'e}carts {\`a} l'{\'e}quilibre. Or, il est possible
+que dans certaines circonstances, un fluide puisse s'{\'e}loigner fortement de
+l'{\'e}quilibre, et que, dans ce cas, les {\'e}quations de la m{\'e}canique des milieux
+continus ne suffisent plus. Il est alors n{\'e}cessaire d'utiliser une description
+plus fine de notre fluide. Nous pourrions par exemple consid{\'e}rer l'ensemble de
+toutes les mol{\'e}cules, ou atomes, qui le constitue. La r{\'e}solution des {\'e}quations
+du mouvement de cet ensemble de mol{\'e}cules, appel{\'e} probl{\`e}me {\`a} $N$ corps, permet
+de retrouver le comportement des fluides, y compris lorsqu'ils s'{\'e}loignent
+fortement de l'{\'e}quilibre. Cependant, une telle description est lourde et ne
+permettra la simulation de syst{\`e}mes constitu{\'e}s que d'un petit nombre de
+mol{\'e}cules.
+
+Entre ces deux descriptions (en terme de complexit{\'e}), on trouve la th{\'e}orie
+cin{\'e}tique, qui consiste essentiellement en une description statistique du
+probl{\`e}me {\`a} $N$ corps. La statistique permet d'une part de r{\'e}duire
+consid{\'e}rablement le nombre de degr{\'e}s de libert{\'e}s du syst{\`e}me, et permet d'autre
+part de passer d'un probl{\`e}me discontinu (les $N$ corps), {\`a} un probl{\`e}me
+continu. Les $N$ corps sont remplac{\'e}s par une fonction de distribution
+statistique, qui bien que continue, conserve les caract{\'e}ristiques discr{\`e}tes
+sous-jacentes, {\`a} l'exception des fluctuations\footnote{La r{\'e}introduction des
+  fluctuations thermiques dans les LBM est un sujet de recherche
+  d'actualit{\'e}~\cite{Adhikari2005,Dunweg2009605,Burkhard2007,schillerThesis}. Ces
+  fluctuations sont importantes pour mod{\'e}liser, notamment, le mouvement Brownien
+  qui disperse des collo{\"\i}des en suspension dans des liquides ou des
+  gaz.}. L'{\'e}volution de cette fonction de distribution est gouvern{\'e}e par une
+{\'e}quation aux d{\'e}riv{\'e}es partielles, l'{\'e}quation de Boltzmann, qui est similaire aux
+{\'e}quations rencontr{\'e}es dans le cadre de la MMC et pour lesquelles les techniques
+num{\'e}riques sont tr{\`e}s d{\'e}velopp{\'e}es.
+
+Pour r{\'e}soudre un probl{\`e}me de m{\'e}canique des fluides, il faudra donc choisir parmi
+l'une de ces descriptions. Ce choix d{\'e}pendra {\'e}videment du probl{\`e}me. Mais comment
+d{\'e}terminer rigoureusement quelle description est la plus adapt{\'e}e ?  La r{\'e}ponse
+sera donn{\'e}e par la valeur prise par le nombre de Knudsen, qui caract{\'e}rise la
+facult{\'e} qu'a le fluide {\`a} s'{\'e}loigner de l'{\'e}quilibre (\cf annexe~\ref{sec:Kn} pour
+plus de d{\'e}tails). Le nombre de Knudsen, not{\'e} $K_n$, est d{\'e}fini par :
+
+\begin{equation}
+  \label{eq:defKn-intro}
+  K_n = \frac{\text{Libre parcours moyen des particules du
+      fluide}}{\text{Dimension caract{\'e}ristique de l'{\'e}coulement}}  = \frac{\lambda}{L}.
+\end{equation}
+
+Selon la valeur prise par ce nombre, on qualifie alors le r{\'e}gime de l'{\'e}coulement
+comme suit :
+
+\begin{itemize}
+\item[$\bullet$] Si $K_n \ll 1$, \ie si $\lambda \ll L$, alors les collisions
+  dominent le fluide qui reste proche de l'{\'e}quilibre.  L'{\'e}coulement est qualifi{\'e}
+  d'hydrodynamique.
+\item[$\bullet$] Si $K_n \gg 1$, \ie si $\lambda \gg L$, alors les collisions
+  sont n{\'e}gligeables et le fluide peut s'{\'e}loigner {\'e}norm{\'e}ment de
+  l'{\'e}quilibre. L'{\'e}coulement est qualifi{\'e} d'{\'e}coulement de particules libres.
+\item[$\bullet$] Si $K_n \sim 1$, \ie si $\lambda \sim L$, on parle de r{\'e}gime
+  interm{\'e}diaire ou transitionnel. Le fluide peut s'{\'e}loigner de l'{\'e}quilibre, mais
+  des collisions tendent {\`a} l'en emp{\^e}cher.
+\end{itemize}
+
+Un d{\'e}coupage plus fin en diff{\'e}rents r{\'e}gimes peut {\^e}tre fait, comme illustr{\'e} par
+la figure~\ref{fig:regimes}, sur laquelle on trouve les descriptions ainsi que
+quelques m{\'e}thodes qui leur sont associ{\'e}es. Ce d{\'e}coupage place le r{\'e}gime
+hydrodynamique pour des Knudsen inf{\'e}rieurs {\`a} 0,01. Sur cet intervalle, les
+{\'e}quations de la MMC, ainsi que ses hypoth{\`e}ses, peuvent {\^e}tre appliqu{\'e}es sans
+crainte. C'est le cadre actuel de la dynamique des fluides num{\'e}rique (CFD),
+pour laquelle d'innombrables outils logiciels ont {\'e}t{\'e} d{\'e}velopp{\'e}s, dont certains
+reposent sur la r{\'e}solution des {\'e}quations de Navier-Stokes, mais aussi sur des
+sch{\'e}mas particuliers de r{\'e}solution de l'{\'e}quation de Boltzmann-BGK, appel{\'e}s
+m{\'e}thodes de Boltzmann sur r{\'e}seau (LBM), limit{\'e}es {\`a} ce r{\'e}gime d'{\'e}coulement. Les
+LBM font l'objet de recherches intensives actuellement, car elles sont
+particuli{\`e}rement bien adapt{\'e}es {\`a} la structure parall{\`e}le des super-ordinateurs
+modernes\footnote{Les LBM sont dites hautement parall{\'e}lisables, du fait de la
+  localit{\'e} des op{\'e}rations effectu{\'e}es. En effet, Les collisions sont locales et
+  le transport ne n{\'e}cessite la connaissance que du voisinage proche du n\oe{}uds
+  courant.} (les clusters ou grappes de calcul). Pour des nombres de Knudsen
+sup{\'e}rieurs {\`a} 10, se trouve le r{\'e}gime de particules libres. Il correspond
+typiquement aux conditions rencontr{\'e}es dans l'a{\'e}rospatiale, comme par exemple {\`a}
+la situation d'un satellite artificiel en mouvement dans le gaz t{\'e}nu de la tr{\`e}s
+haute atmosph{\`e}re de la Terre. En effet, la taille $L$ des satellites, y est
+plusieurs fois plus petite que le libre parcours moyen $\lambda$ des mol{\'e}cules
+de l'atmosph{\`e}re. Ce r{\'e}gime a lui aussi {\'e}t{\'e} l'objet d'intenses recherches et
+d{\'e}veloppements, bien que les outils logiciels soient moins abondants et plus
+confidentiels que ceux d{\'e}di{\'e}s au r{\'e}gime hydrodynamique. Ces outils sont, en
+g{\'e}n{\'e}ral, soit des codes d{\'e}terministes de dynamique mol{\'e}culaire, (on r{\'e}sout les
+{\'e}quations du mouvement de toutes les particules du fluide, dont le nombre reste
+limit{\'e}) soit des codes de r{\'e}solution de l'{\'e}quation de Boltzmann bas{\'e}s sur des
+techniques de tirages al{\'e}atoires (on parle alors de simulation directe par
+m{\'e}thode de Monte Carlo\footnote{En r{\'e}f{\'e}rence aux jeux de d{\'e}s, roulette, et autre
+  jeux al{\'e}atoires, pratiqu{\'e}s des les casinos de ce quartier de Monaco.}
+(DSMC)~\cite{Zheng2002}). Entre ces deux r{\'e}gimes extr{\^e}mes, on distingue encore
+deux sous-r{\'e}gimes. Pour $0,01 \lesssim K_{n}\lesssim 0,1$ le r{\'e}gime est qualifi{\'e}
+de \emph{r{\'e}gime de glissement}. Il peut {\^e}tre vu comme un prolongement du r{\'e}gime
+hydrodynamique, en ce sens que la description du fluide peut encore y {\^e}tre faite
+par la MMC ; cependant, certaines hypoth{\`e}ses de celle-ci n'y sont plus
+valides. En particulier, il n'est plus possible de consid{\'e}rer que le fluide
+``adh{\`e}re'' aux parois solides qui le d{\'e}limitent, le fluide peut y avoir une
+vitesse diff{\'e}rente de celle de la paroi et semble glisser sur celle-ci, d'o{\`u}
+l'appellation du ``\emph{r{\'e}gime de glissement}''. Les techniques utilis{\'e}es pour
+ce r{\'e}gime peuvent donc d{\'e}river de celles utilis{\'e}es en MMC, en leur ajoutant des
+conditions aux bords (BC) sp{\'e}ciales de glissement (Slip BC). Ces conditions de
+glissement seront cependant obtenues gr{\^a}ce {\`a} la description cin{\'e}tique (ou
+statistique) du fluide. Finalement, pour $0,1 \lesssim K_{n} \lesssim 3$, le
+r{\'e}gime sera qualifi{\'e} de \emph{r{\'e}gime transitionnel}, car il marque la transition
+entre les aspects continu et granulaire de la mati{\`e}re, o{\`u} elle peut sembler
+pr{\'e}senter une forme de dualit{\'e}. Les m{\'e}thodes utilisables ici ne peuvent {\^e}tre
+d{\'e}riv{\'e}es que de la description statistique ; en effet, la MMC est insuffisante,
+car non particulaire, et si nous choisissions la description particulaire, alors
+nous devrions faire des statistiques \textit{a posteriori} sur les solutions
+obtenues, pour retrouver le continu. Il est donc judicieux, comme cela est
+d{\'e}crit dans le premier chapitre de cette th{\`e}se, de faire des statistiques
+\textit{a priori} sur le syst{\`e}me de particules constituant le fluide, et de
+d{\'e}terminer les {\'e}quations qui r{\'e}gissent l'{\'e}volution de ces propri{\'e}t{\'e}s
+statistiques. D'autant que cette d{\'e}marche a l'avantage de diminuer
+consid{\'e}rablement le nombre de degr{\'e}s de libert{\'e}s n{\'e}cessaires {\`a} la description du
+syst{\`e}me. Partant de cette description statistique, deux grandes voies sont alors
+possibles. La premi{\`e}re consiste {\`a} d{\'e}terminer, par l'{\'e}quation de Boltzmann,
+l'{\'e}volution des propri{\'e}t{\'e}s statistiques du syst{\`e}me, puis de d{\'e}duire des
+solutions obtenues, l'{\'e}volution des grandeurs macroscopiques. C'est la voie que
+nous choisirons. L'autre voie consiste {\`a} construire les {\'e}quations d'{\'e}volution
+pour les champs macroscopiques {\`a} partir de l'{\'e}quation de Boltzmann, on parle
+alors de m{\'e}thode des moments~\cite{GradMoments1949,Henning2003}.
+
+%% d'{\'e}quations de Burnett~\cite{GarciaColin2008149} et de
+%% Super-Burnett~\cite{Xu2003}.
+
+Signalons enfin que pour $K_{n}=0$, le fluide est dit parfait et il a la
+particularit{\'e} d'avoir une viscosit{\'e} et une conductivit{\'e} thermique nulles. Les
+{\'e}quations qui r{\'e}gissent son {\'e}volution sont les {\'e}quations d'Euler. {\`A} l'oppos{\'e},
+lorsque $K_{n} \rightarrow \infty$, les mol{\'e}cules du gaz ne subissent aucune
+collision, on parle alors de gaz de Knudsen.
+
+\begin{figure}
+  \centering
+  \input{images/introduction/regimes.pdf_t}
+  \caption{R{\'e}gimes d'{\'e}coulements, descriptions et m{\'e}thodes associ{\'e}es (\cf
+    \tabref{tab:acronymes} pour la signification des acronymes). Les r{\'e}gimes
+    d'int{\'e}r{\^e}ts sont ceux susceptibles de coexister au sien des structures
+    poreuses que l'on consid{\`e}re ici. On remarque que la description cin{\'e}tique
+    recouvre bien l'ensemble de ces r{\'e}gimes d'int{\'e}r{\^e}ts.}
+  \label{fig:regimes}
+\end{figure}
+
+\section{Coexistence de diff{\'e}rents r{\'e}gimes au sein d'un m{\^e}me milieu}
+\label{sec:coexistence-regimes}
+
+\begin{figure}[h]
+  \centering
+  \input{images/introduction/poreux.pdf_t}
+  \caption{La structure confinante pr{\'e}sente deux tailles caract{\'e}ristiques
+    $L_{1}$ et $L_{2}$. Un fluide dont le libre parcours moyen des particules
+    est $\lambda$ s'{\'e}coule dans cette structure. Ce probl{\`e}me peut donc pr{\'e}senter
+    deux r{\'e}gimes d'{\'e}coulements distincts.}
+  \label{fig:regimes-poreux}
+\end{figure}
+
+Illustrons maintenant la possibilit{\'e} que plusieurs r{\'e}gimes d'{\'e}coulement puissent
+coexister. Une premi{\`e}re circonstance envisageable est repr{\'e}sent{\'e}e
+figure~\ref{fig:regimes-poreux}, o{\`u} l'on consid{\`e}re une structure confinante
+form{\'e}e de deux canaux connect{\'e}s. L'un est de taille $L_{1}$ et l'autre de taille
+$L_{2} < L_{1}$. Supposons alors qu'un gaz, dans des conditions normales, s'y
+{\'e}coule. Le libre parcours moyen d'un gaz dans ces conditions est toujours de
+l'ordre de la centaine de nanom{\`e}tres, soit $\lambda \sim 10^{-7}\,m$. Si nous
+consid{\'e}rons que l'{\'e}coulement dans le canal de taille $L_{2}$ est en r{\'e}gime de
+glissement, avec $K_{n\,2} \sim 0,1$, alors cela implique que $L_{2} \sim 10\,
+\lambda \sim 1\,\mu m$. Pour que deux r{\'e}gimes coexistent, il suffit que
+l'{\'e}coulement dans le canal de taille $L_{1}$ soit en r{\'e}gime hydrodynamique, soit
+que $K_{n\,1} \gtrsim 0,01$, d'o{\`u} $L_{1} \gtrsim 10\, L_{2} \sim 10\,\mu m$. Une
+telle situation n'est pas exceptionnelle dans nombre de mat{\'e}riaux poreux. Comme
+exemple, donnons le cas du charbon, dont les pores les plus petits ont une
+taille de l'ordre du nanom{\`e}tre~\cite{Rodrigues2002} et pour lequel les effets de
+confinement modifient la perm{\'e}abilit{\'e} aux gaz\footnote{Dans les liquides, le libre
+  parcours moyen des mol{\'e}cules est de l'ordre de la taille des mol{\'e}cules, soit
+  quelques angstr{\"o}ms. Les {\'e}coulements de liquides sont donc toujours en r{\'e}gime
+  hydrodynamique ; ils ne glissent donc pas, ou peu. Au contraire, un gaz est
+  susceptible de glisser si la g{\'e}om{\'e}trie du milieu et son libre parcours moyen
+  le permettent. Le glissement du gaz aux parois et le non-glissement du
+  liquide, induit une diff{\'e}rence de perm{\'e}abilit{\'e} au gaz et au liquide. Ce
+  ph{\'e}nom{\`e}ne est connu sous le nom d'effet Klinkenberg.}~(voir par
+exemple~\cite{Zhu2007971}).
+
+\begin{figure}[h]
+  \centering
+  \input{images/introduction/poiseuille-pr1.pdf_t}
+  \caption{{\'E}coulement sous pression {\`a} travers un long canal. La longueur $L'$ du
+    canal est tr{\`e}s grande par rapport {\`a} sa largeur $L$. La longueur
+    macroscopique pertinente pour d{\'e}finir le nombre de Knudsen est ici la largeur
+    $L$ du canal.}
+  \label{fig:poiseuille-pr1}
+\end{figure}
+
+La situation pr{\'e}c{\'e}dente montre que diff{\'e}rents r{\'e}gimes d'{\'e}coulements peuvent
+coexister au sein d'un m{\^e}me domaine, pour des raisons d'ordre
+g{\'e}om{\'e}trique. Cependant, l'existence de plusieurs tailles caract{\'e}ristiques dans
+une structure n'est pas l'unique cause possible {\`a} la coexistence de plusieurs
+r{\'e}gimes. En effet, une autre circonstance pouvant pr{\'e}senter le m{\^e}me type de
+propri{\'e}t{\'e}, est celle de l'{\'e}coulement d'un gaz {\`a} travers un long canal de largeur
+$L$ constante, sous un gradient de pression important. Pour illustrer cela,
+consid{\'e}rons la situation repr{\'e}sent{\'e}e sur la
+figure~\ref{fig:poiseuille-pr1}. Pour simplifier le raisonnement, le probl{\`e}me
+est consid{\'e}r{\'e} isotherme {\`a} la temp{\'e}rature $T_{0}$. Le gaz est mis en mouvement
+par un gradient de pression $-\nabla p = (p_{e} - p_{s})/L'$, impos{\'e}e entre
+l'entr{\'e}e et la sortie du canal. La temp{\'e}rature {\'e}tant consid{\'e}r{\'e}e uniforme et
+{\'e}gale {\`a} $T_{0}$, la pression ne d{\'e}pend que de la densit{\'e} locale $n$ dans le
+canal. Les pressions en entr{\'e}e ($p_{e}$) et en sortie ($p_{s} < p_{e}$) ne
+d{\'e}pendent donc que des valeurs des densit{\'e}s $n_{e}$ et $n_{s}$, auxquelles
+correspondent des libres parcours moyens $\lambda_{e}$ et $\lambda_{s}$
+diff{\'e}rents et tels que $\lambda_{s} > \lambda_{e}$, car $\lambda \propto
+n^{-1}$. Il s'ensuit que la valeur du nombre de Knudsen varie le long du canal,
+avec une valeur $K_{n\,e}$ {\`a} l'entr{\'e}e et $K_{n\,s} > K_{n\,e}$ {\`a} la
+sortie. Ainsi, si la pression le long du canal varie dans de grandes
+proportions, il est encore possible que diff{\'e}rents r{\'e}gimes d'{\'e}coulement
+coexistent, bien que la structure ne poss{\`e}de qu'une seule longueur
+caract{\'e}ristique.
+
+Dans le cas g{\'e}n{\'e}ral, les deux effets {\'e}nonc{\'e}s ci-avant peuvent bien s{\^u}r se
+cumuler et le r{\'e}gime de l'{\'e}coulement d{\'e}pendra {\`a} la fois de la g{\'e}om{\'e}trie et du
+libre parcours moyen local.
+
+Ce qu'il faut retenir, c'est que dans certaines circonstances, plusieurs r{\'e}gimes
+d'{\'e}coulement peuvent coexister au sein du milieu dans lequel on cherche {\`a}
+simuler l'{\'e}coulement d'un fluide. Notamment, dans les milieux micro-poreux, o{\`u}
+les {\'e}coulements de gaz sont susceptibles d'{\^e}tre dans des r{\'e}gimes allant de
+l'hydrodynamique jusqu'au r{\'e}gime transitionnel. Or, il n'existe pas encore {\`a} ce
+jour de m{\'e}thode capable d'aborder de tels probl{\`e}mes de mani{\`e}re efficace, et la
+recherche sur ce probl{\`e}me n'est qu'{\`a} ses d{\'e}buts, bien que, comme il l'a {\'e}t{\'e} dit
+plus haut, des m{\'e}thodes existent pour traiter ces diff{\'e}rents r{\'e}gimes
+d'{\'e}coulement, mais dans des domaines ind{\'e}pendamment les uns des autres. Au vue
+du succ{\`e}s des m{\'e}thodes de Boltzmann sur r{\'e}seaux (LBM) pour r{\'e}soudre des
+{\'e}coulements en r{\'e}gime hydrodynamique et {\'e}tant donn{\'e} leur fondement cin{\'e}tique,
+elles semblent {\^e}tre de bonnes candidates pour {\^e}tre {\'e}tendues jusqu'au r{\'e}gime
+transitionnel. Tel est l'objet de cette th{\`e}se.
+
+\section{Plan de la th{\`e}se}
+\label{sec:plan-de-la-these}
+
+Le plan de cette th{\`e}se est le suivant. Dans le
+chapitre~\ref{chap:elements-theorie-cinetique}, intitul{\'e} ``{\'E}l{\'e}ments de th{\'e}orie
+cin{\'e}tique'', serons introduits les concepts et notions fondamentales de la
+physique statistique hors d'{\'e}quilibre. Cette introduction {\`a} la th{\'e}orie cin{\'e}tique
+permettra de replacer les LBM dans ce cadre th{\'e}orique\footnote{Celles-ci sont en
+  effet souvent pr{\'e}sent{\'e}es comme des m{\'e}thodes particuli{\`e}res de r{\'e}solution des
+  {\'e}quations de Navier-Stokes, construites sur la base d'automates cellulaires
+  (les ``Lattice-gas cellular automata'' introduit par Frisch \andal
+  \cite{Frisch1986} {\`a} la fin des ann{\'e}es 80).}.  Dans le
+chapitre~\ref{chap:limite-hydrodynamique-boltzmann}, intitul{\'e} ``Limite
+hydrodynamique de l’{\'e}quation de Boltzmann'', la relation entre la description
+cin{\'e}tique et l'hydrodynamique sera pr{\'e}sent{\'e}e. Nous montrerons que dans la limite
+des petits nombres de Knudsen, la r{\'e}solution de l'{\'e}quation de Boltzmann est
+{\'e}quivalente {\`a} la r{\'e}solution des {\'e}quations de Navier-Stokes. Dans le
+chapitre~\ref{chap:ecoulements-glissants}, intitul{\'e} ``{\'E}coulements glissants et
+transitionnels'', nous introduirons les effets produits par l'{\'e}loignement {\`a}
+{\'e}quilibre. Nous commencerons par pr{\'e}senter les conditions aux bords cin{\'e}tiques
+de Maxwell, puis nous verrons que pour des nombres de Knudsen finis, un
+glissement du fluide sur les parois appara{\^\i}t. L'effet de ce glissement sur un
+{\'e}coulement de Poiseuille sera alors discut{\'e} en d{\'e}tail. Ce chapitre se terminera
+par une description rapide d'effets thermiques induits par le confinement : le
+saut de temp{\'e}rature {\`a} la paroi et le ph{\'e}nom{\`e}ne de transpiration thermique. Dans
+le chapitre~\ref{chap:boltzmann-sur-reseau}, intitul{\'e} ``L’{\'e}quation de Boltzmann
+sur r{\'e}seau'', sera propos{\'e}e une nouvelle m{\'e}thode de r{\'e}solution de l'{\'e}quation de
+Boltzmann-BGK, construite sur la base des LBM. Dans le
+chapitre~\ref{chap:applications}, intitul{\'e} ``Validation et applications de la
+m{\'e}thode'', la m{\'e}thode propos{\'e}e au chapitre~\ref{chap:boltzmann-sur-reseau} sera
+valid{\'e}e sur quelques cas tests, dont les mises en \oe{}uvre sont donn{\'e}es et
+comment{\'e}es en annexe~\ref{chap:Codes}. Ces tests pourront constituer, moyennant
+des modification mineures, une base pour l'{\'e}tude de cas concrets. Enfin, une
+conclusion {\`a} cette dissertation, ainsi que quelques perspectives, seront donn{\'e}es
+au chapitre~\ref{chap:conclusion}.
+
+
+%%% local Variables: 
+%%% mode: latex
+%%% TeX-master: "these"
+%%% End: 

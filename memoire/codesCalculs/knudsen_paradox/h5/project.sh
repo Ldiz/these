@@ -1,0 +1,1 @@
+emacs *.cpp *.hpp input&

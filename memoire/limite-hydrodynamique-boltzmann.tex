@@ -1,0 +1,500 @@
+\chapter[Limite hydrodynamique de l'{\'e}quation de Boltzmann]{Limite hydrodynamique
+  de \\ l'{\'e}quation de Boltzmann}
+\label{chap:limite-hydrodynamique-boltzmann}
+
+Le comportement hydrodynamique d'un fluide ne se manifeste que sur des
+intervalles de temps beaucoup plus longs que le temps de relaxation $\tau$ et
+des distances beaucoup plus grandes que le libre parcours moyen $\lambda$ des
+particules. Cette s{\'e}paration des {\'e}chelles micro/macro, caract{\'e}ris{\'e}e par de
+petits nombres de Knudsen ($K_{n} \ll 1$), implique que le fluide soit toujours
+tr{\`e}s proche de l'{\'e}quilibre.
+
+De fa{\c c}on g{\'e}n{\'e}rale, l'{\'e}quation de Boltzmann-BGK~\eqref{eq:Boltzmann-BGK} est
+{\'e}quivalente {\`a} une hi{\'e}rarchie d'{\'e}quations de bilan sur les moments de la fonction
+de distribution. Cette hi{\'e}rarchie permet, tout comme l'{\'e}quation de
+Boltzmann-BGK, de repr{\'e}senter l'{\'e}volution d'un gaz dont la fonction de
+distribution est arbitrairement {\'e}loign{\'e}e de l'{\'e}quilibre ; du moins en
+principe. Cependant, cette hi{\'e}rarchie est ouverte et il est n{\'e}cessaire, pour la
+rendre op{\'e}rationnelle, de d{\'e}terminer des relations de fermeture.
+
+Dans ce chapitre, nous commencerons par {\'e}crire et commenter cette
+hi{\'e}rarchie. Apr{\`e}s avoir montr{\'e} que les trois premi{\`e}res {\'e}quations de la
+hi{\'e}rarchie des moments sont des {\'e}quations de bilan sur les invariants
+collisionnels, nous verrons que la r{\'e}solution de l'{\'e}quation de Boltzmann-BGK
+{\'e}quivaut, lorsque la limite hydrodynamique est atteinte, {\`a} r{\'e}soudre les
+{\'e}quations classiques de la MMC, \ie les {\'e}quations de continuit{\'e} sur les champs
+de densit{\'e}, d'impulsion et d'{\'e}nergie.
+
+\section{Hi{\'e}rarchie des moments}
+\label{sec:hierarchie-des-moments-sans-force}
+
+L'obtention de l'{\'e}volution des moments associ{\'e}s {\`a} l'{\'e}volution de la fonction de
+distribution, se fait par int{\'e}gration de l'{\'e}quation de
+Boltzmann~\eqref{eq:Boltzmann-BGK} pond{\'e}r{\'e}e par $\Psi_{k}(\vv) = \bigotimes^{k}
+\vv$ sur l'espace des vitesses. Dans le cas o{\`u} le terme de force est nul,
+$\Psi_{k}$ ne d{\'e}pendant ni de l'espace, ni du temps, nous obtenons :
+\begin{equation}
+  \frac{\partial}{\partial t} \int \Psi_{k}(\vv)\,f d\vv +
+  \nablax \int
+  \underbrace{\Psi_{k}(\vv)\,\vv}_{\Psi_{k+1}(\vv)}\,f d\vv = \int
+  \Psi_{k}(\vv)\left( \frac{\partial f}{\partial t}\right)_{coll} d\vv.
+\end{equation}
+Ou encore, comme le moment d'ordre $k$ de $f$ est $\cm_{k} =  \int \Psi_{k}\,f
+d\vv$ :
+\begin{equation} 
+  \label{eq:billan-Mk}
+  \drt \cm_{k} + \nabla \cm_{k+1} =
+  \left( \frac{\partial \cm_{k}}{\partial t}\right)_{coll}.
+\end{equation}
+
+Ce syst{\`e}me d'{\'e}quations aux d{\'e}riv{\'e}s partielles indic{\'e}es en $k$ s'appelle la
+\emph{hi{\'e}rarchie des moments de $f$}. Cette hi{\'e}rarchie est ouverte, en ce sens
+que la r{\'e}solution de l'{\'e}quation d'ordre $k$ n{\'e}cessite la solution de l'{\'e}quation
+d'ordre $k+1$. Pour fermer cette hi{\'e}rarchie, nous introduirons plus tard
+certaines hypoth{\`e}ses sur la fonction de distribution. Nous pouvons n{\'e}anmoins lui
+donner un sens. En effet, {\`a} un rang $k$ donn{\'e}, cette {\'e}quation signifie que dans
+un volume $\cv$ de l'espace des configurations, d{\'e}limit{\'e} par la surface
+$\partial \cv$, la variation temporelle du moment $\cm_{k}$, est {\'e}gale au flux
+entrant du moment $\cm_{k+1}$ {\`a} travers $\partial \cv$, plus la variation de
+$\cm_{k}$ due aux collisions. Pour s'en convaincre, il suffit d'int{\'e}grer
+l'{\'e}quation~(\ref{eq:billan-Mk}) sur le volume $\cv$, puis gr{\^a}ce {\`a} la formule
+d'Ostrogradsky, {\`a} transformer l'int{\'e}grale de $\nabla \cm_{k+1}$ en int{\'e}grale de
+surface sur $\partial \cv$. Soit :
+\begin{equation}
+  \int_{\cv} \nabla \cm_{k+1}\;dV = \int_{\partial \cv} \cm_{k+1} d\V{s},
+\end{equation}
+o{\`u} $d\V{s}$ est le vecteur normal {\`a} la surface, dirig{\'e} vers l'ext{\'e}rieur, et de
+longueur {\'e}gale {\`a} l'{\'e}l{\'e}ment qu'il repr{\'e}sente.
+
+Soit, apr{\`e}s remplacement :
+\begin{equation}
+  \drt \int_{\cv} \cm_{k} dV  = - \int_{\partial \cv} \cm_{k+1} d\V{s} +
+  \int_{\cv} \left( \frac{\partial \cm_{k}}{\partial t}\right)_{coll}dV.
+\end{equation}
+
+Rappelons enfin que cette hi{\'e}rarchie repr{\'e}sente l'{\'e}volution d'un gaz dont la
+fonction de distribution est arbitraire. Nous pourrions donc envisager
+de l'utiliser en lieu et place de l'{\'e}quation de Boltzmann. 
+
+\section{Invariants collisionnels}
+\label{sec:invariants-collisionnels}
+
+Regardons dans un premier temps la variation que l'op{\'e}rateur de collisions
+produit sur les moments de $f$. Pour ce faire, multiplions l'op{\'e}rateur de
+collision par la fonction $\Psi_{k}(\vv) = \bigotimes^{k}\vv$, puis int{\'e}grons
+sur l'espace de vitesses :
+\begin{equation}
+  \left( \frac{\partial \cm_{k}}{\partial t}\right)_{coll} =
+  -\frac{1}{\tau} \int \Psi_{k}(\vv)(f - \feq) d\vv = -\frac{1}{\tau} (\cm_{k} -
+  \cm^{eq}_{k}).
+\end{equation}
+Nous avons vu, lors de la recherche de la fonction de distribution d'{\'e}quilibre
+(cf. section~\ref{sec:fonction-de-distribution-equilibre}), que la densit{\'e}, l'impulsion
+et l'{\'e}nergie interne {\'e}taient conserv{\'e}es lors des collisions :
+\begin{align}
+  \rho &= \int f d\vv = \int \feq d\vv \equiv \cm_{0} = \cm_{0}^{eq}, \\
+  \rho \V{u} &= \int \vv f d\vv = \int \vv \feq d\vv \equiv \cm_{1} =  \cm_{1}^{eq},\\
+  2\,\rho\,\varepsilon &= \int | \vv - \V{u} |^2 \,f d\vv = \int | \vv
+  - \V{u} |^2 \feq d\vv \equiv Tr(\cm_{2}) = Tr(\cm_{2}^{eq}).
+\end{align}
+Cette propri{\'e}t{\'e} impose donc :
+\begin{align}
+  \left( \frac{\partial \cm_{0}}{\partial t}\right)_{coll} =
+  \left( \frac{\partial \cm_{1}}{\partial t}\right)_{coll} = 
+  \left( \frac{\partial Tr(\cm_{2})}{\partial t}\right)_{coll} = 0.
+\end{align}
+Nous pouvons donc {\'e}crire que si $\chi(\vx,\vv,t)$ est un invariant
+collisionnel, alors :
+\begin{equation}
+  \int \chi(\vx,\vv,t) \left(\frac{\partial f}{\partial t}\right)_{coll} d\vv = 0.
+\end{equation}
+
+\section{{\'E}quations de bilan local sur les invariants collisionnels}
+\label{sec:bilan-local-invariants-collisionnels}
+
+Ces {\'e}quations s'obtiennent en multipliant l'{\'e}quation de Boltzmann par un
+invariant collisionnel et en l'int{\'e}grant sur l'espace des vitesses :
+\begin{equation}
+ \int \chi(\vx,\vv,t) \left( \drt f + \vv\cdot\nablax f +
+   \V{g}\cdot\nablav f\right) d\vv = 0.
+\end{equation}
+{\'E}quation que l'on peut r{\'e}{\'e}crire sous la forme suivante :
+\begin{equation}
+  \label{eq:bilanGeneral}
+  \drt \langle \rho \chi \rangle - \rho\langle \drt \chi \rangle  + \nablax
+  \cdot \langle \rho \chi \vv \rangle - \rho  \langle \vv \cdot \nablax
+  \chi\rangle - \rho  \langle \V{g}\cdot \nablav \chi \rangle = 0,
+\end{equation}
+o{\`u} nous avons r{\'e}introduit l'op{\'e}rateur de moyenne :
+\begin{equation}
+  \label{eq:moy-observable-normalisee}
+  \langle \ca \rangle(\vx,t) = \frac{1}{\rho} \int \ca\,f\,  d\vv.
+\end{equation}
+On d{\'e}duit alors de cette {\'e}quation g{\'e}n{\'e}rale de bilan local, les {\'e}quations de
+bilans pour la masse, l'impulsion et l'{\'e}nergie interne.
+
+\subsection{Bilan de masse}
+
+Pour $\chi = 1$, on obtient gr{\^a}ce {\`a} l'{\'e}quation~\eqref{eq:bilanGeneral} :
+\begin{equation}
+   \drt \rho + \nabla \cdot (\rho \vu) =  0.
+\end{equation}
+Ou encore, en utilisant la d{\'e}riv{\'e}e particulaire $\Dt = \drt + \vu \nabla$ :
+\begin{equation}
+  \label{eq:bilanMasse}
+  \Dt \rho + \rho \nabla \cdot \vu =  0.
+\end{equation}
+
+\subsection{Bilan de quantit{\'e} de mouvement}
+
+Pour $\chi = \vv $, on obtient gr{\^a}ce {\`a} l'{\'e}quation~\eqref{eq:bilanGeneral} :
+\begin{equation}
+  \drt(\rho \vu)   + \nabla
+  \cdot \langle \rho  \vv\vv \rangle = \rho \V g,
+\end{equation}
+que l'on peut r{\'e}{\'e}crire, connaissant l'expression du tenseur des pressions :
+\begin{equation}
+  \V P = \int \vxi\vxi\,f\, d\vxi,\quad (\vxi = \vv - \vu),
+\end{equation}
+sous la forme :
+\begin{equation}
+  \drt(\rho \vu) + \nabla \cdot (\rho  \vu\vu) + \nabla \cdot \V P = \rho \V g,
+\end{equation}
+ou encore :
+\begin{equation}
+  \label{eq:bilanQuantMouvementb}
+  \rho \Dt\vu = \rho \V g - \nabla \cdot \V P.
+\end{equation}
+
+On a vu section~\ref{sec:fonction-de-distribution-et-grandeurs-macroscopiques}
+que $\V P = \V\Pi + \I p $, avec $p = \rho k_{B}T/m = \rho \theta$, la pression
+cin{\'e}tique et $\V \Pi$ le tenseur des contraintes visqueuses, qui est de trace
+nulle. On pourra donc encore {\'e}crire :
+\begin{equation}
+  \label{eq:bilanQuantMouvement}
+  \rho \Dt\vu = \rho \V g - \nabla p - \nabla \cdot \V \Pi,
+\end{equation}
+o{\`u} $\rho \V g - \nabla p$ est la pression motrice et $\nabla \cdot \V \Pi$ la
+dissipation visqueuse.
+
+\subsection{Bilan d'{\'e}nergie interne}
+
+Pour $\chi = |\vv-\vu|^{2}/2 = \vxi^{2}/2$, on obtient, gr{\^a}ce {\`a}
+l'{\'e}quation~\eqref{eq:bilanGeneral} :
+\begin{equation}
+  \drt(\rho\,\varepsilon + \rho\, \vu^{2})   + \nabla
+  \cdot \langle\frac{1}{2}  \vxi\vxi^{2} \rangle = 0,
+\end{equation}
+que l'on r{\'e}{\'e}crira : 
+\begin{equation}
+  \drt(\rho\,\varepsilon + \rho\, \vu^{2})   + \nabla
+  \cdot\left[ \vu \left(\rho\,\varepsilon + \rho\, \vu^{2} \right) + \V P \cdot
+    \V u + \V q \right] = 0,
+\end{equation}
+sachant que le flux de chaleur (\cf Eq.~\eqref{eq:Q}), ou d'{\'e}nergie interne par
+conduction, est :
+\begin{equation}
+  \label{eq:moment-q}
+  2\,\V q = \int \vxi\vxi^{2} f(\vx,\vv,t)\, d \vv,
+\end{equation}
+
+Finalement, en utilisant la d{\'e}riv{\'e}e particulaire $\Dt$, on {\'e}crira sous forme compacte : 
+\begin{equation}
+  \label{eq:bilanEnergieInterne}
+  \rho \Dt\,\varepsilon + \nabla \cdot \V q + \V P : (\nabla \vu) = 0,
+\end{equation}
+o{\`u} l'op{\'e}rateur ``$:$'' est le produit tensoriel totalement contract{\'e}.
+
+\section{{\'E}quations hydrodynamiques}
+\label{sec:equations-hydrodynamiques}
+
+  
+En l'{\'e}tat, nous ne pouvons pas utiliser les {\'e}quations de bilans
+\eqref{eq:bilanMasse}, \eqref{eq:bilanQuantMouvement} et
+\eqref{eq:bilanEnergieInterne}, car elles sont pour l'instant d{\'e}pourvues de
+relations de fermeture ou autrement dit, d'{\'e}quations constitutives. En effet,
+les {\'e}quations de bilans de quantit{\'e} de mouvement et d'{\'e}nergie interne font
+intervenir le tenseur des contraintes visqueuses $\V P$ et le flux de chaleur
+par conduction $\V q$. Or, ces quantit{\'e}s sont des moments de la fonction de
+distribution $f$, dont le calcul n{\'e}cessite d'en conna{\^\i}tre l'expression. Il nous
+faut donc d{\'e}terminer une forme pertinente de $f$ pour en d{\'e}duire $\V P$ et $\V
+q$ et ainsi donner aux {\'e}quations de bilan pr{\'e}c{\'e}dentes un sens physique, celui
+des {\'e}quations hydrodynamiques. Pour trouver une forme pertinente pour $f$, nous
+suivrons la d{\'e}marche de Chapman et Enskog, pr{\'e}sent{\'e}e ici.
+
+Rappelons d'abord que le comportement hydrodynamique d'un fluide n{\'e}cessite la
+s{\'e}paration des {\'e}chelles micro/macro. Cette s{\'e}paration, caract{\'e}ris{\'e}e par un
+nombre de Knudsen ($Kn= \lambda/L$) petit, implique que le fluide soit toujours
+tr{\`e}s proche de l'{\'e}quilibre thermodynamique local.
+
+Pour de tels syst{\`e}mes, proches de l'{\'e}quilibre, il semble naturel d'utiliser la
+th{\'e}orie des perturbations. C'est ce qui est fait dans le \emph{d{\'e}veloppement de
+  Chapman-Enskog}, qui consiste en un d{\'e}veloppement perturbatif de la fonction
+de distribution $f$, autour de l'{\'e}quilibre local $\feq$.
+
+Le \emph{petit param{\`e}tre} $\epsilon$ utilis{\'e} dans le d{\'e}veloppement devant
+refl{\'e}ter la \emph{s{\'e}paration des {\'e}chelles}, il pourra {\^e}tre assimil{\'e} au nombre de
+Knudsen. De plus, nous supposerons que $f$ ne s'{\'e}carte que lin{\'e}airement de
+l'{\'e}quilibre\footnote{Il faut en effet se demander ici, s'il est justifi{\'e} de
+  poursuivre le d{\'e}veloppement de $f$ au-del{\`a} de l'ordre en $\epsilon$. En effet,
+  {\'e}tant donn{\'e} la petitesse de $\epsilon \equiv K_{n}$, le fluide doit se trouver
+  tr{\`e}s proche de l'{\'e}quilibre et son {\'e}loignement {\`a} celui-ci devrait donc se
+  limiter {\`a} une r{\'e}ponse lin{\'e}aire. N{\'e}anmoins, des d{\'e}veloppements {\`a} des ordres
+  sup{\'e}rieurs sont pratiqu{\'e}s et d{\'e}bouchent sur les syst{\`e}mes d'{\'e}quations de
+  Burnett~\cite{GarciaColin2008149,Bao20084139,Xue20014139,Xu2004} (limit{\'e}es {\`a}
+  des nombres de Knudsen $K_{n} \le 0,1$ pour les premi{\`e}res
+  (cf.~\cite{Xue20014139})) et Super-Burnett~\cite{Xu2003}. Ce probl{\`e}me d{\'e}passe
+  le cadre de cette th{\`e}se et nous nous limiterons au cas de la r{\'e}ponse lin{\'e}aire,
+  qui est suffisant pour obtenir les {\'e}quations de Navier-Stokes-Fourier.}. On
+{\'e}crira donc $f$ sous la forme suivante :
+\begin{align}
+  \label{eq:pert-f}
+  f = f^{(0)} + f^{(1)},
+\end{align}
+o{\`u} $f^{(0)}$ est d'ordre $\epsilon^{0} = 1$ et $f^{(1)}$ d'ordre $\epsilon$, on
+{\`a} donc $f^{(1)} \ll f^{(0)}$ et $f^{(0)} \equiv \feq$.
+
+{\`A} l'ordre z{\'e}ro en $\epsilon$, pour $f = \feq$, les contraintes visqueuses $\V
+\Pi^{(0)}$ et le flux de chaleur $\V q^{(0)}$, moments associ{\'e}s de la
+distribution de Maxwell-Boltzmann, sont nuls. On parle donc, {\`a} cet ordre,
+d'hydrodynamique non dissipative et les {\'e}quations hydrodynamiques associ{\'e}es sont
+les {\'e}quations d'Euler.
+
+{\`A} l'ordre 1 en $\epsilon$, la contribution aux contraintes visqueuses $\V
+P^{(1)}$ et au flux de chaleur $\V q^{(1)}$ sont les moments associ{\'e}s de la
+distribution $f^{(1)}$, dont nous ne connaissons pour l'instant pas
+l'expression. Tachons donc d'{\'e}valuer l'ordre de grandeur de cette partie hors
+{\'e}quilibre de $f$. Sachant que la longueur caract{\'e}ristique macroscopique de notre
+syst{\`e}me est $L$ et consid{\'e}rant la vitesse du son $c_{s}$ comme vitesse
+caract{\'e}ristique, nous pouvons approximer la partie transport de l'{\'e}quation de
+Boltzmann~\eqref{eq:Boltzmann-BGK} par :
+\begin{equation}
+ %\label{eq:Boltzmann-BGK}
+  \cl f \sim \frac{c_{s}}{L} f.
+\end{equation}
+Ainsi, nous aurons :
+\begin{equation}
+ %\label{eq:Boltzmann-BGK}
+ \frac{c_{s}}{L} f \sim -\frac{1}{\tau}(f - \feq),
+\end{equation}
+soit, en rempla{\c c}ant $f$ par son d{\'e}veloppement perturbatif~\eqref{eq:pert-f} :
+\begin{equation}
+ %\label{eq:Boltzmann-BGK}
+ \frac{c_{s}}{L} f^{(0)} + \frac{c_{s}}{L} f^{(1)} \sim -\frac{1}{\tau}( f^{(0)} + f^{(1)}- \feq),
+\end{equation}
+qui selon les hypoth{\`e}ses $f^{(1)} \ll f^{(0)}$ et $f^{(0)} \equiv \feq$, donne :
+\begin{equation}
+ %\label{eq:Boltzmann-BGK}
+ \frac{c_{s}}{L} \feq \sim -\frac{1}{\tau}f^{(1)}.
+\end{equation}
+Cette expression nous permet d'{\'e}crire :
+\begin{equation}
+ %\label{eq:Boltzmann-BGK}
+ f^{(1)} \sim - \frac{\tau c_{s}}{L} \feq = - K_{n} \feq,
+\end{equation}
+car $\tau c_{s} = \lambda$ est le libre parcours moyen des particules. On montre
+ainsi que $f^{(1)}$ est bien d'ordre $\epsilon \equiv K_{n}$, et que ce
+d{\'e}veloppement ne sera valide que dans la limite hydrodynamique.
+
+Formellement, nous {\'e}crirons finalement :
+\begin{equation}
+ %\label{eq:Boltzmann-BGK}
+ \cl \feq  = -\frac{1}{\tau} f^{(1)},
+\end{equation}
+ou encore :
+\begin{equation}
+ \label{eq:f1}
+ f^{(1)} = -\tau\left(\dr[t] + \vv\cdot\dr[\vx] + \V g \cdot\dr[\vv]  \right) \feq,
+\end{equation}
+{\`a} l'ordre d'approximation consid{\'e}r{\'e}.
+
+L'{\'e}quation~\eqref{eq:f1} nous permet alors de calculer les contraintes
+visqueuses $\V P^{(1)}$ et le flux de chaleur $\V q^{(1)}$, moments associ{\'e}s
+de la distribution $f^{(1)}$, car l'expression de $\feq$ est connue. Apr{\`e}s
+quelques calculs, relativement techniques (voir par
+exemple Pottier~\cite{pottier2007} ou Wolf-Gladrow\cite{Wolf-Gladrow}), on obtient :
+\begin{equation}
+ \V P^{(1)} = - \rho \nu \V \Lambda,
+\end{equation}
+avec $\nu = \theta\tau$ la viscosit{\'e} cin{\'e}matique et $\V \Lambda$ le tenseur
+d{\'e}viatorique, tel que :
+\begin{equation}
+  \Lambda_{\alpha\beta} = \dr[\alpha] u_{\beta} + \dr[\beta]
+  u_{\alpha} - \frac{2}{D}\dr[\gamma] u_{\gamma}\delta_{\alpha\beta}.
+\end{equation}
+
+Le Tenseur des pressions est finalement $\V P = \V P^{(0)} + \V P^{(1)}$ :
+\begin{equation}
+ \V P = \rho \theta \I - \rho \nu \V \Lambda,
+\end{equation}
+la viscosit{\'e} de volume est donc nulle.
+
+
+Et pour $\V q^{(1)} \equiv \V q$ :
+\begin{equation}
+  \V q = - \left(\frac{D + 2}{2} \right) \rho \alpha \V \nabla \theta.
+\end{equation}
+
+Dans cette expression, $\alpha = \theta\tau$, est la diffusivit{\'e} thermique et le
+facteur $(D + 2)/2 = C_{p}$, est la capacit{\'e} calorifique pour un gaz
+monoatomique.
+
+Pour ce d{\'e}veloppement de $f$, au premier ordre en $\epsilon$, les {\'e}quations
+hydrodynamiques obtenues sont celles de Navier-Stokes-Fourier, valides pour les
+fluides dissipatifs, \ie visqueux et conducteurs de la chaleur.
+
+On remarquera que dans l'approximation du temps de relaxation, la viscosit{\'e}
+cin{\'e}matique (diffusion de quantit{\'e} de mouvement) et la diffusivit{\'e} thermique
+sont {\'e}gales. Le nombre de Prandtl $P_{r} = \nu / \alpha$ sera donc {\'e}gal {\`a}
+l'unit{\'e}.
+
+Une autre m{\'e}thode pour d{\'e}terminer une forme pertinente pour $f$ a {\'e}t{\'e} propos{\'e}e
+par H. Grad~\cite{GradMoments1949,GradHermite1949}. Elle consiste {\`a} rechercher
+des solutions de l'{\'e}quation Boltzmann-BGK projet{\'e}e sur la base des polyn{\^o}mes
+d'Hermite. La m{\'e}thode de Grad permet de d{\'e}terminer des {\'e}quations pour le tenseur
+des pressions et le flux d'{\'e}nergie, formant, avec les {\'e}quations de bilan
+\eqref{eq:bilanMasse}, \eqref{eq:bilanQuantMouvement} et
+\eqref{eq:bilanEnergieInterne} ce que l'on appelle la th{\'e}orie des 13 moments de
+Grad. Nous n'entrerons pas ici dans les d{\'e}tails du d{\'e}veloppement de cette
+th{\'e}orie, mais utiliserons le d{\'e}veloppement selon les polyn{\^o}mes d'Hermite. Car
+comme cela a {\'e}t{\'e} propos{\'e} r{\'e}cemment par Shan et He~\cite{ShanHe1998}
+(voir~\cite{Zhang2006} pour une pr{\'e}sentation plus simple de la m{\'e}thode) et
+comme nous le verrons, partir d'un tel d{\'e}veloppement permet d'{\'e}tendre les
+m{\'e}thodes de Boltzmann sur r{\'e}seau (LBM) au r{\'e}gime transitionnel. La d{\'e}marche de
+d{\'e}veloppement des LBM propos{\'e}e par Shan et He pr{\'e}sente certains int{\'e}r{\^e}ts pour
+l'hydrodynamique. Notamment, pour corriger un d{\'e}faut d'invariance galil{\'e}enne des
+sch{\'e}mas LBM~\cite{Nie2008} ou encore supporter la thermique (voir en priorit{\'e}
+les travaux de Karlin, Bardow et Ansumali). Signalons enfin que cette d{\'e}marche
+n'a pour l'instant {\'e}t{\'e} que tr{\`e}s peu exploit{\'e}e pour {\'e}tendre les LBM aux
+{\'e}coulements microscopiques. Les principaux travaux effectu{\'e}s en ce sens
+(principalement par Kim~\cite{Kim20088655,Kim200816702,Kim200826704} et
+Ansumali~\cite{Chikatamarla2006,Ansumali2006289}, bien que Ansumali ne d{\'e}veloppe
+pas la fonction d'{\'e}quilibre de la m{\^e}me fa{\c c}on) sont tous bas{\'e}s sur l'utilisation
+d'une quadratique de Gauss-Hermite d'ordre 4 (que nous appellerons
+$\ch_{4}$).
+
+L'analyse syst{\'e}matique des diff{\'e}rents ordres r{\'e}alis{\'e}e dans cette th{\`e}se est
+in{\'e}dite. Cette analyse nous permettra par ailleurs de proposer un nouveau type
+de sch{\'e}mas, que nous qualifierons de composites. Ces sch{\'e}mas seront introduits
+pour acc{\'e}l{\'e}rer la convergence de la proc{\'e}dure de Shan et He, que nous verrons
+{\^e}tre lente.
+
+\section{Temps de relaxation}
+\label{sec:temps-relaxation}
+
+Comme cela a {\'e}t{\'e} montr{\'e} dans la section pr{\'e}c{\'e}dente, le temps de relaxation vers
+l'{\'e}quilibre $\tau$ est un param{\`e}tre essentiel. Il permet en effet de d{\'e}finir la
+viscosit{\'e} et la conductivit{\'e} thermique du gaz (de fa{\c c}on non ind{\'e}pendante dans
+notre cas) donc de param{\'e}trer nos simulations. En effet, pour des probl{\`e}mes
+anisothermes --le nombre de Prandtl {\'e}tant fix{\'e} {\`a} l'unit{\'e} dans l'approximation du
+temps de relaxation unique-- seuls deux nombres sans dimension seront
+n{\'e}cessaires pour d{\'e}finir une similitude entre une situation physique et une
+simulation. Ces deux nombres seront un couple pris dans
+$\{K_{n},\,R_{e},\,M_{a}\}$, {\'e}tant donn{\'e}e la relation qui existe entre ces trois
+derniers (\cf annexe~\ref{sec:relat-kn-re-ma}).
+
+
+Jusqu'{\`a} pr{\'e}sent, aucune hypoth{\`e}se sur la d{\'e}pendance du temps de relaxation avec
+les grandeurs macroscopiques, telles que la densit{\'e} ou la temp{\'e}rature, n'a {\'e}t{\'e}
+faite, or de telles d{\'e}pendances existent. En effet, une augmentation de la
+densit{\'e} ayant pour effet de diminuer la distance intermol{\'e}culaire moyenne,
+celle-ci aura pour effet d'augmenter la fr{\'e}quence de collision et donc de
+diminuer le temps de relaxation. D'autre part, la section efficace de collision
+des mol{\'e}cules est d{\'e}pendante de leur vitesse relative, et comme une augmentation
+de la temp{\'e}rature est assimilable (en moyenne quadratique), {\`a} une augmentation
+de cette vitesse relative. Alors, {\`a} une augmentation de la temp{\'e}rature
+correspondra une diminution de la section efficace de collision, donc {\`a} une
+diminution du temps de relaxation.
+
+
+\subsection{Temps de relaxation local}
+\label{sec:temps-relaxation-local}
+
+Le temps de relaxation vers l'{\'e}quilibre $\tau$ d{\'e}termine donc, ici, {\`a} la fois la
+viscosit{\'e} $\nu$ et la diffusivit{\'e} thermique $\alpha$. Cependant, ce temps
+d{\'e}pendra localement de la densit{\'e} $\rho$ et de la temp{\'e}rature $\theta$. En
+effet, une augmentation de la densit{\'e} ou de la temp{\'e}rature augmentera la
+fr{\'e}quence de collision entre les particules du fluide et donc, diminuera le
+temps de relaxation.
+
+La loi g{\'e}n{\'e}ralement admise pour d{\'e}finir $\tau (\rho,\theta)$ est la suivante :
+\begin{equation}
+  \label{eq:tau-local}
+  \tau (\rho, \theta) = \tau_{0} \frac{\rho_{0}}{\rho} \left(
+    \frac{\theta_{0}}{\theta} \right)^{1-\varphi},
+\end{equation}
+o{\`u} $\rho_{0}$ et $\theta_{0}$ sont la densit{\'e} et la temp{\'e}rature de r{\'e}f{\'e}rence,
+pour lesquelles le temps de relaxation est $\tau_{0}$ et o{\`u} $\varphi$ est appel{\'e}
+l'\emph{exposant thermique} du gaz. Il d{\'e}pend du potentiel d'interaction entre
+les particules du fluide. Par la suite nous consid{\'e}rerons des gaz de sph{\`e}res
+dures, pour lesquels $\varphi = 1/2$. Les ouvrages de Hirschfelder
+\andal~\cite{Hischfelder1954} et de Chapman \andal~\cite{chapman1991}
+fournissent des compl{\'e}ments sur ce sujet, entre autres.
+
+\subsection{Temps de relaxation et nombre de Knudsen}
+\label{sec:temps-relaxation-knudsen}
+
+Partant de la relation entre les nombres de Knudsen, de Mach et de Reynolds (\cf
+Annexe~\ref{chap:nombres-sans-dimension}) :
+\begin{equation}
+%  \label{eq:}
+  K_{n} \sim \frac{M_{a}}{R_{e}},
+\end{equation}
+nous obtenons\footnote{Le facteur $A$ d{\'e}pend du mod{\`e}le utilis{\'e} pour obtenir la
+  relation entre les nombres $K_{n,}$, $M_{a}$ et $R_{e}$. Il est g{\'e}n{\'e}ralement
+  pris {\'e}gal {\`a} $A = \sqrt{\gamma\pi/2}$, cependant les sch{\'e}mas d{\'e}velopp{\'e}s dans
+  cette th{\`e}se ont pour coefficient $A = \sqrt{2.5} \ne \sqrt{\pi/2}$ en deux
+  dimensions.} :
+\begin{equation}
+%  \label{eq:}
+  K_{n} =  \frac{A \nu}{L\sqrt{\theta}}.
+\end{equation}
+Or, nous savons que la viscosit{\'e} est reli{\'e}e au temps de relaxation $\tau$, par
+$\nu = \theta \tau$, o{\`u} $\theta$ est la temp{\'e}rature. D'o{\`u}, d'apr{\`e}s
+l'expression~\eqref{eq:tau-local} du temps de relaxation :
+\begin{equation}
+  \label{eq:kn-tau}
+  K_{n} =  \frac{A}{L\sqrt{\theta}}\,\theta \,\tau_{0} \frac{\rho_{0}}{\rho} \left(
+    \frac{\theta_{0}}{\theta} \right)^{1-\varphi}.
+\end{equation}
+
+Consid{\'e}rons alors un Knudsen de r{\'e}f{\'e}rence $K_{n0}$, d{\'e}fini {\`a} la densit{\'e}
+$\rho_{0}$ et {\`a} la temp{\'e}rature $\theta_{0}$, il s'{\'e}crit, {\'e}tant donn{\'e}
+l'expression pr{\'e}c{\'e}dente :
+\begin{equation}
+  \label{eq:kn0}
+  K_{n0} =  \frac{A}{L\sqrt{\theta_{0}}}\,\theta_{0} \,\tau_{0},
+\end{equation}
+d'o{\`u} le temps de relaxation associ{\'e} :
+\begin{equation}
+  \label{eq:tau0-kn0}
+ \tau_{0} =  K_{n0}  \frac{L}{A\sqrt{\theta_{0}}}.
+\end{equation}
+%On remarquera que le param{\`e}tre $\varphi$ n'intervient pas ici.
+
+Finalement, en rempla{\c c}ant $\tau_{0}$ (Eq.~\eqref{eq:tau0-kn0}) dans l'expression
+de $K_{n}$ (Eq.~\eqref{eq:kn-tau}), nous obtenons l'expression du nombre de
+Knudsen local :
+\begin{equation}
+  \label{eq:kn-local-general}
+  K_{n} = K_{n0}\, \frac{\rho_{0}}{\rho} \left(
+    \frac{\theta_{0}}{\theta} \right)^{1/2-\varphi},
+\end{equation}
+qui dans le cas d'un gaz de sph{\`e}res dures ($\varphi = 1/2$) devient :
+\begin{equation}
+  \label{eq:kn-local}
+  K_{n} = K_{n0}\, \frac{\rho_{0}}{\rho},
+\end{equation} 
+que l'on remarquera {\^e}tre ind{\'e}pendant de la temp{\'e}rature pour les sph{\`e}res dures.
+
+Ce r{\'e}sultat est int{\'e}ressant, car il montre la possibilit{\'e} de faire varier
+localement le nombre de Knudsen, donc le r{\'e}gime de l'{\'e}coulement, par la
+variation de la densit{\'e} locale $\rho$. Ce cas de figure sera {\'e}tudi{\'e}
+section~\ref{sec:ecoulements-sous-pression}, o{\`u} un {\'e}coulement mis
+en mouvement par un gradient de densit{\'e} dans un long canal sera simul{\'e}.
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "these"
+%%% End: 
+

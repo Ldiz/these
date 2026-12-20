@@ -1,0 +1,691 @@
+\chapter[{\'E}coulements glissants et transitionnels]{{\'E}coulements glissants et \\ transitionnels}
+\label{chap:ecoulements-glissants}
+
+Ce chapitre porte sur les r{\'e}gimes non hydrodynamiques, caract{\'e}ris{\'e}s par des
+nombres de Knudsen finis, compris dans la fourchette $0,01 \lesssim K_{n} \lesssim
+10$.
+
+Le r{\'e}gime de glissement correspond {\`a} des {\'e}coulements dont le nombre de Knudsen
+est typiquement compris entre $0,01$ et $0,1$. La particularit{\'e} de ce r{\'e}gime est
+que le fluide peut encore {\^e}tre repr{\'e}sent{\'e} par la MMC. Cependant, certaines
+hypoth{\`e}ses ne sont plus valides, notamment celle de non-glissement appliqu{\'e}e
+comme condition aux limites {\`a} la surface des corps solides d{\'e}limitant
+l'{\'e}coulement. Cette hypoth{\`e}se n'est pas la seule {\`a} ne plus {\^e}tre applicable, en
+effet, tous les champs pr{\'e}sentent \textit{a priori} dans ce r{\'e}gime, une
+discontinuit{\'e} (du moins une variation sur une tr{\`e}s courte distance) aux
+interfaces gaz-solide. L'{\'e}paisseur sur laquelle cette variation brutale des
+champs se produit s'appelle la \emph{couche de Knudsen}. {\`A} l'int{\'e}rieur de cette
+couche, dont la taille est de l'ordre du libre parcours moyen, les mol{\'e}cules ne
+collisionnent quasiment pas entre elles et y volent donc
+quasi librement. Au-del{\`a} de la couche de Knudsen, se trouve la \emph{couche de
+  Prandtl}, dans laquelle les mol{\'e}cules du fluide collisionnent suffisamment
+pour que le r{\'e}gime hydrodynamique soit atteint, donc que les {\'e}quations de
+Navier-Stokes soient applicables.
+
+Le r{\'e}gime transitionnel correspond, quant {\`a} lui, {\`a} des {\'e}coulements pour lesquels
+le nombre de Knudsen est compris entre $0,1$ et $10$. Il appara{\^\i}t lorsque
+l'{\'e}paisseur de la couche de Knudsen devient non n{\'e}gligeable par rapport {\`a} la
+taille $L$ caract{\'e}ristique de l'{\'e}coulement. Typiquement, lorsque celle-ci est de
+l'ordre de $L/10$, {\'e}tant donn{\'e} que l'{\'e}paisseur de la couche de Knudsen est de
+l'ordre du libre parcours moyen. {\`A} partir de cette limite ($K_{n}\approx 0,1$),
+la couche de Knudsen commence {\`a} envahir l'ensemble de l'{\'e}coulement et les
+collisions n'y sont plus suffisantes pour que le r{\'e}gime hydrodynamique soit
+atteint.
+
+Finalement, lorsque la taille caract{\'e}ristique $L$ de l'{\'e}coulement devient de
+l'ordre de l'{\'e}paisseur de la couche de Knudsen, alors les mol{\'e}cules de
+l'{\'e}coulement ne collisionnent quasiment plus entre elles et l'{\'e}coulement est un
+{\'e}coulement de particules libres, que l'on appelle aussi un gaz de Knudsen. Dans ce
+cas limite, les seules collisions que subissent les mol{\'e}cules du gaz sont celles
+avec les parois.
+
+Ces deux derniers r{\'e}gimes, transitionnel et de Knudsen, ont donc pour point
+commun la couche de Knudsen, qui est un effet de bord et dont l'influence sur
+l'{\'e}coulement est d'autant plus marqu{\'e}e que le nombre de Knudsen est
+grand. L'{\'e}tude de ces deux r{\'e}gimes commencera donc naturellement par l'{\'e}tude des
+conditions aux limites sur les surfaces solides. Nous verrons ensuite l'effet
+que produit le glissement sur un {\'e}coulement de Poiseuille plan, cependant, nous
+nous limiterons au r{\'e}gime de glissement, car aucune solution analytique n'existe
+au-del{\`a} de ce r{\'e}gime. Pour le r{\'e}gime transitionnel, nous aurons donc recours {\`a}
+des mesures exp{\'e}rimentales de d{\'e}bits pour v{\'e}rifier les r{\'e}sultats
+num{\'e}riques. Finalement, quelques effets thermiques serons introduits et
+comment{\'e}s.
+
+\section{Conditions aux bords}
+\label{sec:conditions-bords}
+
+Cette section concerne les conditions que doit satisfaire la fonction de
+distribution $f$ sur une surface solide. Dans le cas d'un gaz s'{\'e}coulant autour
+ou {\`a} l'int{\'e}rieur d'une r{\'e}gion born{\'e}e par un ou plusieurs objets solides, ces
+conditions aux bords doivent rendre compte de l'interaction des particules du
+gaz avec les parois. La difficult{\'e} th{\'e}orique de ce probl{\`e}me r{\'e}side
+principalement dans le manque d'information sur la structure des surfaces et sur
+le potentiel d'interaction des mol{\'e}cules avec celles-ci. En effet, une mol{\'e}cule
+arrivant {\`a} la surface du solide peut, par exemple, {\^e}tre adsorb{\'e}e, r{\'e}agir
+chimiquement ou encore heurter une autre mol{\'e}cule de gaz d{\'e}j{\`a} adsorb{\'e}e. De plus,
+la surface du solide peut pr{\'e}senter une certaine porosit{\'e} ({\`a} une {\'e}chelle plus
+petite que celle que l'on consid{\`e}re), dans laquelle les mol{\'e}cules peuvent {\^e}tre
+pi{\'e}g{\'e}es. Pour mod{\'e}liser l'ensemble de ces ph{\'e}nom{\`e}nes, nous allons introduire le
+mod{\`e}le d'interaction simplifi{\'e}, propos{\'e} par
+Maxwell~\cite{Kogan,Cercignani,bird94} et consid{\'e}rerons que les parois sont non
+poreuses et non adsorbantes.
+
+\subsection{Conditions aux bords cin{\'e}tiques}
+\label{sec:bords-cinetiques}
+
+\begin{figure}[h]
+  \centering
+  \input{images/ecoulements-glissants/bords.pdf_t}
+  \caption{Illustration de la diffusion par une paroi d'un faisceau de
+    particules incidentes {\`a} la vitesse $\vxi'$. La vitesse des particules
+    r{\'e}{\'e}mises est not{\'e}e $\vxi$. Le vecteur $\V n$ est la normale {\`a} la paroi,
+    dirig{\'e}e vers le fluide.}
+  \label{fig:bords}
+\end{figure}
+
+Consid{\'e}rons une paroi $\partial R$ (\cf\figref{fig:bords}), d{\'e}finie en chacun de
+ses points $\vx_{W} \in \partial R$, par la connaissance de sa vitesse $\V
+U_{W}$, de sa temp{\'e}rature $T_{W}$ et de sa normale sortante $\V n$. Par la
+suite, nous exprimerons la fonction de distribution dans le r{\'e}f{\'e}rentiel de la
+paroi, soit $f(\vxi)$, avec $\vxi = \vv - \V U_{W}$ ; de plus nous noterons
+$\vxi'$ (tq. $\vxi'\cdot \V n < 0$) la vitesse des particules incidentes et
+$\vxi$ (tq. $\vxi\cdot \V n >0$) celle des particules r{\'e}{\'e}mises. Finalement, la
+fonction de distribution des particules {\`a} l'{\'e}quilibre avec la paroi, dans le
+r{\'e}f{\'e}rentiel de celle-ci, sera not{\'e}e $\feq_{W}\equiv \feq(\rho_{W}, 0,T_{W})$.
+
+D{\'e}finissons maintenant un op{\'e}rateur $\cb(\vxi' \rightarrow \vxi)$ repr{\'e}sentant la
+densit{\'e} de probabilit{\'e} qu'une mol{\'e}cule de vitesse comprise entre $\vxi'$ et
+$\vxi' + \delta \vxi'$, heurte la paroi en $\vx_{W}$ et en ressorte avec une vitesse
+comprise entre $\vxi$ et $\vxi + \delta \vxi$. Si la paroi est non poreuse et
+non adsorbante, nous pouvons {\'e}crire :
+\begin{equation}
+  \label{eq:fluxf}
+  | \vxi \cdot \V n | \, f(\vxi) =
+  \int_{\vxi' \cdot \V n < 0} | \vxi' \cdot \V n | \,
+  f(\vxi') \cb(\vxi' \rightarrow \vxi) d \vxi', \qquad  (\vxi \cdot \V n > 0),
+\end{equation}
+avec la propri{\'e}t{\'e} suivante sur $\cb(\vxi' \rightarrow \vxi)$ :
+\begin{equation}
+  \label{eq:intB}
+  \int_{\vxi \cdot \V n > 0} \cb(\vxi' \rightarrow \vxi) d \vxi = 1,
+\end{equation}
+signifiant qu'une mol{\'e}cule incidente est s{\^u}re d'{\^e}tre r{\'e}{\'e}mise. En effet, ces deux
+{\'e}quations \eqref{eq:fluxf} et \eqref{eq:intB} nous permettent de montrer que la
+composante normale de l'impulsion hydrodynamique s'annule {\`a} la paroi :
+\begin{align}
+  \label{eq:nru0}
+  \V n \cdot \rho\vu_{W} & = \int \V n \cdot \vxi f(\vxi) \, d \vxi \\ \nonumber
+  & = \int_{\vxi \cdot \V n > 0} | \vxi \cdot \V n | \, f(\vxi) \, d \vxi -
+  \int_{\vxi' \cdot \V n < 0} | \vxi' \cdot \V n | \, f(\vxi')\, d \vxi'\\\nonumber
+  & = \int_{\vxi \cdot \V n > 0} d \vxi\left[ \int_{\vxi' \cdot \V n < 0} \cb(\vxi'
+  \rightarrow \vxi) | \vxi' \cdot \V n | \, f(\vxi') \, d \vxi' \right] -
+  \int_{\vxi' \cdot \V n < 0} | \vxi' \cdot \V n | \, f(\vxi')\, d \vxi'\\\nonumber
+  & = \int_{\vxi' \cdot \V n < 0} | \vxi' \cdot \V n | \, f(\vxi')\, d \vxi' -
+  \int_{\vxi' \cdot \V n < 0} | \vxi' \cdot \V n | \, f(\vxi')\, d \vxi' = 0,
+\end{align}
+o{\`u} nous avons tenu compte des {\'e}quations \eqref{eq:fluxf} et \eqref{eq:intB}.
+
+Une autre propri{\'e}t{\'e} importante du noyau de collision $\cb$ est la suivante :
+\begin{equation}
+  \label{eq:bilantdetaille}
+  | \vxi' \cdot \V n | \, \feq_{W}(\vxi')\, \cb(\vxi' \rightarrow
+  \vxi) =  | \vxi \cdot \V n | \, \feq_{W}(\vxi)\, \cb(-\vxi \rightarrow
+  -\vxi'),
+\end{equation}
+
+que l'on appelle \emph{condition de balance d{\'e}taill{\'e}e}, ou de
+\emph{r{\'e}ciprocit{\'e}}~\cite{Cercignani}. Une interpr{\'e}tation physique de
+l'{\'e}quation~\eqref{eq:bilantdetaille} est que si le fluide d{\'e}limit{\'e} par la paroi
+est {\`a} l'{\'e}quilibre $\feq_{W}$ {\`a} la vitesse $\V U_{W}$ et {\`a} la temp{\'e}rature
+$T_{W}$, alors le syst{\`e}me est invariant dans le temps, par cons{\'e}quent, il est
+invariant par un renversement du temps, dont l'effet est d'inverser les vitesses
+$\vxi$ et $\vxi'$. Le flux de particules de vitesse $\vxi'$ qui alimente la
+vitesse $\vxi$ de la fonction de distribution est donc {\'e}gal, {\`a} l'{\'e}quilibre, au
+flux de particules de vitesses $-\vxi$ pour peupler la vitesse $-\vxi'$ de la
+fonction de distribution.
+
+Une cons{\'e}quence de l'{\'e}quation~\eqref{eq:bilantdetaille} est que si la fonction
+de distribution incidente est une maxwellienne de la paroi, alors la fonction de
+distribution {\'e}mergente sera aussi une maxwellienne de la paroi. D'o{\`u} la
+propri{\'e}t{\'e} suivante :
+\begin{equation}
+  \label{eq:fluxfeq}
+  | \vxi \cdot \V n | \,  \feq_{W}(\vxi)  =
+  \int_{\vxi' \cdot \V n < 0} | \vxi' \cdot \V n | \,
+  \feq_{W}(\vxi')\, \cb(\vxi' \rightarrow \vxi) d \vxi',
+\end{equation}
+{\'e}quivalente {\`a} l'{\'e}quation \eqref{eq:fluxf}, mais pour la fonction d'{\'e}quilibre.
+
+
+\subsection{Mod{\`e}le de Maxwell}
+\label{sec:modele-mawxell}
+
+De fa{\c c}on rigoureuse, il est impossible de construire le noyau de collisions
+$\cb(\vxi' \rightarrow \vxi)$ du fait de la complexit{\'e} des interactions
+sous-jacentes entre le fluide et la paroi. Le mod{\`e}le de Maxwell consiste {\`a}
+consid{\'e}rer que l'interaction du fluide avec la paroi correspond au m{\'e}lange de
+deux types d'interactions {\'e}l{\'e}mentaires. Les mol{\'e}cules peuvent soit {\^e}tre
+r{\'e}flect{\'e}es sp{\'e}culairement sur la surface, nous avons alors :
+\begin{equation}
+  f(\vx_{W},\vxi,t) = f(\vx_{W},\underbrace{\vxi - 2\V n (\V n \cdot \vxi)}_{\vxi'},t),\quad
+  (\vxi\cdot \V n > 0,\, \vxi'\cdot \V n < 0),
+\end{equation}
+soit {\^e}tre diffus{\'e}es apr{\`e}s avoir thermalis{\'e} avec la paroi. La fonction de
+distribution des particules r{\'e}{\'e}mises sera donc la distribution de
+Maxwell-Boltzmann $\feq_{W}$ dont la vitesse moyenne et la temp{\'e}rature sont
+celles de la paroi.
+
+Le mod{\`e}le de Maxwell tient compte de ces deux ph{\'e}nom{\`e}nes, en les pond{\'e}rant par
+un coefficient $\beta$ (tq. $0 \le \beta \le 1$), appel{\'e} \emph{coefficient
+  d'accommodation}, d'o{\`u} la fonction de distribution r{\'e}{\'e}mise suivante :
+\begin{equation}
+  f(\vx_{W},\vxi,t) = (1-\beta)\,f(\vx_{W},\vxi - 2\V n (\V n
+  \cdot \vxi),t) + \beta\,\feq_{W}(\vx_{W},\vxi,t).
+\end{equation}
+
+Consid{\'e}rons alors les cas particuliers $\beta=0$ et $\beta=1$. Pour $\beta = 0$,
+la paroi est totalement r{\'e}fl{\'e}chissante et le noyau de collision est simplement :
+\begin{equation}
+ \cb_{\text{sp}}(\vxi' \rightarrow \vxi) = \delta(\vxi' - \vxi - 2\V n (\V n \cdot \vxi)).
+\end{equation}
+
+Pour $\beta = 1$, le fluide qui {\'e}merge de la surface solide adopte la fonction
+de distribution d'{\'e}quilibre de la paroi. Ainsi, la fonction de distribution
+{\'e}mergente perd totalement la m{\'e}moire de ce qu'elle {\'e}tait, avant de heurter la
+surface. Le peuplement des faisceaux de vitesses $\vxi$ (fonction de
+distribution {\'e}mergente) est donc ind{\'e}pendant du peuplement des faisceaux de
+vitesses $\vxi'$ (fonction de distribution incidente). {\`A} partir de
+l'{\'e}quation~\eqref{eq:fluxfeq}, nous obtenons le noyau de collision pour une
+paroi totalement diffusante :
+\begin{equation}
+  \label{Bdiff}
+  \cb_{\text{diff}}(\vxi) \equiv \cb(\vxi' \rightarrow \vxi) =
+  \frac{ | \vxi \cdot \V n | \, \feq_{W}(\vxi)}{\int_{\vxi' \cdot
+      \V n < 0} | \vxi' \cdot \V n | \, \feq_{W}(\vxi') d \vxi'}.
+\end{equation}
+
+En r{\'e}injectant le noyau de collision pr{\'e}c{\'e}dent dans
+l'{\'e}quation~\eqref{eq:fluxfeq}, nous obtenons l'expression pour la fonction de
+distribution {\'e}mergente pour $\beta=1$ :
+\begin{equation}
+  f(\vx_{W},\vxi,t) = \feq_{W}(\vx_{W},\vxi,t) \frac{\int_{\vxi'
+      \cdot \V n < 0} | \vxi \cdot \V n | \, f(\vx_{W},\vxi',t) d \vxi }
+  {\int_{\vxi' \cdot \V n < 0} | \vxi' \cdot \V n | \, \feq_{W}(\vx_{W},\vxi',t),
+    d \vxi'},
+\end{equation}
+que l'on appelle les conditions aux bords diffus.
+
+Finalement, pour $\beta$ quelconque, l'expression pour la fonction de
+distribution {\'e}mergente est la suivante :
+\begin{align}
+  \nonumber
+  f(\vx_{W},\vxi,t) &= (1-\beta)\,f(\vx_{W},\vxi - 2\V n (\V n \cdot
+  \vxi),t)\\
+  &\quad + \beta\,\feq_{W}(\vx_{W},\vxi,t) \frac{\int_{\vxi' \cdot \V n < 0} |
+    \vxi \cdot \V n | \, f(\vx_{W},\vxi',t) d \vxi } {\int_{\vxi' \cdot \V n < 0} |
+    \vxi' \cdot \V n | \, \feq_{W}(\vx_{W},\vxi',t) d \vxi'}.
+\end{align}
+
+\section{Vitesse de glissement {\`a} la paroi}
+\label{sec:vitesse-de-glissement}
+
+Maintenant que nous avons une expression explicite pour la fonction de
+distribution sur la paroi, nous pouvons, en calculant son second moment, {\'e}valuer
+la vitesse hydrodynamique sur celle-ci :
+\begin{eqnarray}
+  \rho \vu_{W} &=& \int \vxi f(\vxi) \, d \vxi \\\nonumber
+  &=& \int_{\vxi \cdot \V n > 0} \vxi \, f(\vxi) \, d \vxi + \int_{\vxi' \cdot \V n
+    \le 0} \vxi' \, f(\vxi')\, d \vxi' \\\nonumber
+  &=& \int_{\vxi' \cdot \V n < 0} \vxi' \, f(\vxi')\, d \vxi' \\\nonumber
+  & & + \;(1- \beta) \int_{\vxi \cdot \V n > 0} \vxi f(\vx,\vxi - 2\V n (\V n \cdot \vxi),t) d \vxi\\
+  & & + \;\beta \int_{\vxi \cdot \V n > 0} \vxi\feq_{W}(\vx,\vxi,t)
+  \frac{\int_{\vxi' \cdot \V n < 0} | \vxi \cdot \V n | \, f(\vx,\vxi',t) d \vxi
+  } {\int_{\vxi' \cdot \V n < 0} | \vxi' \cdot \V n | \, \feq_{W}(\vx,\vxi',t) d
+    \vxi'} d \vxi.
+\end{eqnarray}
+
+Et comme nous savons que la composante normale est nulle (\cf
+Eq.~\eqref{eq:nru0}), la vitesse tangentielle {\`a} la paroi sera simplement la
+norme de $u_{w} = |\vu_{W}|$. Cependant, cette {\'e}quation est difficile {\`a}
+r{\'e}soudre, car elle n{\'e}cessite la connaissance de la fonction de distribution
+incidente. Pour pallier ce probl{\`e}me nous allons chercher {\`a} exprimer la vitesse
+tangentielle sur la paroi en fonction de la vitesse tangentielle dans le fluide,
+{\`a} une distance de la surface de l'ordre du libre parcours moyen $\lambda$.
+
+\begin{figure}[h]
+  \centering
+  \input{images/ecoulements-glissants/bords-glissement.pdf_t}
+  \caption{Calcul de la vitesse du fluide sur la paroi. Les particules volent
+    librement {\`a} l'int{\'e}rieur de la couche d'{\'e}paisseur $\lambda$, leur vitesse
+    n'est donc pas affect{\'e}e {\`a} l'int{\'e}rieur de celle-ci. La vitesse des particules
+    r{\'e}{\'e}mises est $(1-\beta)$ fois la vitesse des particules incidentes
+    r{\'e}fl{\'e}chies, dont la vitesse tangentielle n'a pas chang{\'e} plus $\beta$ fois
+    la vitesse des particules diffus{\'e}es, dont la vitesse tangentielle est celle
+    de la paroi.}
+  \label{fig:bords-glissement}
+\end{figure}
+
+Dans cette couche d'une {\'e}paisseur d'un libre parcours moyen $\lambda$, aucune
+collision n'a lieu, les particules y volent donc librement, en gardant leur
+vitesse. Nous pouvons donc exprimer la vitesse tangentielle sur la paroi $u_{W}$
+comme la moyenne des vitesses tangentielles des particules incidentes depuis
+cette distance et celle des particules r{\'e}{\'e}mises {\`a} cette m{\^e}me distance (voir
+illustration \figref{fig:bords-glissement}), soit :
+\begin{equation}
+  u_{W} = \frac{1}{2}\left[ u(\vx_{W} + \lambda\V n) + (1-\beta)\,u(\vx_{W} + \lambda\V n)
+    + \beta\,U_{W} \right],
+\end{equation}
+o{\`u} $U_{w}$ est la composante tangentielle de la vitesse de la paroi $\V U_{W}$.
+
+Finalement, d{\'e}velopper $u(\vx)$ selon un d{\'e}veloppement de Taylor dans la
+direction normale {\`a} la paroi :
+\begin{equation}
+  u(\vx_{W} + \lambda\V n) = u_{W} + \lambda\V n \left.\frac{\partial u}{\partial \vx}\right|_{\vx_{W}} +  \frac{1}{2}\lambda^{2}\V n \V n
+  : \left.\frac{\partial^{2} u}{\partial \vx\partial \vx}\right|_{\vx_{W}} + \ldots, 
+\end{equation}
+nous permet de r{\'e}soudre l'{\'e}quation pour $u_{W}$, qui nous donne :
+\begin{equation}
+  \label{eq:gl1}
+  u_{W} - U_{W} = \frac{2-\beta}{\beta}\left[ \lambda\V n
+  \left.\frac{\partial u}{\partial \vx}\right|_{\vx_{W}} +
+  \frac{1}{2}\lambda^{2}\V n \V n : \left.\frac{\partial^{2} u}{\partial
+      \vx\partial \vx}\right|_{\vx_{W}} + \ldots\right].
+\end{equation}
+
+Rappelons que la vitesse $U_{W}$ est la vitesse de la paroi et que $u_{W}$ est
+celle du fluide sur celle-ci. Le membre de droite de l'{\'e}quation~\eqref{eq:gl1}
+{\'e}tant \textit{a priori} non nul, il appara{\^\i}t que, contrairement {\`a} l'hypoth{\`e}se
+classique de l'hydrodynamique, la vitesse du fluide $u_{W}$ n'est pas {\'e}gale {\`a}
+celle de la paroi $U_{W}$. Le fluide semble glisser et nous appellerons
+\emph{vitesse de glissement}, not{\'e}e $u_{\text{slip}}$, la diff{\'e}rence entre ces
+deux vitesses.
+
+Cette vitesse de glissement s'exprime sous une forme plus commune :
+\begin{equation}
+  \label{eq:glAdim}
+  \hat u_{\text{slip}} = \frac{2-\beta}{\beta}\left[ K_{n}\V n
+  \left.\frac{\partial \hat u}{\partial \hat\vx}\right|_{\hat\vx_{W}} +
+  \frac{1}{2} K_{n}^{2}\V n \V n : \left.\frac{\partial^{2} \hat u}{\partial
+      \hat\vx\partial \hat\vx}\right|_{\hat \vx_{W}} + \ldots\right],
+\end{equation}
+o{\`u} la variable d'espace $\hat \vx = \vx/L$ et le temps $\hat t = t/\tau_{M}$ ont
+{\'e}t{\'e} redimensionn{\'e}s respectivement pas la longueur $L$ et le temps $ \tau_{M}$,
+caract{\'e}ristiques de l'{\'e}chelle macroscopique/hydrodynamique. Par cons{\'e}quent les
+vitesses adimensionn{\'e}es sont telles que $\hat u = u\, \tau_{M}/L$.
+
+L'{\'e}quation~\eqref{eq:glAdim} montre que cette vitesse de glissement d{\'e}pend des
+propri{\'e}t{\'e}s de la surface solide, via le coefficient d'accommodation $\beta$, et
+du nombre de Knudsen $K_{n} = \lambda/L$. En particulier, pour une paroi
+totalement accommodante ($\beta=1$), donc des collisions aux bords totalement
+diffuses, on remarque que la vitesse de glissement s'annule lorsque $K_{n}
+\rightarrow 0$, correspondant bien {\`a} la limite hydrodynamique. L'hypoth{\`e}se de
+non-glissement utilis{\'e}e pour la r{\'e}solution des {\'e}quations de Navier-Stokes est
+donc bien retrouv{\'e}e ici. N{\'e}anmoins, pour des valeurs finies du nombre de
+Knudsen, typiquement pour $K_{n} \gtrsim 0,1$, ces effets de glissement ne
+pourront plus {\^e}tre n{\'e}glig{\'e}s. Finalement, dans la limite d'une paroi totalement
+r{\'e}fl{\'e}chissante ($\beta \rightarrow 0$), la vitesse de glissement diverge, ce qui
+signifie que le fluide glisse librement sur la surface solide, sa vitesse y est
+donc arbitraire.
+
+Par la suite, nous ne consid{\'e}rerons plus que des surfaces totalement diffuses,
+soit $\beta = 1$. Ce choix, pouvant para{\^\i}tre restrictif, est motiv{\'e} par le fait
+que les mesures exp{\'e}rimentales faites de $\beta$ sont toujours comprises entre
+$0,8$ et $1$. Les mesures de $\beta$, sont de plus tr{\`e}s impr{\'e}cises, car
+difficiles {\`a} r{\'e}aliser.
+
+En outre, l'expression de la vitesse de glissement~\eqref{eq:glAdim} a {\'e}t{\'e}
+obtenue en faisant l'approximation de l'absence de collision au sein d'une
+couche d'{\'e}paisseur $\lambda$, ce qui n'est pas exact. Nous introduirons donc des
+coefficients, not{\'e}s $C_{i}$, devant chaque terme du d{\'e}veloppement. Ces
+coefficients sont obtenus, soit par la mesure, soit par des calculs plus
+sophistiqu{\'e}s que ceux pr{\'e}sent{\'e}s ci-avant. L'expression de la vitesse de
+glissement que nous utiliserons par la suite sera donc, en se limitant {\`a} l'ordre
+deux :
+\begin{equation}
+  \label{eq:glFinal}
+  u_{\text{slip}} = C_{1}\,\lambda\,\V n
+  \left.\frac{\partial u}{\partial \vx}\right|_{\vx_{W}} +
+  C_{2}\,\lambda^{2} \,\V n \V n : \left.\frac{\partial^{2} u}{\partial
+      \vx\partial \vx}\right|_{\vx_{W}},
+\end{equation}
+ou encore, sous forme adimensionn{\'e}e :
+\begin{equation}
+  \label{eq:glAdimFinal}
+  \hat u_{\text{slip}} = C_{1}\,K_{n}\V n
+  \left.\frac{\partial \hat u}{\partial \hat\vx}\right|_{\hat\vx_{W}} +
+  C_{2}\,K_{n}^{2} \,\V n \V n : \left.\frac{\partial^{2} \hat u}{\partial
+      \hat\vx\partial \hat\vx}\right|_{\hat \vx_{W}}.
+\end{equation}
+
+Signalons enfin que cette expression de la vitesse de glissement ne sera
+valide, {\'e}tant donn{\'e} l'ordre de son d{\'e}veloppement, que pour des nombres de
+Knudsen mod{\'e}r{\'e}s, jamais sup{\'e}rieurs {\`a} 1. Nous choisirons d'imposer\footnote{La
+  valeur prise par le coefficient de glissement au premier ordre est
+  g{\'e}n{\'e}ralement $C_{1}=1$, {\`a} l'exception de Cercignani qui donne $C_{1} =
+  1,1466$. Le coefficient {\`a} l'ordre deux est quant {\`a} lui tr{\`e}s diff{\'e}rent selon
+  les auteurs, en {\'e}tant parfois m{\^e}me n{\'e}gatif. Un r{\'e}capitulatif de ces diff{\'e}rents
+  coefficients est donn{\'e} dans l'article de S. Colin et
+  L. Baldas~\cite{Colin2004521}.} $C_{1} = 1$ et obtiendrons $C_{2} = 0,13$ (\cf
+section~\ref{sec:vitesse-debitante}), par ajustement avec des mesures
+exp{\'e}rimentales de d{\'e}bits d'un {\'e}coulement de Poiseuille plan, pour diff{\'e}rents
+gaz, {\`a} diff{\'e}rents Knudsen (\cf Fig.~\ref{fig:kn-exp}).
+
+
+Nous v{\'e}rifierons que la m{\'e}thode de Boltzmann sur r{\'e}seau d{\'e}velopp{\'e}e dans cette
+th{\`e}se, supporte bien ce ph{\'e}nom{\`e}ne par l'{\'e}tude d'un {\'e}coulement de Poiseuille plan
+(section~\ref{sec:paradoxe-de-knudsen}).
+
+\section{{\'E}coulement de Poiseuille avec glissement}
+\label{sec:ecoulement-poiseuille-avec-glissement}
+
+Nous regardons ici l'effet du glissement sur les parois dans le cas d'un
+{\'e}coulement de Poiseuille plan, mis en mouvement par un champ de force ext{\'e}rieur
+$\V F = \rho \V g$ orient{\'e} parall{\`e}lement aux parois, selon les $x$ positifs. Le
+probl{\`e}me est repr{\'e}sent{\'e} figure~\ref{fig:poiseuille}. Les calculs qui suivent
+s'appuient sur les {\'e}quations de l'hydrodynamique, auxquelles nous allons
+apporter une premi{\`e}re correction en $K_{n}$ par l'incorporation des conditions
+de glissement aux parois consid{\'e}r{\'e}es pr{\'e}c{\'e}demment.
+
+\begin{figure}[h!]
+  \centering
+  \input{images/ecoulements-glissants/poiseuille.pdf_t}
+  \caption{{\'E}coulement de Poiseuille plan. La vitesse $U_{0}$ est la vitesse
+    maximale du champ de vitesse en r{\'e}gime hydrodynamique ($K_{n} \rightarrow
+    0$), repr{\'e}sent{\'e} en ligne continue. Le champ de vitesse avec glissement est
+    repr{\'e}sent{\'e} par des fl{\`e}ches.}
+  \label{fig:poiseuille}
+\end{figure}
+
+\subsection{Profil de vitesse}
+\label{sec:profil-de-vitesse}
+
+En r{\'e}gime stationnaire, les {\'e}quations de Navier-Stokes nous donnent pour le
+champ de vitesse :
+\begin{equation}
+  \label{eq:ns-stationaire}
+  \frac{d^{2} u_{x}(y)}{dy^{2}} = \frac{g_{x}}{\nu},
+\end{equation}
+o{\`u} $\nu$ est la viscosit{\'e} cin{\'e}matique du fluide et $g_{x} \equiv -g$
+l'acc{\'e}l{\'e}ration ext{\'e}rieure.
+
+Consid{\'e}rons alors les conditions aux limites de glissement donn{\'e}es par
+l'{\'e}quation~(\ref{eq:glFinal}) en $y=0$ et $y=H$ :
+\begin{align}
+  u_{x}(0) &= C_{1}\,\lambda\,\partial_{y}u_{x}(0) - C_{2}\,
+  \lambda^{2}\partial^{2}_{y}u_{x}(0), \\
+  u_{x}(H)  &= -C_{1}\,\lambda\,\partial_{y}u_{x}(H) - C_{2}\,
+  \lambda^{2}\partial^{2}_{y}u_{x}(H).
+\end{align}
+Int{\'e}grons maintenant l'{\'e}quation~\eqref{eq:ns-stationaire} :
+\begin{align}
+  \label{pois-a}
+   \frac{d u_{x}}{dy}(y) &= \frac{g_{x}}{\nu}\,y + K_{1},\\
+   \label{pois-b}
+      u_{x}(y) &= \frac{g_{x}}{2\nu}\,y^{2} + K_{1}\,y + K_{2}.
+\end{align}
+Puis d{\'e}terminons les constantes d'int{\'e}gration $K_{1}$ et $K_{2}$ gr{\^a}ce aux
+conditions aux limites. En $y = 0$ :
+\begin{align}
+  u_{x}(0) &= K_{2}\\
+  &= C_{1}\,\lambda\,\overbrace{\partial_{y}u_{x}(0)}^{\eqref{pois-a} \Rightarrow
+    K_{1}} -  C_{2}\,\lambda^{2}\overbrace{\partial^{2}_{y}u_{x}(0)}^{\eqref{eq:ns-stationaire}
+    \Rightarrow\frac{g_{x}}{\nu}}\\
+ &= C_{1}\,\lambda\,K_{1} - C_{2}\,\lambda^{2}\,\frac{g_{x}}{\nu}.
+\end{align}
+En $y = H$ :
+\begin{align}
+  u_{x}(H) &= \frac{g_{x}}{2\nu}\,H^{2} + K_{1}\,H + K_{2} \\
+  &= -C_{1}\,\lambda\,\overbrace{\partial_{y}u_{x}(H)}^{\eqref{pois-a} \Rightarrow
+    \frac{g_{x}}{\nu}H + K_{1}} - 
+  C_{2}\,\lambda^{2}\overbrace{\partial^{2}_{y}u_{x}(H)}^{\eqref{eq:ns-stationaire}
+    \Rightarrow\frac{g_{x}}{\nu}}\\
+  &=-C_{1}\,\lambda\,\left( \frac{g_{x}}{\nu}H + K_{1}\right) -
+  C_{2}\,\lambda^{2}\frac{g_{x}}{\nu},
+\end{align}
+d'o{\`u} :
+\begin{align*}
+  \begin{cases}
+    \displaystyle 
+    C_{1}\,\lambda\,K_{1} - K_{2} &= C_{2}\,\lambda^{2}\frac{g_{x}}{\nu},\\
+    (H+C_{1}\,\lambda)\,K_{1} + K_{2} &= -C_{2}\,\lambda^{2}\frac{g_{x}}{\nu} -
+    C_{1}\,\lambda\,\frac{g_{x}}{\nu}H -  \frac{g_{x}}{2\nu}\,H^{2}.
+  \end{cases}
+\end{align*}
+Soit :
+\begin{align}
+   K_{1} &=  - \frac{g_{x}}{2\nu}\,H,\\
+   K_{2} &= - \frac{g_{x}}{2\nu}\,H\, C_{1}\,\lambda -  \frac{g_{x}}{\nu}\,H\, C_{2}\,\lambda^{2}.
+\end{align}
+
+La solution de l'{\'e}quation~\eqref{eq:ns-stationaire} avec condition de glissement
+au second ordre s'{\'e}crit donc :
+\begin{equation}
+  \label{eq:sol-pois-glissement}
+  u_{x}(y) = \frac{g}{2\nu}\,H ^{2}\left( \frac{y}{H} - \frac{y^{2}}{H^{2}} +
+  C_{1}\frac{\lambda}{H} + 2\,C_{2}\frac{\lambda^{2}}{H^{2}}\right).
+\end{equation}
+Il appara{\^\i}t ici une d{\'e}pendance au nombre de Knudsen $K_{n} = \lambda/H$ via les
+termes coefficient{\'e}s en $C_{1}$ et $C_{2}$.
+
+Isolons ces termes dans l'expression pr{\'e}c{\'e}dente, il vient :
+\begin{equation}
+  \label{eq:sol-pois-glissement-kn}
+  u_{x}(y) = 4\,U_{0}\left( \frac{y}{H} - \frac{y^{2}}{H^{2}}  \right) +
+ 4\,U_{0}\left( C_{1}K_{n} + 2\,C_{2}K_{n}^{2}\right),
+\end{equation}
+
+o{\`u} l'on a pos{\'e} $U_{0} \equiv u_{x}(H/2) = \frac{g}{8\nu}\,H ^{2}$, la vitesse
+maximale de l'{\'e}coulement en r{\'e}gime hydrodynamique. Dans le membre de droite de
+cette expression, le premier terme repr{\'e}sente le champ de vitesse d'un
+{\'e}coulement de Poiseuille en r{\'e}gime hydrodynamique, c'est une parabole
+d'amplitude $U_{0}$ et dont la valeur s'annule sur les parois en $0$ et en
+$H$. Le second terme correspond quant {\`a} lui {\`a} un profil de vitesse plat, dont
+l'amplitude d{\'e}pend de $U_{0}$ et du nombre de Knudsen ; il repr{\'e}sente l'effet du
+glissement. On remarquera que dans la limite hydrodynamique ($K_{n}\rightarrow
+0$), cet effet s'annule, comme attendu.
+
+\subsection{Vitesse d{\'e}bitante}
+\label{sec:vitesse-debitante}
+
+Regardons maintenant la vitesse d{\'e}bitante (le d{\'e}bit), {\`a} travers une section de
+l'{\'e}coulement de Poiseuille, en fonction de la valeur du nombre de Knudsen. Par
+d{\'e}finition, le d{\'e}bit, not{\'e} $Q$, est la valeur moyenne de la vitesse sur une
+section du canal, soit :
+\begin{equation}
+  Q = \frac{1}{H} \int_{0}^{H} u_{x}(y) dy.
+\end{equation}
+
+En utilisant l'expression de $u_{x}(y)$ (Eq.~\ref{eq:sol-pois-glissement}),
+obtenue pr{\'e}c{\'e}demment, nous obtenons :
+\begin{equation}
+  Q = 4\,U_{0}\left( \frac{1}{6} + C_{1}K_{n} + 2\,C_{2}K_{n}^{2}\right).
+\end{equation}
+
+Il est alors d'usage~\cite{Cercignani,Ansumali2006289} de normaliser ce d{\'e}bit
+$Q$ par $4\,U_{0}\,K_{n}$. Le d{\'e}bit normalis{\'e} sera not{\'e} $Q_{0}$ et son
+expression sera :
+\begin{equation}
+  \label{eq:QonQ0}
+  Q_{0} \equiv \frac{Q}{4\,U_{0}\,K_{n}} = \frac{1}{6\,K_{n}} + C_{1} + 2\,C_{2}K_{n},
+\end{equation}
+et ne sera valide que pour des nombres de Knudsen mod{\'e}r{\'e}s $K_{n} \lesssim
+1$. Dans l'expression de $Q_{0}$, le terme $1/(6K_{n})$, correspondant au d{\'e}bit
+de l'{\'e}coulement de Poiseuille dans la limite hydrodynamique, \ie sans
+glissement.
+
+Nous proposons ici, pour d{\'e}terminer les coefficients $C_{1}$ et $C_{2}$,
+d'imposer $C_{1}=1$, valeur commun{\'e}ment admise, et d'{\'e}valuer $C_{2}$ par
+ajustement avec les valeurs exp{\'e}rimentales mesur{\'e}es par Dong~\cite{Dong1956}
+(\cf\tabref{tab:QvsKn}). {\'E}tant donn{\'e} l'ordre du d{\'e}veloppement, l'ajustement ne
+sera fait que pour $K_{n}<1$ et obtenons ainsi $C_{2}=0,13$. La courbe de
+$Q_{0}$ pour ces valeurs de $C_{1}$ et de $C_{2}$, repr{\'e}sent{\'e}
+figure~\ref{fig:kn-exp}, montre un bon accord de cette r{\'e}gression avec ces
+mesures.
+
+Dans la limite de particules libres $K_{n} \rightarrow \infty$, les travaux de
+Cercignani~\cite{Cercignani} montrent que ce d{\'e}bit normalis{\'e} cro{\^\i}t comme le
+logarithme de $K_{n}$, nous noterons :
+\begin{equation}
+  \label{eq:QinfonQ0}
+  Q_{\infty} \sim \frac{1}{\sqrt{\pi}}\log{K_{n}}.
+\end{equation}
+
+Contrairement {\`a} ce que l'on pourrait attendre, la vitesse d{\'e}bitante normalis{\'e}e
+par $4\,U_{0}\,K_{n}$ n'est donc pas une fonction strictement d{\'e}croissante de
+$K_{n}$. Elle poss{\`e}de en effet un minimum pour $K_{n} \sim 1$, comme le montre
+la repr{\'e}sentation de la figure~\ref{fig:Qexpli}, sur laquelle les diff{\'e}rents cas
+ont {\'e}t{\'e} trac{\'e}s, ainsi que des valeurs exp{\'e}rimentales. 
+
+\begin{figure}[h!]
+  \centering
+  \input{images/ecoulements-glissants/Qexplications.pdf_t}
+  \caption{Repr{\'e}sentation du d{\'e}bit normalis{\'e} en fonction du nombre de
+    Knudsen. Le fait que cette courbe de d{\'e}bit pr{\'e}sente un minimum est
+    contre-intuitif en ce sens qu'{\`a} une augmentation de $K_{n}=\lambda/H$ ({\`a}
+    $\lambda$ fix{\'e}) correspond une diminution de la distance $H$ entre les
+    plaques. On nomme ce ph{\'e}nom{\`e}ne le paradoxe de Knudsen.}
+  \label{fig:Qexpli}
+\end{figure}
+
+\begin{table}[h!]
+  \centering
+  \begin{tabular}{|c||c|c|c|c|c|c|c|c|}
+    \hline
+    $K_{n}$ & 0,1  & 0,2 & 0,5 & 1,0 & 2,0  & 3,8  & 6,6  & 10   \\
+     \hline
+    $Q/(4\,U_{0}\,K_{n})$ & 2,77 & 1,9 & 1,5 & 1,4 & 1,48 & 1,59 & 1,77 & 1,95 \\
+    \hline
+  \end{tabular}\\
+  
+  \caption{D{\'e}bits exp{\'e}rimentaux $Q/(4\,U_{0}\,K_{n})$.
+    Valeurs prises dans le nuage de points de la figure~\ref{fig:kn-exp}, issue
+    de la th{\`e}se de Dong~\cite{Dong1956}.}
+
+  \label{tab:QvsKn}
+\end{table}
+
+\begin{figure}[h!]
+  \centering
+    \includegraphics[width=.5\textwidth]{knexp.png}
+    \caption{D{\'e}bits exp{\'e}rimentaux par Dong~\cite{Dong1956} (1956), recueillis
+      dans Cercignani~\cite{Cercignani}. Les abscisses sont $\delta =
+      (K_{n})^{-1}$ et les ordonn{\'e}s le d{\'e}bit normalis{\'e} $Q/(4\,U_{0}\,K_{n})$. On
+      remarque que les r{\'e}sultats ne d{\'e}pendent que tr{\`e}s peu du gaz en
+      {\'e}coulement.}
+  \label{fig:kn-exp}
+\end{figure}
+
+Les r{\'e}sultats repr{\'e}sent{\'e}s figure~\ref{fig:Qexpli} seront utilis{\'e}s dans le
+chapitre~\ref{chap:applications} (section~\ref{sec:paradoxe-de-knudsen}) pour
+valider la m{\'e}thode d{\'e}velopp{\'e}e dans cette th{\`e}se.
+\clearpage
+
+\section{Saut de temp{\'e}rature et transpiration thermique}
+\label{sec:saut-temperature-et-rampement}
+
+Dans le cas anisotherme, d'autres ph{\'e}nom{\`e}nes peuvent appara{\^\i}tre sur les parois. Il
+ne seront pas d{\'e}riv{\'e}s comme la vitesse de glissement vue pr{\'e}c{\'e}demment, mais leurs
+expressions seront comment{\'e}es.
+
+\subsection{Saut de temp{\'e}rature}
+\label{sec:saut-temperature}
+
+De la m{\^e}me mani{\`e}re que pr{\'e}c{\'e}demment pour la vitesse, d{\'e}finissons un coefficient
+d'accommodation, mais cette fois pour la temp{\'e}rature. Il sera not{\'e} $\beta_{T}$.
+
+Alors la temp{\'e}rature du fluide sur la paroi $\hat T(\vx_{W})$ sera donn{\'e}e, sous forme
+adimensionn{\'e}e, par :
+\begin{equation}
+  \label{eq:Tj1}
+  \hat T(\vx_{W}) - \hat T_{W} = \frac{2-\beta_{T}}{\beta_{T}}
+  \frac{2\gamma}{\gamma+1}\frac{K_{n}}{P_{r}} \V n \left.\frac{\partial \hat
+      T}{\partial \hat\vx}\right|_{\hat\vx_{W}},
+\end{equation}
+o{\`u} $\gamma$ est l'indice adiabatique et $P_{r} = \nu/\alpha$ est le nombre de
+Prandtl. L'{\'e}quation~(\ref{eq:Tj1}) indique que le saut de temp{\'e}rature {\`a} la
+paroi\footnote{Pour plus de d{\'e}tails voir par exemple le livre de
+  Kogan~\cite{Kogan}.}, d{\'e}pend, entre autres, du gradient de temp{\'e}rature dans la
+direction normale {\`a} celle-ci. Nous noterons $ \hat T_{jump} = \hat T(\vx_{W}) -
+\hat T_{W}$ ce saut de temp{\'e}rature.
+
+Par simplicit{\'e}, de m{\^e}me que pr{\'e}c{\'e}demment pour la vitesse, nous consid{\'e}rons que
+le coefficient d'accommodation en temp{\'e}rature (ou en {\'e}nergie) est {\'e}gal {\`a}
+l'unit{\'e} ($\beta_{T} = 1$).  D'autre part, pour les gaz parfaits (\cf
+annexe~\ref{sec:Ma}), nous savons qu'en dimension $D$, l'indice adiabatique est
+$\gamma = (D+2)/D$, nous pouvons donc {\'e}crire :
+\begin{equation}
+  \label{eq:Tj2}
+  \hat T_{jump}(\vx_{W}) = 
+  \frac{D+2}{D+1}\frac{K_{n}}{P_{r}} \V n \left.\frac{\partial \hat T}{\partial
+      \hat\vx}\right|_{\hat\vx_{W}}.
+\end{equation}
+
+Nous v{\'e}rifierons au chapitre~\ref{chap:applications}
+(section~\ref{sec:validation-saut-de-temp{\'e}rature}) que la m{\'e}thode de Boltzmann
+sur r{\'e}seau d{\'e}velopp{\'e}e dans cette th{\`e}se supporte bien ce ph{\'e}nom{\`e}ne.
+
+%Certain d{\'e}veloppe les LBM dans se sens, par exemple Taian \andal~\cite{Tian200759}.
+
+\subsection{Transpiration thermique}
+\label{sec:transpiration-thermique}
+
+Dans le cas o{\`u} un gradient de temp{\'e}rature tangentiel {\`a} la paroi est pr{\'e}sent,
+alors la vitesse de glissement $\hat u_{W}$ au premier ordre en $\hat u$ et en
+$\hat T$, s'exprime de la fa{\c c}on suivante :
+\begin{equation}
+  \hat u_{\text{slip}} = \hat u_{W} - \hat U_{W} =
+  \frac{2-\beta}{\beta}\,K_{n}\V n \left.\frac{\partial \hat u}{\partial
+      \hat\vx}\right|_{\hat\vx_{W}} +
+  \frac{3}{2\pi}\frac{\gamma-1}{\gamma}\frac{M_{a}\,K_{n}}{E_{c}}\V t
+  \left.\frac{\partial \hat T}{\partial \hat\vx}\right|_{\hat\vx_{W}},
+\end{equation}
+o{\`u} $\V t$ est le vecteur tangent {\`a} la surface, $M_{a}$ le nombre de Mach et
+$E_{c}$ le nombre d'Eckert\footnote{Ce nombre permet de quantifier la
+  dissipation d'{\'e}nergie li{\'e}e au frottement.}, d{\'e}fini par :
+\begin{equation}
+  E_{c} = \frac{u_{0}^{2}}{C_{p}\,\Delta T},
+\end{equation}
+avec $C_{p}$ la chaleur sp{\'e}cifique et $\Delta T$ le gradient de temp{\'e}rature.
+
+Cette {\'e}quation met en lumi{\`e}re un ph{\'e}nom{\`e}ne particulier. Supposons que le fluide
+soit immobile et d{\'e}limit{\'e} par une paroi, elle-m{\^e}me immobile et dont le champ de
+temp{\'e}rature pr{\'e}sente un gradient tangentiel. Dans ce cas, l'{\'e}quation pr{\'e}c{\'e}dente
+s'{\'e}crit :
+\begin{equation}
+  \hat u_{\text{slip}} = \hat u_{W} =
+  \frac{3}{2\pi}\frac{\gamma-1}{\gamma}\frac{M_{a}\,K_{n}}{E_{c}}\V t
+  \left.\frac{\partial \hat T}{\partial \hat\vx}\right|_{\hat\vx_{W}},
+\end{equation}
+qui signifie que le fluide est mis en mouvement, dans la direction du gradient
+thermique, soit du froid vers le chaud. Ce ph{\'e}nom{\`e}ne de rampement (appel{\'e}
+``thermal transpiration'' ou ``thermal creep'' en langue anglaise) d{\'e}pend du
+nombre de Knudsen, et tend {\`a} dispara{\^\i}tre dans la limite hydrodynamique. Il est
+exploit{\'e} pour concevoir des pompes sans mouvement, aussi nomm{\'e}es compresseur de
+Knudsen~\cite{Gupta2008,Colin2004521,Tang2009}. Ce ph{\'e}nom{\`e}ne peut {\^e}tre simul{\'e}
+gr{\^a}ce {\`a} la m{\'e}thode de Boltzmann sur r{\'e}seau d{\'e}velopp{\'e}e durant cette
+th{\`e}se. Cependant, nous ne connaissons pas la validit{\'e} quantitative des r{\'e}sultats
+obtenus\footnote{En particulier, nous ne savons pas {\'e}valuer le nombre
+  d'Eckert. L'article de H. Xue \andal~\cite{Xue20014139} donne des indications
+  utiles {\`a} ce sujet pour un micro-{\'e}coulement de Couette thermique, r{\'e}solu par
+  les {\'e}quations de Burnett.}.
+
+La simulation d'{\'e}coulements confin{\'e}s mis en mouvement par ce processus fait
+l'objet de travaux, notamment par Mieussens \andal~gr{\^a}ce {\`a} une m{\'e}thode de
+r{\'e}solution de l'{\'e}quation de Boltzmann-BGK dite ``{\`a} vitesses
+discr{\`e}tes''~\cite{Mieussens2000}. Cette m{\'e}thode est diff{\'e}rente de celle
+d{\'e}velopp{\'e}e ici, le maillage de l'espace des vitesses y est r{\'e}gulier, la
+quadratique des moments est faite par une m{\'e}thode de Newton-Cotes (et non
+Gauss-Hermite). La fonction de distribution d'{\'e}quilibre y est de plus d{\'e}termin{\'e}e
+par application du th{\'e}or{\`e}me H de Boltzmann, par un sch{\'e}ma d'optimisation sous
+contrainte.
+
+Signalons enfin que dans le cas o{\`u} une paroi pr{\'e}sente une courbure, tout ce qui
+a {\'e}t{\'e} pr{\'e}sent{\'e} dans ce chapitre se complique\footnote{Voir par exemple Lockerby
+  \andal~\cite{Lockerby2004}.} et nous ne v{\'e}rifierons num{\'e}riquement ces
+propri{\'e}t{\'e}s que dans le cas de parois planes.
+
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "these"
+%%% End: 

@@ -1,0 +1,5 @@
+Simulation informations :
+Geometry file : ./in_geom.txt
+Velocity file : ./vspace.txt
+Ma = 0.05
+uMax = 0.017501058729077

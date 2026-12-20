@@ -1,0 +1,1058 @@
+\chapter{Validation et applications de la m{\'e}thode}
+\label{chap:applications}
+
+Dans ce chapitre, nous allons appliquer la m{\'e}thode d{\'e}velopp{\'e}e dans le chapitre
+pr{\'e}c{\'e}dent {\`a} diff{\'e}rents probl{\`e}mes\footnote{Les codes de calcul utilis{\'e}s pour
+  r{\'e}soudre ces probl{\`e}mes sont donn{\'e}s en annexe~\ref{chap:Codes} de ce
+  m{\'e}moire.}. Parmi les probl{\`e}mes abord{\'e}s, certains nous serviront simplement {\`a}
+valider l'aptitude des sch{\'e}mas d'une part, {\`a} capturer les effets de
+rar{\'e}faction et d'autre part, {\`a} repr{\'e}senter la conduction de la chaleur. Ces
+validations seront effectu{\'e}es de fa{\c c}on syst{\'e}matique, pour des sch{\'e}mas bas{\'e}s sur
+des quadratures de diff{\'e}rents ordres, pures et composites. En fait, nous verrons
+que l'id{\'e}e de construire les sch{\'e}mas composites d{\'e}coule des comportements
+observ{\'e}s lors de l'application des sch{\'e}mas (\textit{a posteriori}) purs.
+
+Nous commencerons par l'{\'e}tude d'un gaz unidimensionnel et p{\'e}riodique\footnote{Une
+  mise en \oe{}uvre de la m{\'e}thode en dimension 1 est donn{\'e}e en
+  annexe~\ref{sec:Mise-en-oeuvre-1D}. Le transport n'est pas r{\'e}alis{\'e} par un
+  sch{\'e}ma limiteur de flux, mais par m{\'e}thode spectrale.}. L'{\'e}tude de ce syst{\`e}me
+tr{\`e}s simple nous permettra de consid{\'e}rer, en premier lieu, le cas limite pour
+lequel les mol{\'e}cules du gaz ne subissent aucune collision.  Ce probl{\`e}me
+permettra d'observer le comportement de la m{\'e}thode dans le cas limite des
+particules libres. En second lieu, toujours en dimension 1, nous passerons {\`a} la
+validation de la thermique, en particulier, nous v{\'e}rifierons que la diffusivit{\'e}
+thermique du gaz simul{\'e} est bien celle que nous souhaitons.
+
+Nous passerons ensuite {\`a} des probl{\`e}mes {\`a} deux dimensions. En commen{\c c}ant par
+l'{\'e}tude d'un gaz plac{\'e} entre deux plans parall{\`e}les et infinis. Le domaine
+d'int{\'e}gration sera p{\'e}riodique dans une direction de l'espace et d{\'e}limit{\'e}
+par des bords cin{\'e}tiques dans l'autre direction. Ce probl{\`e}me nous permettra dans
+un premier temps de v{\'e}rifier que le saut de temp{\'e}rature {\`a} la paroi (d{\'e}pendant du
+nombre de Knudsen) est bien captur{\'e} par la m{\'e}thode. Dans ce cas les deux parois
+seront maintenues {\`a} des temp{\'e}ratures diff{\'e}rentes. Cette m{\^e}me g{\'e}om{\'e}trie nous
+permettra ensuite d'{\'e}tudier l'{\'e}coulement de Poiseuille, m{\^u} par une force
+ext{\'e}rieure. Nous proc{\'e}derons alors de m{\^e}me, par une {\'e}tude syst{\'e}matique des
+r{\'e}sultats obtenus par les diff{\'e}rents sch{\'e}mas. Nous regarderons en priorit{\'e} les
+valeurs du d{\'e}bit et la vitesse de glissement {\`a} la paroi, en fonction du nombre
+de Knudsen. Une fois le sch{\'e}ma le plus performant d{\'e}termin{\'e}, nous l'utiliserons
+pour calculer des profils des champs de vitesse et de temp{\'e}rature de
+l'{\'e}coulement de Poiseuille, pour diff{\'e}rentes valeurs du nombre de Knudsen.
+
+Finalement, ce chapitre ce terminera par l'{\'e}tude d'un {\'e}coulement {\`a} travers un
+long canal, m{\^u} par un gradient de densit{\'e}. Nous verrons par cet exemple que le
+nombre de Knudsen peut varier au point que l'{\'e}coulement change de r{\'e}gime, non
+seulement pour des raisons g{\'e}om{\'e}triques, mais aussi pour des raisons
+thermodynamiques (ici les variations de densit{\'e} le long du canal).
+
+\section{Gaz de Knudsen unidimensionnel}
+\label{sec:gaz-kn-1D}
+
+On propose en premier lieu d'{\'e}tudier, en dimension 1, la relaxation d'une
+perturbation gaussienne de la densit{\'e} dans un gaz sans collision, aussi appel{\'e}
+\emph{gaz de Knudsen}\footnote{Les r{\'e}sultats pr{\'e}sent{\'e}s ici pourront {\^e}tre
+  reproduits gr{\^a}ce au code scilab ``\emph{Gaz\textunderscore Kn.sci}'' donn{\'e} en
+  annexe~\ref{sec:code-gKn}.}. Cette situation limite est celle rencontr{\'e}e {\`a}
+l'int{\'e}rieur de la couche de Knudsen, au sein de laquelle les mol{\'e}cules du gaz ne
+collisionnent quasiment pas. Rappelons que la couche de Knudsen est pr{\'e}sente {\`a}
+proximit{\'e} des surfaces solides qui d{\'e}limitent le fluide. Le gaz pr{\'e}sent {\`a}
+l'int{\'e}rieur de cette couche provient donc en partie de la masse du fluide et en
+partie de la surface solide ; surface sur laquelle la fonction de distribution
+est thermalis{\'e}e. L'exercice propos{\'e} ici aura pour but de voir dans quelle
+mesure diff{\'e}rents sch{\'e}mas, b{\^a}tis sur des quadratures d'ordre diff{\'e}rents, sont
+susceptibles de d{\'e}crire la partie de la fonction de distribution qui se propage
+{\`a} l'int{\'e}rieur de la couche de Knudsen en provenance de la paroi. Nous
+supposerons donc que la fonction de distribution est initialement {\`a} l'{\'e}quilibre
+et que celle-ci se propage librement, \ie sans collision. De plus, nous
+supposerons qu'{\`a} la fonction de distribution initiale correspond une
+distribution de densit{\'e} gaussienne. Cette condition initiale aura l'avantage de
+donner au probl{\`e}me une solution analytique, {\`a} laquelle nous pourrons comparer
+les r{\'e}sultats num{\'e}riques.
+
+Partons de l'{\'e}quation de Boltzmann sans collision :
+\begin{equation}
+  \label{equ:boltzmann-kn}
+  \drt f + v \,\partial_{x} f = 0,
+\end{equation}
+dont la solution {\`a} l'instant $t$ est la solution caract{\'e}ristique :
+\begin{equation}
+  \label{equ:soluTr}
+  f(x, v, t) = f(x - v\,t, v, 0).
+\end{equation}
+
+Consid{\'e}rons alors la distribution d'ETG de Maxwell-Boltzmann :
+\begin{equation}
+  w_0(v) = \frac{\rho_0}{\sqrt{2 \pi\,c_0^2}}\,\exp{\left(-\frac{v^2}{2\,c_0^2}\right)},
+\end{equation}
+o{\`u} $c_{0}$ est la vitesse thermique et $\rho_{0}$ la densit{\'e} de r{\'e}f{\'e}rence, que
+nous prendrons telles que $\rho_0=1$ et $c_0=1$, d'o{\`u} :
+\begin{equation}
+  \label{equ:ETG}
+  w_0(v) = \frac{1}{\sqrt{2\pi}}\,\exp{\left(-\frac{v^2}{2}\right)}.
+\end{equation}
+Consid{\'e}rons alors dans l'espace des configurations, une perturbation gaussienne,
+d'amplitude $\alpha \ll 1$ et de largeur unit{\'e} :
+\begin{equation}
+  \label{equ:ETG_perturbe}
+  f(x,v,t=0) =  w_0(v) \left[1 + \alpha\,\exp{\left(-\frac{x^2}{2}\right)}\right].
+\end{equation}
+
+La fonction de distribution (\ref{equ:ETG}) sera utilis{\'e}e comme condition
+initiale. En utilisant la solution (\ref{equ:soluTr}), on obtient alors pour
+$f$, au temps $t$ :
+\begin{equation}
+  \label{equ:solution2}
+  f(x,v,t) =   w_0(v) \left[ 1 + \alpha\,\exp{\left(-\frac{(x-v\,t)^2}{2}\right)} \right].
+\end{equation}
+
+On ne s'int{\'e}ressera ici qu'aux trois premiers moments de $f$ {\`a} savoir, la
+densit{\'e} $\rho(x,t)$, l'impulsion $\rho(x,t)\,u(x,t)$ et l'{\'e}nergie totale
+$\rho(x,t)\,\varepsilon(x,t)$, d{\'e}finis par les int{\'e}grales suivantes :
+\begin{eqnarray}
+  \rho(x,t)                   & = & \int f(x,v,t)    \,dv, \\
+  \rho(x,t)\,u(x,t)           & = & \int v\,f(x,v,t) \,dv, \\
+  \rho(x,t)\,\varepsilon(x,t) & = & \int \frac{1}{2} |v-u(x,t)|^2 \,f(x,v,t)\,dv\\
+  & = & \rho(x,t)\,u^{2}(x,t) + \rho(x,t)\,\theta(x,t).
+\end{eqnarray}
+Le calcul de ces int{\'e}grales permet alors d'exprimer les champs macroscopiques de
+densit{\'e} $\rho(x,t)$, de vitesse $u(x,t)$ et de temp{\'e}rature $\theta(x,t)$, donn{\'e}s
+{\`a} l'instant initial par :
+\begin{eqnarray}
+  \rho(x,0)   & = & 1 + \alpha\,\exp{\left(-\frac{x^2}{2}\right)},\\
+  u(x,0)      & = & 0,\\
+  \theta(x,0) & = & 1,
+\end{eqnarray}
+dont on se servira pour initialiser la fonction de distribution d'{\'e}quilibre
+$w_0(v)$ (Eq. \ref{equ:ETG}).
+
+Finalement, pour $t > 0$, ces champs suivent les {\'e}quations d'{\'e}volution suivantes
+:
+\begin{eqnarray}
+  \label{eq:kg-rho}
+  \rho(x,t)                   & = & 1 +
+  \alpha\,\frac{1}{\sqrt{1+t^2}}\,\exp{\left(-\frac{x^2}{2\,(1+t^2)}\right)}, \\
+  \label{eq:kg-u}
+  u(x,0)           & = &\frac{1}{\rho(x,t)}
+  \alpha\,\frac{x\,t}{\sqrt{(1+t^2)^3}}\,\exp{\left(-\frac{x^2}{2\,(1+t^2)}\right)}, \\
+  \label{eq:kg-theta}\nonumber
+  \theta(x,t) & = & \frac{1}{\rho(x,t)} +
+  \frac{\alpha}{\rho(x,t)}\frac{1+t^2+(x\,t)^2}{\sqrt{(1+t^2)^5}}\,\exp{\left(-\frac{x^2}{2\,(1+t^2)}\right)}\\
+  & &  - u^{2}(x,t).
+\end{eqnarray}
+
+
+\begin{figure}[h]
+    \subfigure[Densit{\'e} {\`a} l'instant $t=1,5$.]{\input{images/applications/kg-rho4.pdf_t}}\quad
+    \subfigure[Densit{\'e} {\`a} l'instant $t=2,3$.]{\input{images/applications/kg-rho3.pdf_t}}
+    
+    \subfigure[Vitesse moyenne {\`a} l'instant $t=1,5$.]{\input{images/applications/kg-u4.pdf_t}}\quad
+     \subfigure[Vitesse moyenne {\`a} l'instant $t=2,3$.]{\input{images/applications/kg-u3.pdf_t}}
+ 
+    \subfigure[Temp{\'e}rature {\`a} l'instant $t=1,5$.]{\input{images/applications/kg-T4.pdf_t}}\quad
+    \subfigure[Temp{\'e}rature {\`a} l'instant $t=2,3$.]{\input{images/applications/kg-T3.pdf_t}}
+
+    \caption{Simulation de la relaxation d'une perturbation gaussienne de la
+      densit{\'e} pour le gaz de Knudsen. Les r{\'e}sultats montrent que l'augmentation
+      du nombre de vitesses discr{\`e}tes am{\'e}liore la solution num{\'e}rique.}
+  \label{fig:kg1}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/gk-drho1.pdf_t}
+  \caption{Valeur de la densit{\'e} $\rho(L/2,t)$ en fonction du temps discret en $x=L/2$,
+    position o{\`u} la densit{\'e} est maximale.}
+  \label{fig:gkrho01}
+\end{figure}
+
+Les figures~\ref{fig:kg1} et~\ref{fig:kg2} repr{\'e}sentent des r{\'e}sultats de
+simulations de ce probl{\`e}me obtenus gr{\^a}ce au programme donn{\'e} en
+annexe~\ref{sec:code-gKn}. La longueur de l'espace est $L=50$ et le nombre de
+n\oe{}uds est $N=2^{8}$. La figure~\ref{fig:kg1} compare les r{\'e}sultats obtenus
+pour trois quadratures ``pures'', $\ch_{3}$, $\ch_{6}$ et $\ch_{9}$ aux
+solutions analytiques (\ref{eq:kg-rho})-(\ref{eq:kg-theta}). Les champs de
+densit{\'e}, de vitesse moyenne et de temp{\'e}rature ont {\'e}t{\'e} repr{\'e}sent{\'e}s {\`a} deux
+instants diff{\'e}rents. On remarque ais{\'e}ment que l'{\'e}volution est simul{\'e}e
+correctement sur des temps d'autant plus long que l'ordre de la quadrature est
+{\'e}lev{\'e}, \ie que le nombre de vitesses discr{\`e}tes est grand. En outre, on remarque
+que les erreurs apparaissent sous forme d'oscillations autour des solutions
+th{\'e}oriques. Ces oscillations s'expliquent par la ``s{\'e}paration'' des diff{\'e}rents
+faisceaux transportant chacun une partie de la densit{\'e}, {\`a} sa propre
+vitesse. Chaque faisceaux transporte en effet simplement, comme il n'y a pas de
+collision, la fonction d'{\'e}quilibre discr{\`e}te initiale (\cf
+Eq.~(\ref{eq:feq-i-N2}) section~\ref{sec:fonction-quilibre-discrete}) :
+\begin{equation}
+  \feq_{i}(x,t=0) = \omega_{i}\,\rho(x,t=0),
+\end{equation}
+{\`a} la vitesse discr{\`e}te $v_{i}$.
+
+Ceci explique l'apparition, pour des temps suffisamment longs, d'autant de
+gaussiennes dans le champ de densit{\'e}, que de faisceaux. L'amplitude de la
+gaussienne transport{\'e}e {\`a} vitesse $v_{i}$ {\'e}tant $(1+\alpha)\,\omega_{i}$. En
+particulier, pour les quadratures d'ordre impair, comportant un faisceau de
+vitesse nulle (dont le poids $\omega_{i}$ est le plus fort), une gaussienne
+reste fixe, comme cela s'observe pour les solutions de $\ch_{3}$ et
+$\ch_{9}$. Au contraire, la solution obtenue avec $\ch_{6}$ pr{\'e}sente un creux {\`a}
+cette position, ce qui est nettement visible sur le graphe (b)
+(Fig.~\ref{fig:kg1}). Cette observation nous am{\`e}ne {\`a} repr{\'e}senter l'{\'e}volution
+dans le temps de la densit{\'e} en ce point $x=L/2$, o{\`u} se trouve le maximum de la
+gaussienne initiale. La figure~\ref{fig:gkrho01} donne l'{\'e}volution temporelle de
+la densit{\'e} $\rho(L/2,t)$ obtenue pour les quadratures $\ch_{n=3\ldots 8}$, ainsi
+que la solution analytique. Deux choses sont remarquables. La premi{\`e}re est que
+l'accroissement de l'ordre de la quadrature permet de repr{\'e}senter l'{\'e}volution de
+la densit{\'e} sur des temps de plus en plus longs, avec cependant une augmentation
+tr{\`e}s lente du temps de ``d{\'e}crochage'' {\`a} la courbe th{\'e}orique avec l'accroissement
+de l'ordre de la quadrature. La seconde chose remarquable est la mani{\`e}re dont
+les sch{\'e}mas d'ordres successifs convergent vers la solution analytique. Il
+appara{\^\i}t en effet une \emph{convergence altern{\'e}e} des sch{\'e}mas vers la solution
+th{\'e}orique, avec une surestimation syst{\'e}matique par les sch{\'e}mas d'ordres impairs
+et une sous-estimation par les sch{\'e}mas d'ordres pairs. Nous verrons plus bas,
+lors de l'{\'e}tude de l'{\'e}coulement de Poiseuille, que les courbes de d{\'e}bits en
+fonction du nombre de Knudsen pr{\'e}sentent une convergence du m{\^e}me type. Signalons
+enfin pour clore ce point, que l'{\'e}volution du champ de temp{\'e}rature pr{\'e}sente le
+m{\^e}me comportement que celui de la densit{\'e}.
+
+%% Pour le cas de l'{\'e}coulement de Poiseuille, l'explication de se comportement
+%% n'est pas aussi {\'e}vidente que pour le probl{\`e}me trait{\'e} ici, nous y reviendrons.
+
+La convergence altern{\'e}e, observ{\'e}e ici, nous a donn{\'e} l'id{\'e}e de tenter de
+compenser la sous-estimation de la densit{\'e} et de la temp{\'e}rature au point $x=L/2$
+des sch{\'e}mas pairs, par la surestimation des sch{\'e}mas impairs, en combinant deux
+sch{\'e}mas d'ordres successifs, donc de parit{\'e}s diff{\'e}rentes. Ces sch{\'e}mas sont {\`a} la
+base des quadratures composites pr{\'e}sent{\'e}es
+section~\ref{sec:quadratures}. Regardons ce qu'ils donnent sur le probl{\`e}me
+pr{\'e}c{\'e}dent. La figure~\ref{fig:gkrho02} repr{\'e}sente l'{\'e}volution de la densit{\'e} au
+maximum de la perturbation, obtenu avec le sch{\'e}ma bas{\'e} sur la quadrature
+composite $\ch_{4|5}$. Cette quadrature composite, repr{\'e}sent{\'e}e figure
+\ref{fig:quad-compos}(c), est compos{\'e}e de 9 vitesses discr{\`e}tes et nous
+comparerons les r{\'e}sultats obtenus en l'utilisant avec ceux obtenus avec les
+quadratures pures $\ch_{7}$ et $\ch_{8}$. Le nombre de vitesses discr{\`e}tes de ces
+trois sch{\'e}mas {\'e}tant comparable, il en sera de m{\^e}me des efforts num{\'e}riques {\`a}
+r{\'e}aliser pour obtenir les solutions. On remarque alors que le r{\'e}sultat obtenu
+avec $\ch_{4|5}$ suit beaucoup plus longtemps la solution th{\'e}orique que ceux
+obtenus avec $\ch_{7}$ et $\ch_{8}$. Le r{\'e}sultat de $\ch_{4|5}$ n'est cependant
+pas parfait car des erreurs apparaissent plus t{\^o}t, aux temps o{\`u} les sch{\'e}mas purs
+$\ch_{4}$ et $\ch_{5}$ qui composent $\ch_{4|5}$ ``d{\'e}crochent'' de la courbe
+th{\'e}orique (\cf Fig. \ref{fig:gkrho01}).
+
+Regardons ce qu'il en est des champs de densit{\'e}, de vitesse et de temp{\'e}rature
+obtenus avec les sch{\'e}mas bas{\'e}s sur $\ch_{4|5}$ et $\ch_{9}$, compos{\'e}s chacun de
+9 faisceaux. Les r{\'e}sultats sont repr{\'e}sent{\'e}s figure~\ref{fig:kg2}, aux instants
+$t=2,3$ (colonne de gauche, Pour une comparaison plus compl{\`e}te, la
+figure~\ref{fig:kg1} donne les solutions obtenues au m{\^e}me instant avec les
+sch{\'e}mas purs) et $t=4$ (colonne de droite). L'analyse de ces courbes
+permet de voir que pour des temps moyennement longs ($t=2,3$, Fig.~\ref{fig:kg2}
+colonne de gauche), les sch{\'e}mas bas{\'e}s sur $\ch_{4|5}$ et $\ch_{9}$ sont de
+qualit{\'e}s similaires. L'observation des solutions aux temps longs $t=4$
+(Fig.~\ref{fig:kg2} colonne de droite), permet par contre de les
+diff{\'e}rencier. On observe en effet que les oscillations des solutions autour des
+solutions th{\'e}oriques (\ref{eq:kg-rho})-(\ref{eq:kg-theta}), sont d'amplitudes
+plus faibles pour $\ch_{4|5}$ que pour $\ch_{9}$.
+
+\begin{figure}[h]
+    \subfigure[Densit{\'e} {\`a} l'instant $t=2,3$.]{\input{images/applications/kg-rho.pdf_t}}\quad
+    \subfigure[Densit{\'e} {\`a} l'instant $t=4$.]{\input{images/applications/kg-rho2.pdf_t}}
+    
+    \subfigure[Vitesse moyenne {\`a} l'instant $t=2,3$.]{\input{images/applications/kg-u.pdf_t}}\quad
+    \subfigure[Vitesse moyenne {\`a} l'instant $t=4$.]{\input{images/applications/kg-u2.pdf_t}}
+ 
+    \subfigure[Temp{\'e}rature {\`a} l'instant $t=2,3$.]{\input{images/applications/kg-T.pdf_t}}\quad
+    \subfigure[Temp{\'e}rature {\`a} l'instant $t=4$.]{\input{images/applications/kg-T2.pdf_t}}
+    \caption{Comparaison du sch{\'e}ma composite $\ch_{4|5}$ avec le sch{\'e}ma bas{\'e} sur
+      $\ch_{9}$. Tous les sch{\'e}mas comportent 9 vitesses discr{\`e}tes.}
+  \label{fig:kg2}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/gk-drho2.pdf_t}
+  \caption{Valeur de la densit{\'e} $\rho(L/2,t)$ en fonction du temps discret en
+    $x=L/2$, position o{\`u} la densit{\'e} est maximale. Comparaison de la quadrature
+    composite $\ch_{4|5}$ avec deux quadratures ``pures'' d'ordres {\'e}quivalents.}
+  \label{fig:gkrho02}
+\end{figure}
+
+\clearpage
+\section{Validations de la thermique}
+\label{sec:validation-thermique}
+
+Nous allons nous pencher ici sur les processus thermiques, en commen{\c c}ant par
+v{\'e}rifier que la diffusivit{\'e} thermique $\alpha$ du gaz simul{\'e}, dans la limite
+hydrodynamique (\ie pour $\tau \ll 1$), est bien reli{\'e}e au temps de relaxation
+vers l'{\'e}quilibre $\tau$ par la relation $\alpha = \theta\tau$. Finalement, nous
+v{\'e}rifierons que le saut de temp{\'e}rature {\`a} la paroi en fonction du nombre de
+Knudsen, suit bien la relation discut{\'e}e section~\ref{sec:saut-temperature}.
+
+\subsection{Conductivit{\'e} thermique}
+\label{sec:conductivit{\'e}-thermique}
+
+Rappelons que, dans la limite non collisionelle (\ie pour $\tau \rightarrow
+\infty$), nous avons pu constater (\cf section~\ref{sec:gaz-kn-1D}) que
+l'{\'e}volution du champ de temp{\'e}rature pouvait {\^e}tre repr{\'e}sent{\'e}e correctement par
+les sch{\'e}mas de Boltzmann sur r{\'e}seau propos{\'e}s dans cette th{\`e}se. Nous avons en
+particulier observ{\'e} que l'{\'e}volution des champs macroscopiques pouvait {\^e}tre
+repr{\'e}sent{\'e}e sur des temps d'autant plus longs que l'ordre de la quadrature {\'e}tait
+{\'e}lev{\'e}.
+
+Dans cette section, nous allons v{\'e}rifier que, dans la limite hydrodynamique,
+\ie pour $\tau \ll 1$, ces sch{\'e}mas repr{\'e}sentent bien un gaz dont la diffusivit{\'e}
+thermique est telle que $\alpha = \theta\tau$. Pour v{\'e}rifier cette propri{\'e}t{\'e},
+nous proposons de consid{\'e}rer un probl{\`e}me unidimensionnel\footnote{Les r{\'e}sultats
+  pr{\'e}sent{\'e}s ici pourront {\^e}tre reproduits gr{\^a}ce au code scilab
+  ``\emph{boltzmannBGK.sci}'' donn{\'e} en annexe~\ref{sec:code-B-BGK}.} similaire {\`a}
+celui trait{\'e} section~\ref{sec:gaz-kn-1D} pour le gaz sans collision. 
+
+
+La m{\'e}thode de validation propos{\'e}e est de r{\'e}soudre simultan{\'e}ment la diffusion
+d'un champ de temp{\'e}rature non uniforme, par la m{\'e}thode d{\'e}velopp{\'e}e ici et par la
+r{\'e}solution de l'{\'e}quation de la chaleur :
+\begin{equation}
+  \label{eq:chaleur}
+  \partial_{t} \theta = \Delta \left(\alpha\, \theta\right),
+\end{equation}
+en faisant en sorte que la pression soit uniforme, de fa{\c c}on {\`a} {\'e}viter tout
+transport d'{\'e}nergie interne par advection. Alors, si la diffusivit{\'e} thermique
+est bien telle que $\alpha = \theta\tau$, les solutions obtenues par ces deux
+m{\'e}thodes devront {\^e}tre les m{\^e}mes.
+
+La r{\'e}solution de l'{\'e}quation~(\ref{eq:chaleur}) sera r{\'e}alis{\'e}e par le sch{\'e}ma aux
+diff{\'e}rences finies :
+\begin{equation}
+  \label{eq:chaleur-disc}
+  \theta(x,t+\delta t) = \theta(x,t) + \alpha(x,t)\frac{\delta t}{\delta x^{2}}
+  \left[\theta(x+\delta x,t) - 2\,\theta(x,t) +\theta(x-\delta x,t)\right],
+\end{equation}
+o{\`u} le coefficient de diffusion thermique $\alpha(x,t)$ est local. Il d{\'e}pend de
+$\rho(x,t)$ et $\theta(x,t)$ par la relation :
+\begin{equation}
+  \alpha(x,t) =
+  \theta(x,t)\frac{\rho_{0}}{\rho(x,t)}\left(\frac{\theta_{0}}{\theta(x,t)}\right)^{1/2}\tau_{0},
+\end{equation}
+o{\`u} $\tau_{0}$ est le temps de relaxation d{\'e}fini {\`a} la densit{\'e} $\rho_{0}$ et {\`a} la
+temp{\'e}rature $\theta_{0}$ de r{\'e}f{\'e}rence.
+
+Nous choisirons d'imposer comme champ de temp{\'e}rature initial, une perturbation
+gaussienne d'amplitude $\eta$ et de largeur {\`a} mi-hauteur {\'e}gale {\`a} 2 autour de la
+temp{\'e}rature de r{\'e}f{\'e}rence $\theta_{0}$ :
+\begin{equation}
+  \theta(x,t=0) = \theta_{0}\left(1 + \eta
+    \exp{\left(-\frac{(x-L/2)^2}{4}\right)}\right),
+\end{equation}
+o{\`u} $L = 30$, est la longueur de l'espace d'int{\'e}gration.
+
+Pour que la pression initiale $p_{0}(x)\equiv p_{0}$ soit uniforme et telle que
+$p_{0} = \rho_{0}\,\theta_{0} = 1$, le champ de densit{\'e} initial sera pris tel que :
+\begin{equation}
+\rho(x,0) = (\theta(x,0))^{-1}.
+\end{equation}
+
+La simulation de ce probl{\`e}me en utilisant diverses quadratures pures
+(Fig.~\ref{fig:Themp1D1}) et composites (Fig.~\ref{fig:Themp1D2}) et une
+fonction de distribution d'{\'e}quilibre d{\'e}velopp{\'e}e {\`a} l'ordre $N=2$, permet de
+montrer que la diffusivit{\'e} thermique est bien donn{\'e}e par $\alpha =
+\theta\tau$. On v{\'e}rifie bien que ceci n'est vrai que pour les quadratures pures
+$\ch_{n}$ et les quadratures composites $\ch_{n|n+1}$ pour $n>3$, et pour une
+fonction de distribution d'{\'e}quilibre $\feq_{i}$ :
+\begin{equation}
+  \label{eq:dev-feqi-app}
+  \feq_{i}(x,t) =  \omega_{i} \sum_{n = 0}^{N} \frac{1}{n!}\, a_{n}^{eq}(x,t)\, \ch_n^{[\theta_{0}]}(v_{i}),
+\end{equation}
+d{\'e}velopp{\'e}e {\`a} un ordre $N\ge 2$ (\cf
+section~\ref{sec:fonction-quilibre-discrete}). 
+
+En effet, il a par ailleurs {\'e}t{\'e} montr{\'e} de mani{\`e}re analytique, que le premier de
+nos sch{\'e}mas {\`a} supporter la thermique est $\ch_{4}$~\cite{Kim200816702}. Il est
+d'autre part connu que les LBM, $D_{2}Q_{9}$ et $D_{3}Q_{27}$, {\'e}quivalant aux
+sch{\'e}mas construits sur $\ch_{3}$ en 2 et 3 dimensions ne supportent pas la
+thermique~\cite{Ansumali2007}. Par ailleurs, on remarque ici que ceci reste
+vrai, m{\^e}me si le d{\'e}veloppement de la fonction de distribution d'{\'e}quilibre est
+fait jusqu'{\`a} l'ordre 2 (et donc r{\'e}introduit la temp{\'e}rature $\theta$). Ce
+r{\'e}sultat montre que ces sch{\'e}mas {\`a} trois faisceaux par direction ne peuvent pas
+rendre compte du flux de chaleur. Nous aurions pu esp{\'e}rer que le sch{\'e}ma
+r{\'e}sultant de la combinaison de $\ch_{3}$ et $\ch_{4}$, comportant 7 faisceaux
+par direction, n'h{\'e}rite pas du d{\'e}faut de $\ch_{3}$, cependant ce n'est pas le
+cas. Comme le montre la figure~\ref{fig:Themp1D2}, le sch{\'e}ma bas{\'e} sur
+$\ch_{3|4}$ ne pr{\'e}sente pas la diffusivit{\'e} thermique esp{\'e}r{\'e}e. En conclusion, le
+premier sch{\'e}ma composite supportant la thermique est bas{\'e} sur $\ch_{4|5}$.
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/Temp1D1.pdf_t}
+  \caption{Champs de temp{\'e}ratures obtenus avec les quadratures pures
+    $\ch_{n},\text{ pour } n=3\ldots 8$, {\`a} l'instant $t = 24,90$. Les param{\`e}tres de la
+    simulation sont : $\delta t = 0,1$, $\delta x = 0,5$ et $\tau_{0} =
+    0,1\,\delta t = 0,01$.}
+  \label{fig:Themp1D1}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/Temp1D2.pdf_t}
+  \caption{Champs de temp{\'e}ratures obtenus avec les quadratures composites
+    $\ch_{n|n+1},\text{ pour } n=3\ldots 5$, {\`a} l'instant $t = 24,90$. Les
+    param{\`e}tres de la simulation sont : $\delta t = 0,1$, $\delta x = 0,5$ et
+    $\tau_{0} = 0,1\,\delta t = 0,01$.}
+  \label{fig:Themp1D2}
+\end{figure}
+
+%\clearpage
+\subsection{Saut de temp{\'e}rature {\`a} la paroi}
+\label{sec:validation-saut-de-temp{\'e}rature}
+
+L'objectif est ici de v{\'e}rifier l'aptitude des diff{\'e}rents sch{\'e}mas {\`a} rendre compte
+du saut de temp{\'e}rature {\`a} la paroi, abord{\'e}
+section~\ref{sec:saut-temperature}. Pour faire cela nous proposons d'{\'e}tudier le
+champ de temp{\'e}rature d'un gaz contenu entre deux plaques parall{\`e}les et infinies,
+plac{\'e}es en $y=0$ et $y=L$ et dont les temp{\'e}ratures normalis{\'e}es $\hat \theta =
+\theta/\theta_{0}$ respectives sont $\theta(0)/\theta_{0} = (1+0.05)$ et
+$\theta(L)/\theta_{0} = (1-0.05)$.
+
+Ce probl{\`e}me est de dimension 2, et l'expression du saut de temp{\'e}rature s'{\'e}crit :
+\begin{equation}
+  \label{eq:Tjump}
+  \hat \theta_{jump} = \hat \theta(\hat y_{W}) - \hat \theta_{W} =
+  \frac{4}{3}K_{n}\left.\frac{\partial \hat \theta}{\partial \hat
+      y}\right|_{\hat y_{W}},
+\end{equation}
+o{\`u} l'on rappelle que $\hat \theta_{W}$ est la temp{\'e}rature de la paroi solide et $
+\hat \theta(\hat y_{W})$, la temp{\'e}rature du gaz au voisinage direct de celle-ci.
+
+Pour v{\'e}rifier que les diff{\'e}rents sch{\'e}mas suivent bien cette relation, nous
+allons comparer les valeurs du saut de temp{\'e}rature $\hat \theta_{jump}$ obtenues
+pour diff{\'e}rents nombres de Knudsen, en la mesurant par $(\hat \theta(\hat y_{W})
+- \hat \theta_{W})$ d'une part et par $\frac{4}{3}K_{n}\left.\frac{\partial \hat
+    \theta}{\partial \hat y}\right|_{\hat y_{W}}$ d'autre part, et ceci avec
+diff{\'e}rents sch{\'e}mas. La figure~\ref{fig:ProfT} montre les profils de temp{\'e}rature
+obtenus pour des nombres de Knudsen $0,005\le K_{n} \le 5,12$, gr{\^a}ce au sch{\'e}ma
+construit sur $\ch_{4|5}$. On observe bien un saut de temp{\'e}rature {\`a} la paroi,
+dont l'amplitude augmente avec le nombre de Knudsen.
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/profilesTj.pdf_t}
+  \caption{Champs de temp{\'e}rature entre deux parois maintenues aux temp{\'e}ratures
+    $\theta_{0} \pm 0,05$ pour diff{\'e}rentes valeurs du nombre de Knudsen. Ces
+    r{\'e}sultats ont {\'e}t{\'e} obtenus gr{\^a}ce au sch{\'e}ma composite $\ch_{4|5}$. On remarque
+    que le saut de temp{\'e}rature augmente avec le Knudsen.}
+  \label{fig:ProfT}
+\end{figure}
+
+Pour les sch{\'e}mas bas{\'e}s sur $\ch_{3,4,5}$, $\ch_{4|5}$ et $\ch_{5|6}$, le saut de
+temp{\'e}rature, \ie la diff{\'e}rence entre la temp{\'e}rature de la paroi plac{\'e}e en $y=0$
+et celle du fluide en $y=1$, est repr{\'e}sent{\'e} en fonction de $K_{n}$ sur la
+figure~\ref{fig:Tj}. Ces r{\'e}sultats montrent que les diff{\'e}rents sch{\'e}mas donnent
+des r{\'e}sultats tr{\`e}s similaires. Une chose {\'e}tonnante est que le sch{\'e}ma bas{\'e} sur
+$\ch_{3}$, bien qu'il ne supporte pas la diffusion de la chaleur, capture aussi
+bien le saut de temp{\'e}rature que les sch{\'e}mas d'ordre plus {\'e}lev{\'e}. Ce comportement
+est probablement produit par une diff{\'e}rence de propri{\'e}t{\'e} entre les n\oe{}uds
+fluides et les n\oe{}uds de bords, remarque corrobor{\'e}e par le fait que les profils
+de temp{\'e}rature obtenus par $\ch_{3}$ ne sont pas corrects.
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/Tj.pdf_t}
+  \caption{Saut de temp{\'e}rature {\`a} la paroi $\hat \theta_{jump}$ obtenu par la
+    mesure de $\hat \theta(y_{W}) - \hat \theta_{W}$.}
+  \label{fig:Tj}
+\end{figure}
+
+La figure~\ref{fig:TjDeriv} donne les sauts de temp{\'e}ratures obtenus par la
+mesure de la pente du profil de temp{\'e}rature $\left.\frac{\partial \hat
+    \theta}{\partial \hat y}\right|_{\hat y_{W}}$. Les courbes obtenues y sont
+compar{\'e}es {\`a} l'une des courbes obtenue par la premi{\`e}re m{\'e}thode de mesure. Bien
+que les mesures de  $\hat \theta_{jump}$ par calcul de la pente soient plus
+{\'e}parpill{\'e}es que celles repr{\'e}sent{\'e}es figure~\ref{fig:Tj}, elles montrent une
+bonne correspondance avec les mesures pr{\'e}c{\'e}dentes, permettant de conclure que
+les sch{\'e}mas pr{\'e}sent{\'e}s ici respectent une propri{\'e}t{\'e} des gaz hors d'{\'e}quilibre,
+li{\'e}e {\`a} leur temp{\'e}rature par la relation~(\ref{eq:Tjump}).   
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/Tjderivee.pdf_t}
+  \caption{Saut de temp{\'e}rature {\`a} la paroi $\hat \theta_{jump}$ obtenu par la
+    mesure de la pente $\left.\frac{\partial \hat \theta}{\partial \hat
+        y}\right|_{\hat y_{W}}$. La comparaison avec les courbes obtenues par la
+    mesure de $\hat \theta(y_{W}) - \hat \theta_{W}$ pour le sch{\'e}ma bas{\'e} sur
+    $\ch_{5|6}$, permet de conclure que le relation~(\ref{eq:Tjump}) est bien
+    respect{\'e}e par tous les sch{\'e}mas.}
+  \label{fig:TjDeriv}
+\end{figure}
+
+
+
+\clearpage
+\section{Poiseuille plan -- Paradoxe de Knudsen}
+\label{sec:paradoxe-de-knudsen}
+
+Cette section porte sur l'{\'e}tude de l'{\'e}coulement de Poiseuille plan mis en
+mouvement par une force ext{\'e}rieure. Nous allons utiliser les r{\'e}sultats {\'e}nonc{\'e}s
+dans la section~\ref{sec:ecoulement-poiseuille-avec-glissement} du
+chapitre~\ref{chap:ecoulements-glissants} pour d{\'e}terminer, dans un premier
+temps, quelle quadrature pr{\'e}sente les meilleures qualit{\'e}s pour r{\'e}soudre cet
+{\'e}coulement sur une large gamme de nombres de Knudsen (typiquement : $0,001 <
+K_{n} <10$) correspondant aux r{\'e}gimes hydrodynamique {\`a} transitionnel.
+
+Nous commencerons par {\'e}tudier les d{\'e}bits et les vitesses de glissements en
+fonction du Knudsen, obtenus avec diff{\'e}rentes quadratures pures et
+composites. La comparaison avec des solutions semi-analytiques et des valeurs
+exp{\'e}rimentales, permettra de classer les sch{\'e}mas par ordre de qualit{\'e}. La mesure
+des temps de calculs pour les diff{\'e}rents sch{\'e}mas permettra finalement de
+d{\'e}terminer quelle quadrature est la plus performante.
+
+
+\subsection{Courbes de d{\'e}bits}
+\label{sec:courbes-debits}
+  
+Nous avons vu section~\ref{sec:vitesse-debitante} que le d{\'e}bit d'un {\'e}coulement
+de Poiseuille, normalis{\'e} par $4\,U_{0}\,K_{n}$, {\'e}tait donn{\'e} en fonction du
+nombre de Knudsen $K_{n}$ par la relation :
+\begin{equation}
+  \label{eq:Q0}
+  Q_{0} = \frac{Q}{4\,U_{0}\,K_{n}} = \frac{1}{6\,K_{n}} + 1 + 2\times 0,13\, K_{n},
+\end{equation}
+
+o{\`u} $U_{0}$ est la vitesse maximale dans l'{\'e}coulement en \emph{r{\'e}gime
+  hydrodynamique}. Rappelons que cette expression est obtenue avec un glissement
+au second ordre en $K_{n}$, sa validit{\'e} est donc limit{\'e}e aux valeurs de $K_{n}$
+relativement faibles.
+
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/Q.pdf_t}
+  \caption{Courbes de d{\'e}bit, fonction du Knudsen, obtenues par les sch{\'e}mas
+    bas{\'e}s sur les quadratures pures $\ch_{n}$, pour $n=3,\ldots,8$.}
+  \label{fig:Q}
+\end{figure}
+
+Commen{\c c}ons par comparer les r{\'e}sultats obtenus gr{\^a}ce aux sch{\'e}mas bas{\'e}s sur
+diff{\'e}rentes quadratures pures. La figure~\ref{fig:Q} repr{\'e}sente les courbes de
+d{\'e}bits obtenues avec de tels sch{\'e}mas. Pour comparaison, sont repr{\'e}sent{\'e}es les
+courbes th{\'e}oriques $Q_{0}$ (Eq.~(\ref{eq:Q0})) et $1/(6\,K_{n})$ (Navier-Stokes
+sans glissement) ainsi que des valeurs exp{\'e}rimentales (Dong~\cite{Dong1956}).
+
+L'observation de ces r{\'e}sultats permet les constats suivants :
+\begin{enumerate}
+\item Dans la limite hydrodynamique, pour $K_{n} < 0,01$, tous les sch{\'e}mas
+  convergent vers les valeurs de d{\'e}bits donn{\'e}es par les {\'e}quations de
+  Navier-Stokes sans glissement.
+\item Les d{\'e}bits obtenus avec les sch{\'e}mas $\ch_{n}$, pour $n>3$, sont en tr{\`e}s
+  bon accord avec les d{\'e}bits th{\'e}oriques avec glissement ($Q_{0}$), pour des
+  Knudsen allant jusqu'{\`a} $0,1$. Le sch{\'e}ma bas{\'e} sur $\ch_{3}$ trouve cependant sa
+  limite de validit{\'e} pour $K_{n} \lessapprox 0,1$.
+\item De fa{\c c}on g{\'e}n{\'e}rale, l'augmentation de l'ordre de la quadrature augmente la
+  valeur du nombre de Knudsen au-del{\`a} duquel les r{\'e}sultats cessent d'{\^e}tre en
+  accord avec les valeurs de r{\'e}f{\'e}rence. Il y a donc convergence des sch{\'e}mas
+  d'ordre successifs vers la solution.
+\item La convergence des sch{\'e}mas d'ordres successifs vers la solution est
+  lente. Elle est de plus altern{\'e}e, avec une surestimation par les sch{\'e}mas
+  d'ordre impair et une sous-estimation par les sch{\'e}mas d'ordre pair. En outre,
+  on remarque que la sous-famille des sch{\'e}mas d'ordre pair converge plus
+  lentement vers la solution que celle des sch{\'e}mas d'ordre impair.
+\item Les sch{\'e}mas d'ordre impair pr{\'e}sentent un minimum, contrairement aux
+  sch{\'e}mas d'ordre pair. Ce minimum de d{\'e}bit donne aux sch{\'e}mas impairs une
+  sup{\'e}riorit{\'e} sur ceux d'ordre pair, en ce sens qu'ils repr{\'e}sentent, au moins
+  qualitativement, le paradoxe de Knudsen.\\
+\end{enumerate}
+
+Ces observations nous am{\`e}nent {\`a} conclure que tels quels, ces sch{\'e}mas ne nous
+permettent que difficilement de r{\'e}soudre le r{\'e}gime transitionnel. En effet, les
+co{\^u}ts num{\'e}riques (abord{\'e}s plus bas, \cf\figref{fig:runtime}
+page~\pageref{fig:runtime}) des sch{\'e}mas $\ch_{7}$ et $\ch_{8}$ sont d{\'e}j{\`a} tr{\`e}s
+{\'e}lev{\'e}s, et ils n'ont toujours pas converg{\'e}s vers la solution pour $K_{n}=1$. On
+remarque n{\'e}anmoins que le sch{\'e}ma bas{\'e} sur $\ch_{4}$, permettra de r{\'e}soudre des
+{\'e}coulements pour des Knudsen $K_{n} \lesssim 0,3$, correspondant au d{\'e}but du
+r{\'e}gime transitionnel, donc {\`a} la fin du r{\'e}gime de glissement.
+
+Dans la section concernant le gaz de Knudsen (section~\ref{sec:gaz-kn-1D}), nous
+avions d{\'e}j{\`a} observ{\'e} la convergence altern{\'e}e des r{\'e}sultats obtenus par des
+sch{\'e}mas d'ordres successifs. Il avait alors {\'e}t{\'e} propos{\'e} de les combiner, pour
+acc{\'e}l{\'e}rer la convergence des sch{\'e}mas.
+
+%% Il pourrait {\^e}tre tentant de consid{\'e}rer $\ch_{4}$, comme le meilleur
+%% compromis, ce sch{\'e}ma donne en effet de bons r{\'e}sultats, {\'e}tant donn{\'e} sont co{\^u}t
+%% num{\'e}rique. Cependant, la courbe de d{\'e}bit obtenue pour $\ch_{4}$ ne pr{\'e}sente
+%% pas de minimum, il ne capture donc pas le paradoxe de Knudsen.
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/Qcompo.pdf_t}
+  \caption{Courbes de d{\'e}bits, fonction du Knudsen, obtenues par les sch{\'e}mas
+    bas{\'e}s sur les quadratures composites $\ch_{n|n+1}$, pour $n=3,\ldots,6$.}
+  \label{fig:Qcompo}
+\end{figure}
+
+La figure~\ref{fig:Qcompo} donne les courbes de d{\'e}bits obtenues gr{\^a}ce aux
+sch{\'e}mas composites. On remarque imm{\'e}diatement que la composition des quadratures
+permet d'am{\'e}liorer consid{\'e}rablement les solutions. La qualit{\'e} de ces r{\'e}sultats
+est bien s{\^u}r {\`a} mettre en balance avec leur co{\^u}t num{\'e}rique respectif. La lecture
+de la figure~\ref{fig:runtime}, sur laquelle sont donn{\'e}s les temps de calculs
+pour les diff{\'e}rents sch{\'e}mas, permet de voir par exemple que $\ch_{4|5}$ est
+comparable {\`a} $\ch_{6}$ et que $\ch_{5|6}$ est comparable {\`a} $\ch_{7}$.
+
+On montre ainsi que les sch{\'e}mas composites propos{\'e}s dans cette th{\`e}se permettent
+d'acc{\'e}l{\'e}rer la convergence de la proc{\'e}dure de construction des LBM propos{\'e}e par
+Shan et He, dont le d{\'e}faut av{\'e}r{\'e} est une convergence lente. 
+
+On remarque, d'autre part, que l'augmentation de l'ordre des sch{\'e}mas composites
+$\ch_{n|n+1}$, n'am{\'e}liore que tr{\`e}s peu la solution pour $n>3$. La quadrature
+$\ch_{4|5}$ constitue un optimal, en ce sens que les quadratures d'ordres
+sup{\'e}rieurs ne font qu'augmenter les temps de calcul.
+
+%\clearpage
+\subsection{Vitesses de glissement}
+\label{sec:vitesse-glissement}
+
+Section~\ref{sec:profil-de-vitesse}, nous avons obtenu pour l'{\'e}coulement de
+Poiseuille le profil de vitesses suivant : 
+\begin{equation}
+  \label{eq:sol-pois-glissement2}
+  u_{x}(y) = 4\,U_{0}\left( \frac{y}{H} - \frac{y^{2}}{H^{2}}  \right) +
+ 4\,U_{0}\left(K_{n} + 2\times 0,13\,K_{n}^{2}\right),
+\end{equation}
+avec glissement au second ordre en $K_{n}$.
+
+Cette expression nous permet d'{\'e}crire la vitesse de glissement $U_{slip} \equiv
+u_{x}(0)$ {\`a} la paroi, normalis{\'e}e par $U_{0}$ :
+\begin{equation}
+  \label{eq:glissement}
+  \frac{U_{slip}}{U_{0}} = 4\,K_{n} + 4\times 2\times 0,13\,K_{n}^{2}.
+\end{equation}
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/Vs.pdf_t}
+  \caption{Vitesses de glissement en fonction du Knudsen. R{\'e}sultats obtenus
+    gr{\^a}ce aux sch{\'e}mas bas{\'e}s sur les quadratures pures $\ch_{n}$, pour
+    $n=3,\ldots,8$.}
+  \label{fig:Vs}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/Vscompo.pdf_t}
+  \caption{Vitesses de glissement en fonction du Knudsen. R{\'e}sultats obtenus
+    gr{\^a}ce aux sch{\'e}mas bas{\'e}s sur les quadratures composites $\ch_{n|n+1}$, pour
+    $n=3,\ldots,6$.}
+  \label{fig:Vscompo}
+\end{figure}
+%\clearpage
+
+Les vitesses de glissement normalis{\'e}es, obtenues avec les sch{\'e}mas purs et
+composites ont {\'e}t{\'e} repr{\'e}sent{\'e}es, respectivement, sur les figures \ref{fig:Vs} et
+\ref{fig:Vscompo}. Ces vitesses de glissement on {\'e}t{\'e} mesur{\'e}es sur le premier
+n\oe{}ud fluide, {\`a} proximit{\'e} d'une des paroi de l'{\'e}coulement\footnote{Une
+  repr{\'e}sentation des champs de vitesse, pour diff{\'e}rentes valeurs du nombre de
+  Knudsen, est donn{\'e}e figure~\ref{fig:Ux1} page \pageref{fig:Ux1}.}.
+
+L'observation des courbes obtenues par les sch{\'e}mas purs (Fig.~\ref{fig:Vs})
+nous am{\`e}ne aux m{\^e}mes conclusions que pr{\'e}c{\'e}demment pour les d{\'e}bits. En effet, les
+vitesses de glissement, donn{\'e}es par l'ensemble des sch{\'e}mas, tendent toutes vers
+les m{\^e}mes valeurs, donn{\'e}es par l'{\'e}quation (\ref{eq:glissement}), pour
+$K_{n}\lesssim 0,1$. Pour les valeurs sup{\'e}rieures du nombre de Knudsen, on
+remarque encore une convergence altern{\'e}e des sch{\'e}mas d'ordres successifs, avec
+une surestimation syst{\'e}matique de la vitesse de glissement par les sch{\'e}mas
+impairs et une sous-estimation par les sch{\'e}mas pairs.
+
+L{\`a} encore, l'introduction de sch{\'e}mas compos{\'e}s permet d'acc{\'e}l{\'e}rer la convergence
+vers la solution (Eq.\ref{eq:glissement}), comme le montre la figure
+\ref{fig:Vscompo}. On remarquera d'autre part que la convergence des sch{\'e}mas
+composites $\ch_{n|n+1}$ est atteinte, sur la plage de nombre de Knudsen
+d'int{\'e}r{\^e}t, pour $n=4$. 
+
+
+%\clearpage
+\subsection{Profils de vitesse et de temp{\'e}rature}
+
+Par les {\'e}tudes syst{\'e}matiques r{\'e}alis{\'e}es dans les sections pr{\'e}c{\'e}dentes de ce
+chapitre, nous avons pu conclure que le sch{\'e}ma composite $\ch_{4|5}$ {\'e}tait le
+meilleur compromis entre temps de calcul et qualit{\'e} des r{\'e}sultats produits. Nous
+allons donc maintenant nous restreindre {\`a} son emploi et regarder les profils de
+vitesse et de temp{\'e}rature de l'{\'e}coulement de Poiseuille, obtenus pour
+diff{\'e}rentes valeurs du nombre de Knudsen. Le nombre de Knudsen ne suffisant pas
+pour param{\'e}trer une simulation, le nombre de Mach sera fix{\'e}\footnote{Cette
+  valeur $M_{a} = 0,0001$ du nombre de Mach correspond {\`a} une vitesse $U_{0}$ de
+  l'ordre de $3\,cm/s$, pour de l'air {\`a} TPS.} {\`a} $M_{a} = 0,0001$.
+
+Sur la figure \ref{fig:Ux1} sont repr{\'e}sent{\'e}s les profils de vitesse normalis{\'e}e
+par la vitesse maximale de l'{\'e}coulement en r{\'e}gime hydrodynamique ($4\,U_{0}$),
+pour des nombres de Knudsen compris dans l'intervalle $0,005 < K_{n} <
+0,64$. Cette repr{\'e}sentation permet de constater que le profil de vitesse dans
+l'{\'e}coulement est la superposition d'un profil parabolique et d'un profil
+plan. On pourra remarquer que pour des courbes repr{\'e}sent{\'e}es, celles pour
+lesquelles $K_{n}\le 0,16$, sont simplement des profils paraboliques d'amplitude
+$4\,U_{0}$ (solutions hydrodynamiques), translat{\'e}es de la vitesse de
+glissements. Par contre, la partie parabolique des profils pour $K_{n} = 0,32$
+et $K_{n} = 0,64$, sont d'amplitude plus importante qu'en r{\'e}gime hydrodynamique
+(de l'ordre de $1,2\times 4\,U_{0}$ et $1,5\times 4\,U_{0}$
+respectivement). Cette limite pour $K_{n} \sim 0,1$, pour laquelle le champ de
+vitesse n'est plus que la superposition lin{\'e}aire du profil hydrodynamique sans
+glissement et d'un profil plat, correspond {\`a} l'entr{\'e}e dans le r{\'e}gime
+transitionnel. Sur la figure \ref{fig:Ux2} sont trac{\'e}s, pour des nombres de
+Knudsen compris dans l'intervalle $0,005 < K_{n} < 2,56$, les profils de vitesse
+normalis{\'e}s $4\,U_{0}$ num{\'e}riques (par $\ch{4|5}$) et semi-analytiques
+(Eq.~(\ref{eq:sol-pois-glissement2})). Cette repr{\'e}sentation montre bien qu'il ne
+s'agit pas simplement des profils hydrodynamiques augment{\'e}s de la vitesse de
+glissement.
+
+\begin{figure}[h] \centering \input{images/applications/profilsUx1.pdf_t}
+  \caption{Profils de vitesse normalis{\'e}e par la vitesse maximale de
+    l'{\'e}coulement en r{\'e}gime hydrodynamique ($4\,U_{0}$). R{\'e}sultats obtenus gr{\^a}ce
+    au sch{\'e}ma bas{\'e} sur $\ch_{4|5}$, pour diff{\'e}rentes valeurs du nombre de
+    Knudsen et un nombre de Mach $M_{a}= 0,0001$.}
+  \label{fig:Ux1}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/profilsUx2.pdf_t}
+  \caption{Profils de vitesse normalis{\'e}e par la vitesse maximale de
+    l'{\'e}coulement en r{\'e}gime hydrodynamique ($4\,U_{0}$). Pour comparaison, les
+    profils semi-analytiques (Eq.~(\ref{eq:sol-pois-glissement2})) sont
+    repr{\'e}sent{\'e}s en pointill{\'e}s. R{\'e}sultats obtenus gr{\^a}ce au sch{\'e}ma bas{\'e} sur
+    $\ch_{4|5}$, pour diff{\'e}rentes valeurs du nombres de Knudsenet un nombre de
+    Mach $M_{a}= 0,0001$.}
+  \label{fig:Ux2}
+\end{figure}
+
+Sur la figure \ref{fig:theta0} sont repr{\'e}sent{\'e}s les profils de temp{\'e}rature
+normalis{\'e}e par la temp{\'e}rature de r{\'e}f{\'e}rence $\theta_{0}$, {\`a} laquelle a {\'e}t{\'e}
+retranch{\'e} 1. La figure \ref{fig:theta0}(d) donne ces profils pour des nombres de
+Knudsen compris dans l'intervalle $0,005 < K_{n} < 5,12$, avec en ordonn{\'e}es une
+{\'e}chelle logarithmique. Les figures \ref{fig:theta0}(a)-(c) donnent quant {\`a} elles
+les profils en {\'e}chelles lin{\'e}aires pour des nombres de Knudsen $K_{n}=0,005$,
+$K_{n}=0,16$ et $K_{n}=1,28$ correspondant respectivement aux r{\'e}gimes
+hydrodynamique, de glissement et transitionnel. Le profil de temp{\'e}rature
+repr{\'e}sent{\'e} \ref{fig:theta0}(b) pourra {\^e}tre compar{\'e} {\`a} celui donn{\'e} par Zheng
+\andal~\cite{Zheng2002}. Il est montr{\'e} dans l'article de Zheng, que pour un
+{\'e}coulement de Knudsen de $0,1$, le profil de temp{\'e}rature doit avoir une forme
+bimodale ; forme que l'on retrouve bien ici. L'observation des courbes
+\ref{fig:theta0}(a)-(c) permet donc de dire que cette forme bimodale du profil de
+temp{\'e}rature dispara{\^\i}t aux grands Knudsen, pour faire place {\`a} un profil
+parabolique. 
+
+La derni{\`e}re figure \ref{fig:theta0}(d) montre quant {\`a} elle une augmentation de
+la valeur du saut de temp{\'e}rature avec le nombre de Knudsen.
+
+\begin{figure}[h]
+  \subfigure[]{\input{images/applications/profilesTheta1.pdf_t}}\quad
+  \subfigure[]{\input{images/applications/profilesTheta2.pdf_t}}
+
+  \subfigure[]{\input{images/applications/profilesTheta3.pdf_t}}\quad
+  \subfigure[]{\input{images/applications/profilesTheta4.pdf_t}}
+  \caption{Champs de temp{\'e}rature pour diff{\'e}rentes nombres de Knudsen et un
+    nombre de Mach $M_{a}= 0,0001$. R{\'e}sultats obtenus gr{\^a}ce au sch{\'e}ma bas{\'e} sur
+    $\ch_{4|5}$. Sur la figure (d) les abscisses sont en {\'e}chelle logarithme.}
+  \label{fig:theta0}
+\end{figure}
+
+%% \begin{figure}[h]
+%%   \subfigure[]{\input{images/applications/profilesQ1.pdf_t}}\quad
+%%   \subfigure[]{\input{images/applications/profilesQ4.pdf_t}}
+%%   \caption{.}
+%%   \label{fig:q}
+%% \end{figure}
+
+%% \clearpage
+%% \section{Effet Klinkenberg}
+%% \label{sec:effet-klinkenberg}
+
+\clearpage
+\section{Co{\^u}t de calcul des diff{\'e}rents sch{\'e}mas}
+\label{sec:cout-calcul}
+
+Cette section traite des co{\^u}ts de calcul associ{\'e}s aux diff{\'e}rents sch{\'e}mas de
+Boltzmann sur r{\'e}seau abord{\'e}s pr{\'e}c{\'e}demment. Cette {\'e}valuation est importante, car
+la qualit{\'e} des solutions obtenues par une m{\'e}thode de r{\'e}solution n'est pas le
+seul crit{\`e}re {\`a} consid{\'e}rer. Le choix d'une m{\'e}thode d{\'e}pendra aussi du temps
+n{\'e}cessaire pour obtenir la solution\footnote{La quantit{\'e} de donn{\'e}es mise en
+  \oe{}uvre par une m{\'e}thode devrait aussi {\^e}tre consid{\'e}r{\'e}e, cependant les capacit{\'e}s
+  m{\'e}moire des ordinateurs modernes rend le crit{\`e}re du temps de calcul
+  prioritaire.}. Les LBM {\'e}tant consid{\'e}r{\'e}es comme des m{\'e}thodes performantes, nous
+proposons de comparer les co{\^u}ts de calcul des diff{\'e}rents sch{\'e}mas avec celui du
+mod{\`e}le $D_{2}Q_{9}$, ({\'e}quivalent au sch{\'e}ma bas{\'e} sur $\ch_{3}$). La
+figure~\ref{fig:runtime} repr{\'e}sente les temps de calcul, normalis{\'e}s par celui
+du sch{\'e}ma bas{\'e} sur $\ch_{3}$ en fonction du nombre de faisceaux.
+
+Le probl{\`e}me trait{\'e}, pour r{\'e}aliser ces mesures de temps, est un {\'e}coulement de
+Poiseuille plan, mis en mouvement par une force ext{\'e}rieure et dont le nombre de
+Knudsen est $0,1$. Le probl{\`e}me est initialis{\'e} en imposant des champs de densit{\'e},
+de vitesse et de temp{\'e}rature uniformes, avec des valeurs respectives $\rho=1$,
+$\vu=\V 0$ et $\theta=\theta_{0}$. Le temps de calcul pour chacun des sch{\'e}mas
+est alors pris comme le temps n{\'e}cessaire pour atteindre la stationnarit{\'e} du
+champ de vitesses.
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/time.pdf_t}
+  \caption{Temps de calcul en fonction du nombre de faisceaux ({\'e}chelles Log-Log)
+    pour les sch{\'e}mas bas{\'e}s sur les quadratures pures $\ch_{n}$ et composites
+    $\ch_{n|n+1}$. Ces temps de calculs ont {\'e}t{\'e} normalis{\'e}s par le temps de
+    calcul du sch{\'e}ma bas{\'e} sur $\ch_{3}$.}
+  \label{fig:runtime}
+\end{figure}
+
+La figure~\ref{fig:runtime} montre que pour tous les sch{\'e}mas, les temps de
+calculs en fonction du nombre de faisceaux $N$ suivent une loi de puissance
+d'exposant $1.31$, {\`a} l'exception du sch{\'e}ma bas{\'e} sur $\ch_{3}$, qui tire b{\'e}n{\'e}fice
+du transport de type automate cellulaire. D'autre part, on remarque que les
+sch{\'e}mas composites sont, {\`a} nombre de faisceaux identique, plus performants que
+les sch{\'e}mas purs.
+
+Finalement, nous pouvons voir que le sch{\'e}ma composite $\ch_{4|5}$, dont la
+qualit{\'e} a {\'e}t{\'e} montr{\'e}e dans les sections pr{\'e}c{\'e}dentes, engendre des co{\^u}ts de
+calcul environ 10 fois plus importants que le sch{\'e}ma bas{\'e} sur $\ch_{3}$, donc
+aux LBM. C'est cependant le prix {\`a} payer pour pouvoir traiter des {\'e}coulements
+fluides hors du r{\'e}gime hydrodynamique, mettant en jeu les ph{\'e}nom{\`e}nes de
+glissement et de saut de temp{\'e}rature {\'e}nonc{\'e}s pr{\'e}c{\'e}demment.
+
+
+%\clearpage
+\section[{\'E}coulement dans un long canal rectiligne]{{\'E}coulement dans un long canal
+  rectiligne}
+\label{sec:ecoulements-sous-pression}
+
+Le dernier exemple d'application pr{\'e}sent{\'e} ici est celui d'un {\'e}coulement {\`a}
+travers un long canal, mis en mouvement par un gradient de densit{\'e}. Ce probl{\`e}me
+est trait{\'e} par ailleurs de fa{\c c}on analytique par Arkilic
+\andal~\cite{Arkilic1997} et par Dongari \andal~\cite{Dongari20073411}.  Ces
+auteurs utilisent les {\'e}quations de Navier-Stokes dans le cas compressible avec
+des conditions de glissement au premier ordre selon le nombre de Knudsen.
+
+%% Cette
+%% approche n'est donc valable que dans le r{\'e}gime de glissement. Cette d{\'e}marche
+%% permet notamment d'{\'e}crire la pression $p(y)$, le long du canal :
+%% \begin{equation}
+%%   \label{eq:pr-long-canal}
+%%   p(y)/p_{0} = -6\,K_{n} + \sqrt{(6\,K_{n})^{2} + (1+12\,K_{n})\,y + (P^{2}+12\,K_{n}\,P)(1-y)},
+%% \end{equation}
+%% o{\`u} $p_{0} = \rho_{0}\theta_{0}$ est la pression de r{\'e}f{\'e}rence et o{\`u} $P$ est le
+%% rapport des pressions en entr{\'e}e et en sortie du canal. Cette {\'e}quation montre que
+%% le profil de pression le long du canal n'est pas lin{\'e}aire, mais pr{\'e}sente une
+%% courbure n{\'e}gative d'autant plus importante que le gradient de pression est
+%% important (\ie que $P$ est grand) et que $K_{n}$ est petit. 
+
+Ce long canal commence {\`a} {\^e}tre utilis{\'e} pour tester des sch{\'e}mas num{\'e}riques (voir
+par exemple Verhaeghe \andal~\cite{Verhaeghe2009147}, Guo \andal~\cite{Guo2006}
+ou encore Lee \andal~\cite{Taehun2005}). Nous ferons r{\'e}f{\'e}rence aux r{\'e}sultats de
+ces auteurs pour analyser nos propres r{\'e}sultats. Des r{\'e}sultats exp{\'e}rimentaux
+sont aussi disponibles (Arkilic \andal~\cite{Arkilic1997} par exemple). Ils
+montrent en particulier que les effets de compressibilit{\'e} sont importants dans
+les {\'e}coulements en micro-canaux.
+
+Le probl{\`e}me est illustr{\'e} figure \ref{fig:poiseuille-pr}. Il s'agit de simuler en
+dimension 2, l'{\'e}coulement d'un gaz entre deux plaques parall{\`e}les, de longueur
+$L_{y}$ et espac{\'e}es d'une distance $L_{x} \ll L_{y}$. Ces parois, de type
+cin{\'e}tique avec accommodation totale, sont maintenue {\`a} la temp{\'e}rature de
+r{\'e}f{\'e}rence $\theta_{0}$. L'{\'e}coulement est mis en mouvement par un gradient de
+densit{\'e} $(\rho_{s} - \rho_{e})/L_{y}$, avec $\rho_{e}$ la densit{\'e} en entr{\'e}e et
+$\rho_{s}<\rho_{e}$ la densit{\'e} en sortie du canal. Les valeurs de $\rho_{e}$ et
+de $\rho_{s}$ sont maintenues constantes.
+
+
+%% l'entr{\'e}e et la sortie du canal seront
+%% virtuellement connect{\'e}es {\`a} des r{\'e}servoirs de particules, dont les capacit{\'e}s sont
+%% infinies\footnote{Un retrait ou un ajout de particules {\`a} l'un de ces r{\'e}servoirs
+%%   ne modifiera pas la densit{\'e} de particules qu'il contient.}.
+
+\begin{figure}[h]
+  \centering
+  \input{images/applications/poiseuille-pr.pdf_t}
+  \caption{Illustration du probl{\`e}me.}
+  \label{fig:poiseuille-pr}
+\end{figure}
+
+D'un point de vue pratique (\cf code annexe \ref{sec:maBLB-pois-pr}), les
+conditions aux bords utilis{\'e}es en entr{\'e}e et en sortie consistent {\`a} imposer les
+densit{\'e}s $\rho_{e}$ et $\rho_{s}$, puis {\`a} interpoler les vitesses $\vu_{e}$ et
+$\vu_{s}$ et les temp{\'e}ratures $\theta_{e}$ et $\theta_{s}$, (ces conditions aux
+bords ont {\'e}t{\'e} abord{\'e}es section~\ref{sec:conditions-bords-pression}). D'autre
+part, le nombre de Knudsen local est, pour un gaz de sph{\`e}res dures :
+\begin{equation}
+  \label{eq:kn-tau-app}
+  K_{n} =  \frac{\sqrt{2.5\,\theta_{0}}}{L_{x}} \,\tau_{0} \frac{\rho_{0}}{\rho},
+\end{equation}
+avec 
+\begin{equation}
+  \label{eq:tau0-kn0-app}
+ \tau_{0} =  K_{n0}  \frac{L_{x}}{\sqrt{2.5 \,\theta_{0}}}.
+\end{equation}
+
+Nous choisirons de prendre $\rho_{0} = \rho_{s} = 1$, comme densit{\'e} de
+r{\'e}f{\'e}rence. Ainsi, le Knudsen local $K_{n}$ sera d{\'e}fini par rapport au Knudsen de
+r{\'e}f{\'e}rence $K_{n0}$, en sortie du canal, par :
+\begin{equation}
+  \label{eq:kn-local-app}
+  K_{n} = \frac{K_{n0}}{\rho}.
+\end{equation}
+
+La densit{\'e} en entr{\'e}e {\'e}tant fix{\'e}e {\`a} $\rho_{e}$, il en d{\'e}coule que si $K_{n0} =
+K_{n\,s}$, le nombre de Knudsen en sortie, alors le nombre de Knudsen en entr{\'e}e
+est aussi fix{\'e} : $K_{n\,e} = K_{n\,s}/\rho_{e}$.
+
+Les r{\'e}sultats en r{\'e}gime stationnaire de quatre simulations sont pr{\'e}sent{\'e}s
+figures \ref{fig:rho} {\`a} \ref{fig:theta}. Les dimensions du domaine d'int{\'e}gration
+sont $L_{x}=25$ et $L_{y}=1000$, nous avons donc bien $L_{x}\ll L_{y}$. Les
+quatre simulations effectu{\'e}es correspondent aux combinaisons de $\rho_{e} =
+\{3;10\}$ et $K_{n0}= \{0.1;1\}$.
+
+L'{\'e}volution du fluide, lors de son {\'e}coulement le long du canal, met en jeu deux
+principaux ph{\'e}nom{\`e}nes physiques. Lors de son trajet {\`a} l'int{\'e}rieur du canal, un
+volume de gaz voit sa densit{\'e} diminuer, il subit donc une d{\'e}tente. Cette d{\'e}tente
+a comme cons{\'e}quences, d'une part de refroidir le gaz, d'autre part d'augmenter
+le libre parcours moyen des particules qui le constituent, donc d'augmenter la
+valeur du nombre de Knudsen\footnote{Dans ce cas, le nombre de Knudsen pourra
+  {\^e}tre nomm{\'e} \emph{nombre de rar{\'e}faction local}.}.
+
+Sont repr{\'e}sent{\'e}s figures \ref{fig:rho}(a)-(d), les champs de densit{\'e} pour les
+diff{\'e}rents cas trait{\'e}s. {\`A} ces champs de densit{\'e} sont associ{\'e}s des champs de
+nombres de Knudsen, calcul{\'e}s par la relation (\ref{eq:kn-local-app}) et repr{\'e}sent{\'e}s
+sur les figures \ref{fig:kn-loc}(a)-(d). Comme {\'e}nonc{\'e} pr{\'e}c{\'e}demment, la
+rar{\'e}faction du gaz produit une variation du nombre de Knudsen, qui comme le
+montre la figure \ref{fig:kn-loc}, augmente entre l'entr{\'e}e et la sortie du
+canal. {\`A} cette augmentation du nombre de Knudsen est associ{\'e}e une augmentation
+du glissement sur les parois du canal. Cette augmentation du glissement peut
+{\^e}tre observ{\'e}e sur la figure \ref{fig:uy} qui repr{\'e}sente le champ de vitesse dans
+la direction de l'{\'e}coulement.
+
+L'augmentation, le long du canal, de la vitesse de glissement, tend {\`a} produire
+une augmentation du d{\'e}bit massique $\int \rho\,u_{y}\,dx$, or ce d{\'e}bit doit
+rester constant tout le long du canal. Pour maintenir ce d{\'e}bit massique, une
+migration des particules doit se produire depuis les parois vers le centre du
+canal (l'impulsion locale selon $x$ est peupl{\'e}e au d{\'e}triment de l'impulsion
+selon $y$), comme le montrent les figures \ref{fig:ux-in} et \ref{fig:ux-out},
+o{\`u} sont repr{\'e}sent{\'e}es les vitesses transversales {\`a} l'{\'e}coulement (selon $x$),
+respectivement sur un tron{\c c}on au milieu du canal et en sortie du canal. On
+remarquera que l'amplitude de la vitesse selon $x$, relative {\`a} $u_{max}$ la
+vitesse maximale l'{\'e}coulement selon $y$, est plus importante (d'un ordre de
+grandeur) aux petits Knudsen qu'aux grands. Cet effet semble avoir des
+r{\'e}percussions sur la distribution de la densit{\'e} dans la direction transversale {\`a}
+l'{\'e}coulement. On peut en effet constater (\cf figure \ref{fig:drho}) une
+d{\'e}pl{\'e}tion de la densit{\'e} pr{\`e}s des parois et une r{\'e}pl{\'e}tion au centre du canal, en
+particulier pour les cas o{\`u} $K_{n0} = 0,1$. Un des cas trait{\'e} est particulier,
+il s'agit de celui pour lequel $\rho_{e} =10$ et $K_{n0}=0,1$. Ce cas pr{\'e}sente
+en effet une non-constance tr{\`e}s marqu{\'e}e du nombre de Knudsen dans la direction
+transversale {\`a} l'{\'e}coulement ($x$). Le nombre de Knudsen y est plus grand pr{\`e}s
+des parois du canal qu'en son centre. Cette variation selon $x$ du Knudsen local
+est due {\`a} une d{\'e}viation importante de la densit{\'e} le long du canal par rapport au
+gradient de densit{\'e} lin{\'e}aire, comme le montrent les figures \ref{fig:rho}(c) et
+\ref{fig:drho}(c). Cette migration des parois vers le centre du canal peut aussi
+{\^e}tre observ{\'e}e sur la figure \ref{fig:rhou}, o{\`u} sont repr{\'e}sent{\'e}s les champs
+d'impulsions totales $\rho\,|\vu|$ normalis{\'e}es par l'impulsion $\rho_{0}
+u_{max}$, avec $u_{max}$ la vitesse maximale de l'{\'e}coulement (en sortie du
+canal) et $\rho_{0}$ la densit{\'e} impos{\'e}e en sortie.
+
+Finalement, la figure \ref{fig:theta} repr{\'e}sente les champs de temp{\'e}ratures
+normalis{\'e}es par $\theta_{0}$. 
+
+Les r{\'e}sultats obtenus pour un Knudsen de $0,1$ et une pression d'entr{\'e}e
+$\rho_{e}=3$ (sous figures (a)) sont tr{\`e}s semblables aux solutions analytiques
+obtenues par Arkilic \andal~\cite{Arkilic1997}. En particulier pour la forme
+particuli{\`e}re de la vitesse transversale en sortie du canal.
+
+\begin{figure}[h]
+  \subfigure[$\rho_{e}=3$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{rho-lc-c1-1}}\quad
+  \subfigure[$\rho_{e}=3$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{rho-lc-c1-2}}
+
+  \subfigure[$\rho_{e}=10$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{rho-lc-c2-1}}\quad
+  \subfigure[$\rho_{e}=10$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{rho-lc-c2-2}}
+  \caption{Champ de densit{\'e} $\rho/\rho_{0}$ normalis{\'e} par la
+    densit{\'e} de r{\'e}f{\'e}rence $\rho_{0}$.}
+  \label{fig:rho}
+\end{figure}
+
+
+\begin{figure}[h]
+  \subfigure[$\rho_{e}=3$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{kn-lc-c1-1}}\quad
+  \subfigure[$\rho_{e}=3$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{kn-lc-c1-2}}
+  
+  \subfigure[$\rho_{e}=10$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{kn-lc-c2-1}}\quad
+  \subfigure[$\rho_{e}=10$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{kn-lc-c2-2}}
+  \caption{Nombre de Knudsen local.}
+  \label{fig:kn-loc}
+\end{figure}
+
+
+\begin{figure}[h]
+  \subfigure[$\rho_{e}=3$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{ux-lc-c1-1}}\quad
+  \subfigure[$\rho_{e}=3$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{ux-lc-c1-2}}
+
+  \subfigure[$\rho_{e}=10$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{ux-lc-c2-1}}\quad
+  \subfigure[$\rho_{e}=10$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{ux-lc-c2-2}}
+  
+  \caption{Champ de vitesse selon $y$ ($u_{y}/u_{max}$) normalis{\'e} par la vitesse
+    maximale selon $y$, $u_{max}$.}
+  \label{fig:uy}
+\end{figure}
+
+
+\begin{figure}[h]
+  \subfigure[$\rho_{e}=3$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{drho-lc-c1-1}}\quad
+  \subfigure[$\rho_{e}=3$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{drho-lc-c1-2}}
+
+  \subfigure[$\rho_{e}=10$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{drho-lc-c2-1}}\quad
+  \subfigure[$\rho_{e}=10$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{drho-lc-c2-2}}
+  
+  \caption{D{\'e}viation au gradient de densit{\'e} lin{\'e}aire.}
+  \label{fig:drho}
+\end{figure}
+
+
+\begin{figure}[h]
+  \subfigure[$\rho_{e}=3$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{uyin-lc-c1-1}}\quad
+  \subfigure[$\rho_{e}=3$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{uyin-lc-c1-2}}
+
+  \subfigure[$\rho_{e}=10$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{uyin-lc-c2-1}}\quad
+  \subfigure[$\rho_{e}=10$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{uyin-lc-c2-2}}
+  
+  \caption{Champ de vitesse selon $x$ ($u_{x}/u_{max}$) normalis{\'e} par la vitesse
+    maximale selon $y$, $u_{max}$. Il s'agit d'un tron{\c c}on du canal pris en son
+    centre.}
+  \label{fig:ux-in}
+\end{figure}
+
+\begin{figure}[h]
+  \subfigure[$\rho_{e}=3$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{uyout-lc-c1-1}}\quad
+  \subfigure[$\rho_{e}=3$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{uyout-lc-c1-2}}
+  
+  \subfigure[$\rho_{e}=10$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{uyout-lc-c2-1}}\quad
+  \subfigure[$\rho_{e}=10$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{uyout-lc-c2-2}}
+  
+  \caption{Champ de vitesse selon $x$ ($u_{x}/u_{max}$) normalis{\'e} par la vitesse
+    maximale selon $y$, $u_{max}$. Il s'agit ici de la sortie du canal.}
+  \label{fig:ux-out}
+\end{figure}
+
+
+\begin{figure}[h]
+  \subfigure[$\rho_{e}=3$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{rhou-lc-c1-1}}\quad
+  \subfigure[$\rho_{e}=3$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{rhou-lc-c1-2}}
+  
+  \subfigure[$\rho_{e}=10$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{rhou-lc-c2-1}}\quad
+  \subfigure[$\rho_{e}=10$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{rhou-lc-c2-2}}
+  \caption{Champ d'impulsion selon $y$, normalis{\'e}e ($\rho
+    u_{y}/(\rho_{0}\,u_{max})$).}
+  \label{fig:rhou}
+\end{figure}
+
+
+\begin{figure}[h]
+  \subfigure[$\rho_{e}=3$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{theta-lc-c1-1}}\quad
+  \subfigure[$\rho_{e}=3$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{theta-lc-c1-2}}
+
+  \subfigure[$\rho_{e}=10$, $K_{n0}=0.1$]{\includegraphics[width=.49\linewidth]{theta-lc-c2-1}}\quad
+  \subfigure[$\rho_{e}=10$, $K_{n0}=1$]{\includegraphics[width=.49\linewidth]{theta-lc-c2-2}}
+  \caption{Champ de temp{\'e}rature $\theta/\theta_{0}$ normalis{\'e} par la
+    temp{\'e}rature de r{\'e}f{\'e}rence $\theta_{0}$.}
+  \label{fig:theta}
+\end{figure}
+
+%% \clearpage
+
+
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "these"
+%%% End: 
+
+%% LocalWords:  Dong amm{\`e}ne

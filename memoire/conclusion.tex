@@ -1,0 +1,77 @@
+\chapter{Conclusion}
+\label{chap:conclusion} 
+
+Dans cette th{\`e}se nous avons propos{\'e} une m{\'e}thode de simulation d'{\'e}coulements
+anisothermes, valide sur une large gamme de nombres de Knudsen, typiquement
+$10^{-4} \lesssim K_{n}\lesssim 3$. Cette m{\'e}thode a {\'e}t{\'e} d{\'e}velopp{\'e}e en repla{\c c}ant
+les m{\'e}thodes de Boltzmann sur r{\'e}seau (LBM) dans le contexte de la th{\'e}orie
+cin{\'e}tique, en nous basant d'une part sur la d{\'e}marche de construction
+syst{\'e}matique des m{\'e}thodes de Boltzmann sur r{\'e}seau (LBM), propos{\'e}e r{\'e}cemment par
+Shan et He et sur l'emploi de conditions aux bords de Maxwell.
+
+Une confrontation syst{\'e}matique des solutions obtenues par une famille de sch{\'e}mas
+construits selon la proc{\'e}dure de Shan et He, avec des solutions de r{\'e}f{\'e}rence,
+nous a permis de constater que la convergence de cette proc{\'e}dure {\'e}tait lente.
+
+La convergence altern{\'e}e des solutions obtenues pour le probl{\`e}me de relaxation du
+gaz de Knudsen et du d{\'e}bit de l'{\'e}coulement de Poiseuille, nous a amen{\'e} {\`a}
+combiner des sch{\'e}mas d'ordres successifs que nous avons appel{\'e} sch{\'e}mas
+composites. L'un des mod{\`e}les composites ainsi produit ($\ch_{4|5}$) s'est montr{\'e}
+{\^e}tre un bon compromis en permettant de r{\'e}soudre des {\'e}coulements anisothermes
+dans des r{\'e}gimes allant de l'hydrodynamique au r{\'e}gime transitionnel, avec un
+co{\^u}t de calcul raisonnable. Dans ce travail, les sch{\'e}mas composites consid{\'e}r{\'e}s
+ont {\'e}t{\'e} construits par combinaison de deux quadratures de Gauss-Hermite
+successives dont les poids ont simplement {\'e}t{\'e} divis{\'e}s par deux. Les m{\^e}mes poids
+ont donc {\'e}t{\'e} accord{\'e}s aux deux quadratures compos{\'e}es. Ce choix nous a sembl{\'e}
+{\^e}tre le plus naturel pour introduire ces sch{\'e}mas. Il est cependant envisageable
+de consid{\'e}rer d'autres pond{\'e}rations (sous la contrainte que la somme des poids
+soit unitaire) ou encore de composer plus de deux quadratures qui ne se
+succ{\`e}dent pas forc{\'e}ment.
+
+De nouvelles conditions aux bords ont {\'e}t{\'e} introduites. Elle permettent d'imposer
+la densit{\'e}, la temp{\'e}rature ou la pression sur les limites d'un domaine. Ces
+conditions aux bords nous ont permis de simuler un {\'e}coulement mis en mouvement
+par un gradient de densit{\'e} {\`a} travers un long canal. Ce probl{\`e}me est int{\'e}ressant
+car il montre que le nombre de Knudsen peut varier, non seulement pour des
+raisons g{\'e}om{\'e}triques mais aussi thermodynamiques ; dans ce cas, la densit{\'e} locale
+le long du canal. En outre, cet exemple a permis de montrer l'importance de la
+thermique, indispensable pour suivre les variations de temp{\'e}ratures mise en jeu
+lors de la d{\'e}tente du gaz. 
+
+Une biblioth{\`e}que mettant en \oe{}uvre la m{\'e}thode en 2D et 3D, {\'e}crite en C++ est
+fournie en annexe de ce m{\'e}moire. Les deux probl{\`e}mes d'{\'e}coulements de Poiseuille,
+mis en mouvement par une force ext{\'e}rieure et par un gradient de densit{\'e} sont
+donn{\'e}s comme exemples. Ces deux probl{\`e}mes constitueront une bonne base pour
+construire des simulations d'{\'e}coulements dans des g{\'e}om{\'e}tries plus complexes que
+de simples canaux, notamment des milieux poreux. Une {\'e}tude de ce type a {\'e}t{\'e}
+r{\'e}alis{\'e}e par Rouet \andal~\cite{Rouet2011}. Elle met en {\'e}vidence l'effet
+Klinkenberg dans un milieu poreux mod{\`e}le. Il s'agit d'un effet li{\'e} {\`a} la
+g{\'e}om{\'e}trie du milieu ({\`a} la taille des structures confinentes) ; on observe une
+modification (augmentation), produite par le glissement sur les parois, de la
+perm{\'e}abilit{\'e} d'un milieu poreux avec le nombre de Knudsen.
+
+Signalons aussi que cette m{\'e}thode pr{\'e}sente un int{\'e}r{\^e}t pour l'{\'e}tude de MEMS
+mettant en \oe{}uvre des {\'e}coulements gazeux. Ces syst{\`e}mes ayant pour principe
+de tirer profit des effets li{\'e}s {\`a} la rar{\'e}faction (au confinement) captur{\'e}s par
+notre m{\'e}thode. Un aspect non abord{\'e} num{\'e}riquement dans ce m{\'e}moire, pr{\'e}sente un
+int{\'e}r{\^e}t particulier pour la communaut{\'e} des MEMS. Il s'agit de la transpiration
+thermique qui est une mise en mouvement fluide {\`a} la surface d'une paroi
+pr{\'e}sentant un gradient de tangentiel de temp{\'e}rature (\cf section
+\ref{sec:transpiration-thermique}). Disons simplement que cet effet est captur{\'e}
+par notre m{\'e}thode, mais nous n'en connaissons pas la validit{\'e} d'un point de vu
+quantitatif et il serait int{\'e}ressant de mener une telle {\'e}tude.
+
+Pour finir, rappelons que la m{\'e}thode ne permet de simuler que des fluides dont
+le nombre de Prandtl est unitaire. Cette limitation est impos{\'e}e par l'op{\'e}rateur de
+collision BGK ({\`a} temps de relaxation unique), que nous avons utilis{\'e}. Plusieurs
+pistes sont envisageables pour permettre de choisir la valeur du nombre de
+Prandtl. Citons les mod{\`e}les {\`a} plusieurs temps de relaxations, introduits par
+D'Humi{\`e}re \andal~\cite{DHumieres2002} ou encore les mod{\`e}les quasi {\`a} l'{\'e}quilibre
+(quasi-equilibrium) (voir par exemple Ansumali \andal~\cite{Ansumali200756} ou
+encore Xu \andal~\cite{Xu2008}).
+
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "these"
+%%% End: 

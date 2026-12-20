@@ -1,0 +1,17 @@
+Simulation informations :
+Differential heated rotating annulus.
+Dimentions : 2D + 2D
+Geometry file : ./in_geom.txt
+Velocity space : H3
+Velocity file : ./vspace.txt
+Kn = 0.1
+Ma = 0.1
+uMax = 0.035002117458154
+Sizes = (40, 40)
+nu (kinematic viscosity) = 0.0762672930980147
+rho0 = 1
+c0 = 0.35002117458154
+tau0 = 7.72762596051275
+Fext[] = (0.000163126689146439, 0.000163126689146439)
+Convergence criterium = 1e-10
+Results writing step = 100
